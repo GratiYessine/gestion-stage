@@ -82,15 +82,47 @@ public class Internship {
 
 	public Internship(Student student, Company company, String title, String description, LocalDate startDate,
 			LocalDate endDate) {
+		this.student = Objects.requireNonNull(student);
+		set(company, title, description, startDate, endDate);
+	}
+
+	public void update(Company company, String title, String description, LocalDate startDate, LocalDate endDate) {
+		set(company, title, description, startDate, endDate);
+	}
+
+	private void set(Company company, String title, String description, LocalDate startDate, LocalDate endDate) {
 		if (!endDate.isAfter(startDate)) {
 			throw new IllegalArgumentException("The end date must be after the start date");
 		}
-		this.student = Objects.requireNonNull(student);
 		this.company = Objects.requireNonNull(company);
 		this.title = title;
 		this.description = description;
 		this.startDate = startDate;
 		this.endDate = endDate;
+	}
+
+	public void start() {
+		require(status == InternshipStatus.PLANNED && supervisor != null,
+				"Only a planned internship with a supervisor can start");
+		this.status = InternshipStatus.IN_PROGRESS;
+	}
+
+	public void complete() {
+		require(status == InternshipStatus.IN_PROGRESS && allStepsValidated(),
+				"Only an internship in progress with every step validated can be completed");
+		this.status = InternshipStatus.COMPLETED;
+	}
+
+	public void cancel() {
+		require(status.isCurrent(), "Only a current internship can be cancelled");
+		this.status = InternshipStatus.CANCELLED;
+	}
+
+	/**
+	 * False without steps: nothing has been validated yet.
+	 */
+	public boolean allStepsValidated() {
+		return !steps.isEmpty() && steps.stream().allMatch(step -> step.status() == StepStatus.VALIDATED);
 	}
 
 	public void assignSupervisor(Teacher teacher) {
@@ -102,6 +134,18 @@ public class Internship {
 	 */
 	public int progressPercent() {
 		return (int) steps.stream().mapToInt(ProgressStep::getCompletionPercent).average().orElse(0);
+	}
+
+	/**
+	 * Position of the next step: after the last one, even if a step was removed in between.
+	 */
+	public int nextStepPosition() {
+		return steps.stream().mapToInt(ProgressStep::getPosition).max().orElse(0) + 1;
+	}
+
+	public void removeStep(ProgressStep step) {
+		require(step.status() == StepStatus.TODO, "Only a step that has not begun can be removed");
+		steps.remove(step);
 	}
 
 	public ProgressStep addStep(int position, String title, LocalDate dueDate) {
@@ -126,6 +170,12 @@ public class Internship {
 		Deliverable deliverable = new Deliverable(this, title, description, url, submittedAt);
 		deliverables.add(deliverable);
 		return deliverable;
+	}
+
+	private static void require(boolean condition, String message) {
+		if (!condition) {
+			throw new IllegalStateException(message);
+		}
 	}
 
 	public Long getId() {

@@ -24,6 +24,13 @@ public class Student extends User {
 		this.program = program;
 	}
 
+	public void update(String firstName, String lastName, String email, String studentNumber, String program,
+			boolean enabled) {
+		updateAccount(firstName, lastName, email, enabled);
+		this.studentNumber = studentNumber;
+		this.program = program;
+	}
+
 	@Override
 	public Role role() {
 		return Role.STUDENT;

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${id == null ? 'Ajouter un étudiant' : 'Modifier un étudiant'}, 'students', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading('/admin/etudiants', 'Étudiants', ${id == null ? 'Ajouter un étudiant' : 'Modifier un étudiant'}, null)}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${id == null ? '/admin/etudiants/nouveau' : '/admin/etudiants/' + id}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div th:replace="~{fragments/forms :: field('firstName', 'Prénom', 'text', 100, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('lastName', 'Nom', 'text', 100, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('email', 'Email', 'email', 254, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('studentNumber', 'Numéro d\'étudiant', 'text', 30, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('program', 'Filière', 'text', 100, true)}"></div>
+			<label class="check is-wide" th:if="${id != null}"><input type="checkbox" name="enabled" value="true" th:checked="*{enabled}">Compte actif</label>
+			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Ajouter l’étudiant' : 'Enregistrer'}, '/admin/etudiants')}"></div>
+		</form>
+	</section>
+	<th:block th:if="${id != null}"><section th:replace="~{fragments/forms :: deletion(${'/admin/etudiants/' + id + '/suppression'}, ${deletable}, 'Supprimer définitivement cet étudiant ?', #{rule.STUDENT_LINKED})}"></section></th:block>
+</main>
+</body>
+</html>

@@ -29,6 +29,24 @@ Maven n'est pas à installer : le projet contient le Maven Wrapper.
 
 L'application répond sur <http://localhost:8080>. Les tables sont créées au premier démarrage. Les ports se changent dans `.env`.
 
+### Données de démonstration
+
+Pour voir l'interface avec des données fictives, démarrer avec le profil `demo` :
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
+```
+
+Les données sont ajoutées seulement si la base ne contient aucun utilisateur. Elles restent ensuite dans la base, même sans le profil.
+
+| Adresse | Espace |
+|---|---|
+| `/admin` | Administration : statistiques, stages et affectations, étudiants, enseignants, entreprises |
+| `/enseignant` | Enseignant : étudiants suivis, étapes, réunions, remarques |
+| `/etudiant` | Étudiant : avancement, livrables, réunions, observations |
+
+Il n'y a pas encore de connexion : les espaces enseignant et étudiant affichent le premier enseignant et le premier étudiant de la base. Ne pas utiliser l'application avec de vraies données avant l'ajout de la connexion.
+
 PostgreSQL enregistre le mot de passe à la création de la base. Modifier `DB_PASSWORD` plus tard ne change donc pas celui de la base existante.
 
 Pour arrêter la base sans perdre les données : `docker compose stop`

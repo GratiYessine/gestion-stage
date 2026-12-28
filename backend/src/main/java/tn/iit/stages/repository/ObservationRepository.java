@@ -10,4 +10,6 @@ public interface ObservationRepository extends JpaRepository<Observation, Long> 
 	@EntityGraph(attributePaths = "author")
 	List<Observation> findByInternshipIdOrderByCreatedAtDesc(Long internshipId);
 
+	boolean existsByAuthorId(Long authorId);
+
 }

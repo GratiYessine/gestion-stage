@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Tableau de bord', 'dashboard', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Tableau de bord</h1>
+			<p th:text="${user.name}">Nom</p>
+		</div>
+	</div>
+	<div class="figures">
+		<a class="figure" th:href="@{/enseignant/etudiants}">
+			<span class="figure-label">Étudiants suivis</span>
+			<span class="figure-value" th:text="${dashboard.students}">0</span>
+		</a>
+		<a class="figure" href="#a-traiter">
+			<span class="figure-label">Étapes à valider</span>
+			<span class="figure-value" th:text="${dashboard.stepsToValidate}">0</span>
+		</a>
+		<a class="figure" href="#a-traiter">
+			<span class="figure-label"><svg th:if="${dashboard.lateSteps > 0}" class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>Étapes en retard</span>
+			<span class="figure-value" th:text="${dashboard.lateSteps}">0</span>
+		</a>
+		<a class="figure" th:href="@{/enseignant/reunions}">
+			<span class="figure-label">Réunions à venir</span>
+			<span class="figure-value" th:text="${#lists.size(dashboard.upcomingMeetings)}">0</span>
+		</a>
+	</div>
+	<section class="card">
+		<div class="card-head">
+			<h2>Stages en cours</h2>
+			<a th:href="@{/enseignant/etudiants}">Voir tous mes étudiants</a>
+		</div>
+		<th:block th:unless="${#lists.isEmpty(dashboard.current)}"><div th:replace="~{fragments/components :: internshipTable(${dashboard.current}, '/enseignant/stages', false)}"></div></th:block>
+		<p class="empty" th:if="${#lists.isEmpty(dashboard.current)}">Aucun stage en cours.</p>
+	</section>
+	<div class="columns">
+		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/enseignant/stages', 'Aucune étape à valider ni en retard.')}"></section>
+		<section class="card">
+			<div class="card-head"><h2>Prochaines réunions</h2></div>
+			<ul class="rows" th:unless="${#lists.isEmpty(dashboard.upcomingMeetings)}">
+				<li th:each="meeting : ${dashboard.upcomingMeetings}">
+					<a th:href="@{|/enseignant/stages/${meeting.internshipId}|(onglet='reunions')}" th:text="${#temporals.format(meeting.scheduledAt, 'EEEE d MMMM, HH:mm')}">Date</a>
+					<p th:text="${meeting.agenda}">Objet</p>
+					<p class="muted" th:text="|${meeting.studentName}, ${meeting.location}|">Étudiant</p>
+				</li>
+			</ul>
+			<p class="empty" th:if="${#lists.isEmpty(dashboard.upcomingMeetings)}">Aucune réunion prévue.</p>
+		</section>
+	</div>
+</main>
+</body>
+</html>

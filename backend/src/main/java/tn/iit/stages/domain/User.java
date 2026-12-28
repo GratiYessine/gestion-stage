@@ -19,6 +19,11 @@ import java.util.Locale;
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class User {
 
+	/**
+	 * Matches no password: the account exists, but nobody can log in with it yet.
+	 */
+	public static final String NO_PASSWORD = "!";
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -56,6 +61,13 @@ public abstract class User {
 	}
 
 	public abstract Role role();
+
+	protected void updateAccount(String firstName, String lastName, String email, boolean enabled) {
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.email = normalizeEmail(email);
+		this.enabled = enabled;
+	}
 
 	public Long getId() {
 		return id;

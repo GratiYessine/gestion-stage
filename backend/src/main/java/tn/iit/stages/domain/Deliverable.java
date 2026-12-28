@@ -47,6 +47,12 @@ public class Deliverable {
 		this.submittedAt = submittedAt;
 	}
 
+	public void update(String title, String description, String url) {
+		this.title = title;
+		this.description = description;
+		this.url = url;
+	}
+
 	public Long getId() {
 		return id;
 	}

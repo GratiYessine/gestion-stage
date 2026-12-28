@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${id == null ? 'Planifier une réunion' : 'Modifier la réunion'}, 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading(${'/enseignant/stages/' + internshipId + '?onglet=reunions'}, ${internship.summary.studentName}, ${id == null ? 'Planifier une réunion' : 'Modifier la réunion'}, ${internship.summary.title})}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/enseignant/stages/' + internshipId + '/reunions/' + (id == null ? 'nouveau' : id)}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div th:replace="~{fragments/forms :: field('scheduledAt', 'Date et heure', 'datetime-local', null, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('location', 'Lieu ou visioconférence', 'text', 255, true)}"></div>
+			<div class="is-wide"><div th:replace="~{fragments/forms :: field('agenda', 'Objet', 'text', 500, true)}"></div></div>
+			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Planifier la réunion' : 'Enregistrer'}, ${'/enseignant/stages/' + internshipId + '?onglet=reunions'})}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

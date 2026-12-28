@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<li th:fragment="item(url, icon, label, current)">
+	<a th:href="@{${url}}" th:attr="aria-current=${current} ? 'page' : null">
+		<svg class="icon" aria-hidden="true"><use th:href="@{|/icons.svg#${icon}|}"/></svg>
+		<span th:text="${label}">Entrée</span>
+	</a>
+</li>
+
+<span th:fragment="status(style, icon, label)" class="status" th:classappend="${style}">
+	<svg class="icon" aria-hidden="true"><use th:href="@{|/icons.svg#${icon}|}"/></svg>
+	<span th:text="${label}">État</span>
+</span>
+
+<th:block th:fragment="internshipStatus(status)" th:switch="${status.name()}">
+	<th:block th:case="'IN_PROGRESS'"><span th:replace="~{:: status('is-active', 'progress', #{internship.status.IN_PROGRESS})}"></span></th:block>
+	<th:block th:case="'COMPLETED'"><span th:replace="~{:: status('is-good', 'check', #{internship.status.COMPLETED})}"></span></th:block>
+	<th:block th:case="'CANCELLED'"><span th:replace="~{:: status('', 'cross', #{internship.status.CANCELLED})}"></span></th:block>
+	<th:block th:case="*"><span th:replace="~{:: status('', 'clock', #{internship.status.PLANNED})}"></span></th:block>
+</th:block>
+
+<th:block th:fragment="stepStatus(step)">
+	<th:block th:if="${step.late}"><span th:replace="~{:: status('is-critical', 'alert', #{step.late})}"></span></th:block>
+	<th:block th:unless="${step.late}" th:switch="${step.status.name()}">
+		<th:block th:case="'VALIDATED'"><span th:replace="~{:: status('is-good', 'check', #{step.status.VALIDATED})}"></span></th:block>
+		<th:block th:case="'DONE'"><span th:replace="~{:: status('is-warning', 'clock', #{step.status.DONE})}"></span></th:block>
+		<th:block th:case="'IN_PROGRESS'"><span th:replace="~{:: status('is-active', 'progress', #{step.status.IN_PROGRESS})}"></span></th:block>
+		<th:block th:case="*"><span th:replace="~{:: status('', 'circle', #{step.status.TODO})}"></span></th:block>
+	</th:block>
+</th:block>
+
+<th:block th:fragment="meetingStatus(status)" th:switch="${status.name()}">
+	<th:block th:case="'HELD'"><span th:replace="~{:: status('is-good', 'check', #{meeting.status.HELD})}"></span></th:block>
+	<th:block th:case="'CANCELLED'"><span th:replace="~{:: status('', 'cross', #{meeting.status.CANCELLED})}"></span></th:block>
+	<th:block th:case="*"><span th:replace="~{:: status('is-active', 'calendar', #{meeting.status.PLANNED})}"></span></th:block>
+</th:block>
+
+<!-- A button that acts at once. about completes its name for screen readers; confirm can be null. -->
+<form th:fragment="action(url, label, about, style, confirm)" method="post" th:action="@{${url}}" th:attr="data-confirm=${confirm}">
+	<button class="button" type="submit" th:classappend="${style}" th:attr="aria-label=${about == null ? null : label + ' : ' + about}" th:text="${label}">Action</button>
+</form>
+
+<div th:fragment="progress(percent)" class="progress">
+	<span class="bar" aria-hidden="true"><span th:style="|width: ${percent}%|"></span></span>
+	<span class="number" th:text="|${percent} %|">0 %</span>
+</div>
+
+<!-- Things that need someone to act. base is the address of the internship pages. -->
+<section th:fragment="attention(items, base, empty)" class="card" id="a-traiter">
+	<div class="card-head">
+		<h2>À traiter</h2>
+		<span class="muted" th:text="${#lists.size(items)}">0</span>
+	</div>
+	<ul class="rows" th:unless="${#lists.isEmpty(items)}">
+		<li th:each="item : ${items}">
+			<div class="row-top">
+				<a th:href="@{|${base}/${item.internshipId}|}" th:text="${item.studentName}">Étudiant</a>
+				<th:block th:switch="${item.kind.name()}">
+					<th:block th:case="'STEP_TO_VALIDATE'"><span th:replace="~{:: status('is-warning', 'clock', #{attention.STEP_TO_VALIDATE})}"></span></th:block>
+					<th:block th:case="'LATE_STEP'"><span th:replace="~{:: status('is-critical', 'alert', #{attention.LATE_STEP})}"></span></th:block>
+					<th:block th:case="*"><span th:replace="~{:: status('is-critical', 'alert', #{attention.NO_SUPERVISOR})}"></span></th:block>
+				</th:block>
+			</div>
+			<p class="muted" th:text="${item.detail != null ? item.detail + ', ' + item.companyName : item.companyName}">Détail</p>
+		</li>
+	</ul>
+	<p class="empty" th:if="${#lists.isEmpty(items)}" th:text="${empty}">Rien à traiter.</p>
+</section>
+
+<!-- One bar per label, all on the same scale. -->
+<ul th:fragment="breakdown(counts, total, prefix)" class="breakdown">
+	<li th:each="count : ${counts}">
+		<span th:text="${prefix == null} ? ${count.label} : ${#messages.msg(prefix + count.label)}">Libellé</span>
+		<span class="bar" aria-hidden="true"><span th:style="|width: ${total == 0 ? 0 : count.count * 100 / total}%|"></span></span>
+		<span class="number" th:text="${count.count}">0</span>
+	</li>
+</ul>
+
+<div th:fragment="internshipTable(internships, base, withSupervisor)" class="table-wrap">
+	<table>
+		<thead>
+		<tr>
+			<th scope="col">Étudiant</th>
+			<th scope="col">Stage</th>
+			<th scope="col" th:if="${withSupervisor}">Encadrant</th>
+			<th scope="col">Période</th>
+			<th scope="col">Avancement</th>
+			<th scope="col">État</th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr th:each="internship : ${internships}">
+			<td>
+				<a th:href="@{|${base}/${internship.id}|}" th:text="${internship.studentName}">Étudiant</a>
+				<span class="sub" th:text="${internship.studentNumber}">N°</span>
+			</td>
+			<td>
+				<span th:text="${internship.title}">Titre</span>
+				<span class="sub" th:text="${internship.companyName}">Entreprise</span>
+			</td>
+			<td th:if="${withSupervisor}" data-label="Encadrant">
+				<span th:if="${internship.supervisorName != null}" th:text="${internship.supervisorName}">Encadrant</span>
+				<span class="muted" th:if="${internship.supervisorName == null}">Non affecté</span>
+			</td>
+			<td class="period">
+				<span th:text="${#temporals.format(internship.startDate, 'dd/MM/yyyy')}">Début</span>
+				<span class="sub" th:text="|au ${#temporals.format(internship.endDate, 'dd/MM/yyyy')}|">Fin</span>
+			</td>
+			<td><div th:replace="~{:: progress(${internship.progressPercent})}"></div></td>
+			<td class="status-cell"><th:block th:replace="~{:: internshipStatus(${internship.status})}"/></td>
+		</tr>
+		</tbody>
+	</table>
+</div>
+
+</body>
+</html>

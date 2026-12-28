@@ -56,6 +56,12 @@ public class ProgressStep {
 		this.dueDate = dueDate;
 	}
 
+	public void update(String title, LocalDate dueDate) {
+		requireNotValidated();
+		this.title = title;
+		this.dueDate = dueDate;
+	}
+
 	public void declareProgress(int percent, String comment) {
 		if (percent < 0 || percent > COMPLETE) {
 			throw new IllegalArgumentException("Progress must be between 0 and 100");

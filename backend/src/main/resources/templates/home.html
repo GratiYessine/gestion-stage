@@ -7,26 +7,26 @@
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<header class="site-header">
-	<a class="brand" th:href="@{/}">Gestion des stages</a>
-</header>
-<main class="page">
+<main class="entrance">
 	<h1>Gestion des stages et du suivi des étudiants</h1>
-	<p>L'application réunit les étudiants en stage, les entreprises d'accueil et les enseignants encadrants.</p>
-	<ul class="roles">
-		<li>
-			<h2>Administrateur pédagogique</h2>
-			<p>Gère les étudiants, les enseignants, les entreprises et les affectations.</p>
-		</li>
-		<li>
-			<h2>Enseignant encadrant</h2>
-			<p>Suit ses étudiants, planifie les réunions et valide les étapes du stage.</p>
-		</li>
-		<li>
-			<h2>Étudiant stagiaire</h2>
-			<p>Déclare son avancement, dépose ses livrables et lit les observations.</p>
-		</li>
-	</ul>
+	<p>Les stages, les entreprises d'accueil et le suivi des encadrants au même endroit. Choisissez votre espace.</p>
+	<nav class="spaces" aria-label="Espaces">
+		<a th:href="@{/admin}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#dashboard}"/></svg>
+			<strong>Administration pédagogique</strong>
+			<span class="muted">Suivre tous les stages, les affectations et l'annuaire</span>
+		</a>
+		<a th:href="@{/enseignant}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#teacher}"/></svg>
+			<strong>Enseignant encadrant</strong>
+			<span class="muted">Consulter ses étudiants, les réunions et les étapes à valider</span>
+		</a>
+		<a th:href="@{/etudiant}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#student}"/></svg>
+			<strong>Étudiant stagiaire</strong>
+			<span class="muted">Consulter son stage, son avancement et les observations</span>
+		</a>
+	</nav>
 </main>
 </body>
 </html>

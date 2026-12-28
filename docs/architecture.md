@@ -29,6 +29,17 @@ La classe `LayerRulesTests` fait échouer les tests si :
 
 Les autres lignes du tableau se vérifient en relecture de Pull Request.
 
+## Règles métier
+
+| Où | Quoi |
+|---|---|
+| Objets `...Form` de `dto` | Forme des données saisies : champ obligatoire, longueur, email, dates, lien web |
+| Services | Règles qui dépendent de l'utilisateur, de l'heure ou de plusieurs enregistrements |
+| Entités | Changements d'état impossibles, refusés même si un service oublie de les vérifier |
+| Base de données | Dernière protection, aussi contre deux enregistrements simultanés |
+
+Un service refuse une action avec `BusinessRuleException` et une valeur de `BusinessRule`. Le texte français de chaque règle est dans `messages.properties`. Un stage qui appartient à quelqu'un d'autre est traité comme introuvable (`ResourceNotFoundException`). La liste des règles est dans [le modèle du domaine](uml/domain-model.md#règles-métier-proposées).
+
 ## Persistance
 
 - PostgreSQL 16, lancé avec Docker (`compose.yaml`).
@@ -37,6 +48,16 @@ Les autres lignes du tableau se vérifient en relecture de Pull Request.
 - L'héritage de `User` utilise une table commune `users` et une table par type d'utilisateur (stratégie `JOINED`) : les colonnes propres à chaque type restent obligatoires.
 - Les relations vers un stage, une personne ou une entreprise sont chargées à la demande (`LAZY`). Les requêtes de liste précisent ce qu'elles chargent avec `@EntityGraph`.
 - Les contraintes importantes sont aussi dans la base, pour refuser une donnée incohérente même hors de l'application.
+
+## Interface (pages Thymeleaf)
+
+- Le menu, l'en-tête et le pied de page sont dans `templates/fragments/layout.html`. Les éléments répétés (état, barre d'avancement, tableau des stages) sont dans `templates/fragments/components.html`.
+- Dans un modèle, `th:replace` s'exécute avant `th:if`, `th:unless` et `th:case`. La condition se place donc sur un `<th:block>` autour de l'élément remplacé, jamais sur le même élément.
+- Les libellés des états sont dans `messages.properties`. Un état a toujours une icône et un texte, jamais une couleur seule.
+- La page d'un stage (`internship.html`) est commune aux trois rôles. Un enseignant qui demande un stage qu'il n'encadre pas reçoit une erreur 404.
+- Un formulaire a sa propre page. Après un succès, le contrôleur redirige : recharger la page ne répète pas l'action. Après un refus, la page réaffiche la saisie et la raison (classe `Forms`).
+- `static/js/app.js` demande une confirmation avant une action définitive et évite le double envoi. Les pages fonctionnent sans lui.
+- `CurrentUserService` renvoie pour l'instant le premier enseignant ou le premier étudiant. L'étape de connexion le remplacera.
 
 ## Choix techniques
 

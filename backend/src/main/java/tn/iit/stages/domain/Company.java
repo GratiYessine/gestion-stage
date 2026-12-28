@@ -33,6 +33,16 @@ public class Company {
 
 	public Company(String name, String sector, String address, String contactName, String contactEmail,
 			String contactPhone) {
+		set(name, sector, address, contactName, contactEmail, contactPhone);
+	}
+
+	public void update(String name, String sector, String address, String contactName, String contactEmail,
+			String contactPhone) {
+		set(name, sector, address, contactName, contactEmail, contactPhone);
+	}
+
+	private void set(String name, String sector, String address, String contactName, String contactEmail,
+			String contactPhone) {
 		this.name = name;
 		this.sector = sector;
 		this.address = address;

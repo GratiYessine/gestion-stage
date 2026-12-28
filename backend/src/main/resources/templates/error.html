@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Page indisponible · Gestion des stages</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="entrance">
+	<th:block th:if="${reason != null}">
+		<h1>Action impossible</h1>
+		<p th:text="#{${reason}}">Raison</p>
+	</th:block>
+	<th:block th:if="${reason == null}">
+		<h1 th:text="${status == 404} ? 'Page introuvable' : 'La page n\'a pas pu s\'afficher'">Erreur</h1>
+		<p th:text="${status == 404} ? 'Cette adresse n\'existe pas, ou vous n\'avez pas accès à ce stage.' : 'Vérifiez l\'adresse, puis réessayez. Si le problème continue, prévenez l\'administration.'">Explication</p>
+	</th:block>
+	<p><a class="button" th:href="@{/}">Revenir à l'accueil</a></p>
+</main>
+</body>
+</html>

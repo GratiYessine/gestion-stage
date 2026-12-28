@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Déclarer mon avancement', 'STEPS', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading('/etudiant', 'Étapes', 'Déclarer mon avancement', ${stepTitle})}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/etudiant/etapes/' + id}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div class="field">
+				<label for="completionPercent">Avancement en %</label>
+				<input type="number" min="0" max="100" required th:field="*{completionPercent}" aria-describedby="completionPercent-hint">
+				<p class="hint" id="completionPercent-hint">À 100 %, l'étape est proposée à la validation de l'encadrant.</p>
+				<th:block th:insert="~{fragments/forms :: fieldError('completionPercent')}"></th:block>
+			</div>
+			<div th:replace="~{fragments/forms :: area('comment', 'Commentaire', 5000, false)}"></div>
+			<div th:replace="~{fragments/forms :: buttons('Enregistrer mon avancement', '/etudiant')}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

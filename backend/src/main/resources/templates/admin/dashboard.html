@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Tableau de bord', 'dashboard', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Tableau de bord</h1>
+			<p th:text="|Stages enregistrés : ${dashboard.total}|">0 stage</p>
+		</div>
+	</div>
+	<div class="figures">
+		<a class="figure" th:href="@{/admin/stages(status='IN_PROGRESS')}">
+			<span class="figure-label">Stages en cours</span>
+			<span class="figure-value" th:text="${dashboard.inProgress}">0</span>
+		</a>
+		<a class="figure" th:href="@{/admin/stages(status='PLANNED')}">
+			<span class="figure-label">Stages planifiés</span>
+			<span class="figure-value" th:text="${dashboard.planned}">0</span>
+		</a>
+		<a class="figure" th:href="@{/admin/stages(unsupervised=true)}">
+			<span class="figure-label"><svg th:if="${dashboard.unsupervised > 0}" class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>Sans encadrant</span>
+			<span class="figure-value" th:text="${dashboard.unsupervised}">0</span>
+		</a>
+		<a class="figure" href="#a-traiter">
+			<span class="figure-label"><svg th:if="${dashboard.lateSteps > 0}" class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>Étapes en retard</span>
+			<span class="figure-value" th:text="${dashboard.lateSteps}">0</span>
+		</a>
+	</div>
+	<section class="card">
+		<div class="card-head">
+			<h2>Stages en cours</h2>
+			<a th:href="@{/admin/stages}">Voir tous les stages</a>
+		</div>
+		<th:block th:unless="${#lists.isEmpty(dashboard.current)}"><div th:replace="~{fragments/components :: internshipTable(${dashboard.current}, '/admin/stages', true)}"></div></th:block>
+		<p class="empty" th:if="${#lists.isEmpty(dashboard.current)}">Aucun stage en cours.</p>
+	</section>
+	<div class="columns">
+		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/admin/stages', 'Tous les stages ont un encadrant et aucune étape n\'est en retard.')}"></section>
+		<div class="stack">
+			<section class="card">
+				<div class="card-head"><h2>Stages par état</h2></div>
+				<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byStatus}, ${dashboard.total}, 'internship.status.')}"></ul></div>
+			</section>
+			<section class="card">
+				<div class="card-head"><h2>Stages par filière</h2></div>
+				<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byProgram}, ${dashboard.total}, null)}"></ul></div>
+			</section>
+		</div>
+	</div>
+</main>
+</body>
+</html>

@@ -48,6 +48,35 @@ public class Meeting {
 		this.agenda = agenda;
 	}
 
+	public void reschedule(LocalDateTime scheduledAt, String location, String agenda) {
+		requirePlanned();
+		this.scheduledAt = scheduledAt;
+		this.location = location;
+		this.agenda = agenda;
+	}
+
+	public void cancel() {
+		requirePlanned();
+		this.status = MeetingStatus.CANCELLED;
+	}
+
+	/**
+	 * Writes or corrects the report. The meeting is then held.
+	 */
+	public void report(String summary) {
+		if (status == MeetingStatus.CANCELLED) {
+			throw new IllegalStateException("A cancelled meeting has no report");
+		}
+		this.summary = summary;
+		this.status = MeetingStatus.HELD;
+	}
+
+	private void requirePlanned() {
+		if (status != MeetingStatus.PLANNED) {
+			throw new IllegalStateException("Only a planned meeting can change");
+		}
+	}
+
 	public Long getId() {
 		return id;
 	}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Étudiants', 'students', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Étudiants</h1>
+			<p>Chaque étudiant avec son stage planifié ou en cours</p>
+		</div>
+		<a class="button" th:href="@{/admin/etudiants/nouveau}">Ajouter un étudiant</a>
+	</div>
+	<section class="card table-wrap">
+		<table th:unless="${#lists.isEmpty(students)}">
+			<thead><tr><th scope="col">Étudiant</th><th scope="col">Filière</th><th scope="col">Stage actuel</th><th scope="col">Encadrant</th><th scope="col">État</th><th scope="col"><span class="visually-hidden">Modifier</span></th></tr></thead>
+			<tbody>
+			<tr th:each="student : ${students}">
+				<td><strong th:text="${student.name}">Nom</strong><span class="muted" th:unless="${student.enabled}"> (compte désactivé)</span><span class="sub" th:text="|${student.studentNumber}, ${student.email}|">N°</span></td>
+				<td th:text="${student.program}">Filière</td>
+				<th:block th:if="${student.internship != null}">
+					<td><a th:href="@{|/admin/stages/${student.internship.id}|}" th:text="${student.internship.title}">Stage</a><span class="sub" th:text="${student.internship.companyName}">Entreprise</span></td>
+					<td data-label="Encadrant"><span th:if="${student.internship.supervisorName != null}" th:text="${student.internship.supervisorName}">Encadrant</span><span class="muted" th:if="${student.internship.supervisorName == null}">Non affecté</span></td>
+					<td class="status-cell"><th:block th:replace="~{fragments/components :: internshipStatus(${student.internship.status})}"/></td>
+				</th:block>
+				<td th:if="${student.internship == null}" colspan="3" class="muted">Aucun stage actuel</td>
+				<td class="row-link"><a th:href="@{|/admin/etudiants/${student.id}|}">Modifier<span class="visually-hidden" th:text="| ${student.name}|"></span></a></td>
+			</tr>
+			</tbody>
+		</table>
+		<p class="empty" th:if="${#lists.isEmpty(students)}">Aucun étudiant enregistré.</p>
+	</section>
+</main>
+</body>
+</html>

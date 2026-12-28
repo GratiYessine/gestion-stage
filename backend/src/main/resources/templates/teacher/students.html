@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Mes étudiants', 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Mes étudiants</h1>
+			<p>Tous les stages que vous encadrez, y compris les stages terminés</p>
+		</div>
+	</div>
+	<section class="card">
+		<th:block th:unless="${#lists.isEmpty(internships)}"><div th:replace="~{fragments/components :: internshipTable(${internships}, '/enseignant/stages', false)}"></div></th:block>
+		<p class="empty" th:if="${#lists.isEmpty(internships)}">Aucun étudiant ne vous est affecté.</p>
+	</section>
+</main>
+</body>
+</html>

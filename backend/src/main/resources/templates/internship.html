@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${internship.summary.title}, ${space == 'student' ? tab.name() : 'internships'}, ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head" th:with="summary=${internship.summary}">
+		<div>
+			<nav class="breadcrumb" aria-label="Fil d'Ariane" th:unless="${space == 'student'}">
+				<a th:if="${space == 'admin'}" th:href="@{/admin/stages}">Stages</a>
+				<a th:if="${space == 'teacher'}" th:href="@{/enseignant/etudiants}">Mes étudiants</a>
+				<span class="muted" th:text="|/ ${summary.studentName}|">/ Étudiant</span>
+			</nav>
+			<h1 th:text="${summary.title}">Titre du stage</h1>
+			<p th:text="|${summary.studentName}, ${summary.companyName}|">Étudiant, entreprise</p>
+		</div>
+		<div class="actions">
+			<th:block th:replace="~{fragments/components :: internshipStatus(${summary.status})}"/>
+			<th:block th:if="${space == 'admin' and internship.current()}">
+				<a class="button is-quiet" th:href="@{|${base}/modifier|}">Modifier</a>
+				<th:block th:if="${internship.startable()}"><form th:replace="~{fragments/components :: action(${base + '/demarrage'}, 'Démarrer le stage', null, '', null)}"></form></th:block>
+				<th:block th:if="${internship.completable()}"><form th:replace="~{fragments/components :: action(${base + '/cloture'}, 'Terminer le stage', null, '', 'Terminer ce stage ? Il ne sera plus modifiable.')}"></form></th:block>
+				<form th:replace="~{fragments/components :: action(${base + '/annulation'}, 'Annuler le stage', null, 'is-danger', 'Annuler ce stage ? Il ne sera plus modifiable.')}"></form>
+			</th:block>
+		</div>
+	</div>
+	<section class="card" aria-label="Avancement du stage" th:unless="${#lists.isEmpty(internship.steps)}">
+		<div class="card-head">
+			<h2 th:text="|Étapes validées : ${internship.validatedSteps()} sur ${#lists.size(internship.steps)}|">Étapes</h2>
+			<span class="muted" th:text="|Avancement moyen : ${internship.summary.progressPercent} %|">0 %</span>
+		</div>
+		<ol class="track">
+			<li th:each="step : ${internship.steps}" th:classappend="${step.late ? 'is-critical' : (step.status.name() == 'VALIDATED' ? 'is-good' : (step.status.name() == 'DONE' ? 'is-warning' : ''))}">
+				<span class="bar" aria-hidden="true"><span th:style="|width: ${step.completionPercent}%|"></span></span>
+				<strong th:text="|${step.position}. ${step.title}|">Étape</strong>
+				<span class="state" th:text="${step.late ? #messages.msg('step.late') : #messages.msg('step.status.' + step.status)} + ', ' + ${step.completionPercent} + ' %'">État</span>
+			</li>
+		</ol>
+	</section>
+	<div class="columns">
+		<section class="card" aria-label="Suivi du stage">
+			<nav class="tabs" aria-label="Sections du stage">
+				<a th:href="@{${base}}" th:attr="aria-current=${tab.name() == 'STEPS'} ? 'page' : null">Étapes</a>
+				<a th:href="@{${base}(onglet='reunions')}" th:attr="aria-current=${tab.name() == 'MEETINGS'} ? 'page' : null" th:text="|Réunions (${#lists.size(internship.meetings)})|">Réunions</a>
+				<a th:href="@{${base}(onglet='observations')}" th:attr="aria-current=${tab.name() == 'OBSERVATIONS'} ? 'page' : null" th:text="|Observations (${#lists.size(internship.observations)})|">Observations</a>
+				<a th:href="@{${base}(onglet='livrables')}" th:attr="aria-current=${tab.name() == 'DELIVERABLES'} ? 'page' : null" th:text="|Livrables (${#lists.size(internship.deliverables)})|">Livrables</a>
+			</nav>
+			<th:block th:switch="${tab.name()}">
+				<th:block th:case="'MEETINGS'">
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/reunions/nouveau|}">Planifier une réunion</a></div>
+					<ul class="rows" th:unless="${#lists.isEmpty(internship.meetings)}">
+						<li th:each="meeting : ${internship.meetings}">
+							<div class="row-top"><h3 th:text="${meeting.agenda}">Objet</h3><th:block th:replace="~{fragments/components :: meetingStatus(${meeting.status})}"/></div>
+							<p class="muted" th:text="|${#temporals.format(meeting.scheduledAt, 'EEEE d MMMM yyyy, HH:mm')}, ${meeting.location}|">Date et lieu</p>
+							<p th:if="${meeting.summary != null}" th:text="${meeting.summary}">Compte rendu</p>
+							<div class="row-actions" th:if="${space == 'teacher' and internship.current() and meeting.status.name() != 'CANCELLED'}">
+								<a class="button is-small is-quiet" th:if="${meeting.past}" th:href="@{|${base}/reunions/${meeting.id}/compte-rendu|}" th:text="${meeting.summary == null ? 'Écrire le compte rendu' : 'Modifier le compte rendu'}">Compte rendu</a>
+								<th:block th:if="${meeting.status.name() == 'PLANNED'}">
+									<a class="button is-small is-quiet" th:href="@{|${base}/reunions/${meeting.id}|}" th:attr="aria-label=|Modifier : ${meeting.agenda}|">Modifier</a>
+									<form th:replace="~{fragments/components :: action(${base + '/reunions/' + meeting.id + '/annulation'}, 'Annuler', ${meeting.agenda}, 'is-small is-danger', 'Annuler cette réunion ?')}"></form>
+								</th:block>
+							</div>
+						</li>
+					</ul>
+					<p class="empty" th:if="${#lists.isEmpty(internship.meetings)}">Aucune réunion enregistrée.</p>
+				</th:block>
+				<th:block th:case="'OBSERVATIONS'">
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/observations/nouveau|}">Ajouter une remarque</a></div>
+					<ul class="rows" th:unless="${#lists.isEmpty(internship.observations)}">
+						<li th:each="observation : ${internship.observations}">
+							<h3 th:text="#{${'observation.type.' + observation.type}}">Type</h3>
+							<p th:text="${observation.content}">Contenu</p>
+							<p class="muted" th:text="|${observation.authorName}, le ${#temporals.format(observation.createdAt, 'd MMMM yyyy')}|">Auteur</p>
+						</li>
+					</ul>
+					<p class="empty" th:if="${#lists.isEmpty(internship.observations)}">Aucune observation pour le moment.</p>
+				</th:block>
+				<th:block th:case="'DELIVERABLES'">
+					<div class="toolbar" th:if="${space == 'student' and internship.inProgress()}"><a class="button" th:href="@{/etudiant/livrables/nouveau}">Déposer un livrable</a></div>
+					<ul class="rows" th:unless="${#lists.isEmpty(internship.deliverables)}">
+						<li th:each="deliverable : ${internship.deliverables}">
+							<div class="row-top">
+								<h3 th:text="${deliverable.title}">Livrable</h3>
+								<a class="link" th:if="${deliverable.url != null}" th:href="${deliverable.url}" target="_blank" rel="noopener noreferrer">Ouvrir le lien<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#external}"/></svg></a>
+							</div>
+							<p th:if="${deliverable.description != null}" th:text="${deliverable.description}">Description</p>
+							<p class="muted" th:text="|Déposé le ${#temporals.format(deliverable.submittedAt, 'd MMMM yyyy')}|">Date</p>
+							<div class="row-actions" th:if="${space == 'student' and internship.inProgress()}"><a class="button is-small is-quiet" th:href="@{|/etudiant/livrables/${deliverable.id}|}" th:attr="aria-label=|Modifier : ${deliverable.title}|">Modifier</a></div>
+						</li>
+					</ul>
+					<p class="empty" th:if="${#lists.isEmpty(internship.deliverables)}">Aucun livrable déposé.</p>
+				</th:block>
+				<th:block th:case="*">
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/etapes/nouveau|}">Ajouter une étape</a></div>
+					<ol class="rows" th:unless="${#lists.isEmpty(internship.steps)}">
+						<li th:each="step : ${internship.steps}">
+							<div class="row-top"><h3 th:text="|${step.position}. ${step.title}|">Étape</h3><th:block th:replace="~{fragments/components :: stepStatus(${step})}"/></div>
+							<p th:if="${step.comment != null}" th:text="${step.comment}">Commentaire</p>
+							<p class="muted">
+								<span th:if="${step.dueDate != null}" th:text="|Échéance : ${#temporals.format(step.dueDate, 'd MMMM yyyy')}|">Échéance</span><span th:if="${step.validatedAt != null}" th:text="|, validée le ${#temporals.format(step.validatedAt, 'd MMMM yyyy')}|">Validation</span>
+							</p>
+							<div class="row-actions" th:if="${step.validatedAt == null and space == 'student' and internship.inProgress()}">
+								<a class="button is-small is-quiet" th:href="@{|/etudiant/etapes/${step.id}|}" th:attr="aria-label=|Déclarer mon avancement : ${step.title}|">Déclarer mon avancement</a>
+							</div>
+							<div class="row-actions" th:if="${step.validatedAt == null and space == 'teacher' and internship.current()}">
+								<th:block th:if="${step.status.name() == 'DONE' and internship.inProgress()}"><form th:replace="~{fragments/components :: action(${base + '/etapes/' + step.id + '/validation'}, 'Valider l’étape', ${step.title}, 'is-small', 'Valider cette étape ? Elle ne sera plus modifiable.')}"></form></th:block>
+								<a class="button is-small is-quiet" th:href="@{|${base}/etapes/${step.id}|}" th:attr="aria-label=|Modifier : ${step.title}|">Modifier</a>
+								<th:block th:if="${step.status.name() == 'TODO'}"><form th:replace="~{fragments/components :: action(${base + '/etapes/' + step.id + '/suppression'}, 'Supprimer', ${step.title}, 'is-small is-danger', 'Supprimer cette étape ?')}"></form></th:block>
+							</div>
+						</li>
+					</ol>
+					<p class="empty" th:if="${#lists.isEmpty(internship.steps)}">Aucune étape définie pour ce stage.</p>
+				</th:block>
+			</th:block>
+		</section>
+		<aside class="card facts" aria-label="Informations du stage">
+			<section>
+				<h2>Le stage</h2>
+				<dl>
+					<div><dt>Période</dt><dd th:text="|Du ${#temporals.format(internship.summary.startDate, 'dd/MM/yyyy')} au ${#temporals.format(internship.summary.endDate, 'dd/MM/yyyy')}|">Période</dd></div>
+					<div th:if="${internship.description != null}"><dt>Sujet</dt><dd th:text="${internship.description}">Sujet</dd></div>
+				</dl>
+			</section>
+			<section>
+				<h2>L'étudiant</h2>
+				<dl>
+					<div><dt>Nom</dt><dd th:text="|${internship.summary.studentName} (${internship.summary.studentNumber})|">Nom</dd></div>
+					<div><dt>Filière</dt><dd th:text="${internship.summary.program}">Filière</dd></div>
+					<div><dt>Email</dt><dd th:text="${internship.studentEmail}">Email</dd></div>
+				</dl>
+			</section>
+			<section>
+				<h2>L'entreprise d'accueil</h2>
+				<dl>
+					<div><dt>Nom</dt><dd th:text="${internship.summary.companyName}">Nom</dd></div>
+					<div th:if="${internship.companyAddress != null}"><dt>Adresse</dt><dd th:text="${internship.companyAddress}">Adresse</dd></div>
+					<div th:if="${internship.companyContact != null}"><dt>Contact</dt><dd th:text="${internship.companyContact}">Contact</dd></div>
+					<div th:if="${internship.companyEmail != null}"><dt>Email</dt><dd th:text="${internship.companyEmail}">Email</dd></div>
+				</dl>
+			</section>
+			<section>
+				<h2>L'encadrant</h2>
+				<dl th:if="${internship.summary.supervisorName != null}">
+					<div><dt>Nom</dt><dd th:text="${internship.summary.supervisorName}">Nom</dd></div>
+					<div><dt>Département</dt><dd th:text="${internship.supervisorDepartment}">Département</dd></div>
+					<div><dt>Email</dt><dd th:text="${internship.supervisorEmail}">Email</dd></div>
+				</dl>
+				<p class="muted" th:if="${internship.summary.supervisorName == null}">Aucun encadrant affecté. Il en faut un pour démarrer le stage.</p>
+				<form class="assign" method="post" th:if="${space == 'admin' and internship.current()}" th:action="@{|${base}/encadrant|}">
+					<div class="field">
+						<label for="supervisorId" th:text="${internship.summary.supervisorName == null ? 'Affecter un enseignant' : 'Changer d’encadrant'}">Enseignant</label>
+						<select id="supervisorId" name="supervisorId" required>
+							<option value="">Choisir un enseignant</option>
+							<option th:each="teacher : ${teachers}" th:unless="${teacher.name == internship.summary.supervisorName}" th:value="${teacher.id}" th:text="|${teacher.name}, ${teacher.department}|">Enseignant</option>
+						</select>
+					</div>
+					<button class="button is-quiet" type="submit">Affecter</button>
+				</form>
+			</section>
+		</aside>
+	</div>
+</main>
+</body>
+</html>

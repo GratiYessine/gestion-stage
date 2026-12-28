@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${id == null ? 'Déposer un livrable' : 'Modifier le livrable'}, 'DELIVERABLES', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading('/etudiant?onglet=livrables', 'Livrables', ${id == null ? 'Déposer un livrable' : 'Modifier le livrable'}, 'Décrivez le livrable et ajoutez un lien s’il est en ligne.')}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/etudiant/livrables/' + (id == null ? 'nouveau' : id)}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div th:replace="~{fragments/forms :: field('title', 'Titre', 'text', 200, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('url', 'Lien', 'url', 2048, false)}"></div>
+			<div th:replace="~{fragments/forms :: area('description', 'Description', 5000, false)}"></div>
+			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Déposer le livrable' : 'Enregistrer'}, '/etudiant?onglet=livrables')}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

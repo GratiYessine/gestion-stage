@@ -17,14 +17,17 @@ classDiagram
         -String passwordHash
         -boolean enabled
         +role()* Role
+        #updateAccount(String, String, String, boolean)
     }
     class Administrator
     class Teacher {
         -String department
+        +update(String, String, String, String, boolean)
     }
     class Student {
         -String studentNumber
         -String program
+        +update(String, String, String, String, String, boolean)
     }
     class Internship {
         -Long id
@@ -33,7 +36,14 @@ classDiagram
         -LocalDate startDate
         -LocalDate endDate
         -InternshipStatus status
+        +update(Company, String, String, LocalDate, LocalDate)
         +assignSupervisor(Teacher)
+        +start()
+        +complete()
+        +cancel()
+        +allStepsValidated() boolean
+        +nextStepPosition() int
+        +removeStep(ProgressStep)
         +progressPercent() int
         +addStep(int, String, LocalDate) ProgressStep
         +addMeeting(LocalDateTime, String, String) Meeting
@@ -48,6 +58,7 @@ classDiagram
         -String contactName
         -String contactEmail
         -String contactPhone
+        +update(String, String, String, String, String, String)
     }
     class ProgressStep {
         -Long id
@@ -57,6 +68,7 @@ classDiagram
         -int completionPercent
         -String progressComment
         -Instant validatedAt
+        +update(String, LocalDate)
         +declareProgress(int, String)
         +validate(Instant)
         +status() StepStatus
@@ -68,6 +80,9 @@ classDiagram
         -String agenda
         -String summary
         -MeetingStatus status
+        +reschedule(LocalDateTime, String, String)
+        +cancel()
+        +report(String)
     }
     class Observation {
         -Long id
@@ -81,6 +96,7 @@ classDiagram
         -String description
         -String url
         -Instant submittedAt
+        +update(String, String, String)
     }
 
     class Role {
@@ -95,6 +111,7 @@ classDiagram
         IN_PROGRESS
         COMPLETED
         CANCELLED
+        +isCurrent() boolean
     }
     class StepStatus {
         <<enumeration>>
@@ -184,15 +201,28 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 5. Seul l'encadrant du stage gère les réunions, rédige les remarques et valide les étapes.
 6. Une étape n'est validée qu'à 100 %, puis elle n'est plus modifiable.
 7. Une entreprise, un enseignant ou un étudiant lié à un stage n'est pas supprimé ; un compte peut être désactivé avec `enabled`.
+8. Un compte désactivé ne peut pas être choisi pour un nouveau stage ou un nouvel encadrement.
+9. Un stage ne passe à `COMPLETED` que s'il a au moins une étape et que toutes ses étapes sont validées. Un stage `COMPLETED` ou `CANCELLED` n'est plus modifiable.
+10. L'encadrant définit les étapes du stage. Une étape déjà commencée n'est plus supprimable.
+11. L'étudiant déclare son avancement et dépose ses livrables seulement quand le stage est `IN_PROGRESS`.
+12. Le compte rendu s'écrit après l'heure de la réunion, et jamais pour une réunion annulée.
 
-| Règle | Entité | Base de données |
-|---|---|---|
-| 1. Dates du stage | constructeur d'`Internship` | `ck_internships_dates` |
-| 2. Un seul stage courant | | `uq_internships_current_student` |
-| 3. Encadrant obligatoire pour démarrer | | `ck_internships_supervised` |
-| 4 et 5. Droits de l'étudiant et de l'encadrant | à faire avec les services et la connexion | |
-| 6. Validation à 100 %, puis verrouillage | `ProgressStep` | `ck_progress_steps_validated` pour les 100 % |
-| 7. Pas de suppression d'un élément lié | | clés étrangères sans cascade |
+| Règle | Service ou formulaire | Entité | Base de données |
+|---|---|---|---|
+| 1. Dates du stage | `InternshipForm` | `Internship` | `ck_internships_dates` |
+| 2. Un seul stage courant | `InternshipAdminService` | | `uq_internships_current_student` |
+| 3. Encadrant obligatoire pour démarrer | `InternshipAdminService` | `Internship.start` | `ck_internships_supervised` |
+| 4. Droits de l'étudiant | `StudentWorkService` | | |
+| 5. Droits de l'encadrant | `SupervisionService` | | |
+| 6. Validation à 100 %, puis verrouillage | `SupervisionService`, `StudentWorkService` | `ProgressStep` | `ck_progress_steps_validated` pour les 100 % |
+| 7. Pas de suppression d'un élément lié | `PeopleService`, `CompanyService` | | clés étrangères sans cascade |
+| 8. Compte désactivé | `InternshipAdminService` | | |
+| 9. Clôture, puis verrouillage | `InternshipAdminService`, `SupervisionService` | `Internship.complete` | |
+| 10. Suppression d'une étape | `SupervisionService` | `Internship.removeStep` | |
+| 11. Stage en cours | `StudentWorkService` | | |
+| 12. Compte rendu | `SupervisionService` | `Meeting.report` pour l'annulation | |
+
+Les droits (règles 4 et 5) dépendent de l'identité de l'utilisateur. Les services les vérifient déjà, mais cette identité est provisoire jusqu'à l'étape de connexion.
 
 ## Couverture du cahier des charges
 
@@ -203,7 +233,7 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 | Administrateur | Affecter un enseignant à un étudiant | `Internship.assignSupervisor` |
 | Administrateur | Consulter les stages et leurs statistiques | `Internship` et ses liens ; les statistiques sont calculées, pas enregistrées |
 | Enseignant | Consulter les étudiants affectés | `Teacher` → `Internship` → `Student` |
-| Enseignant | Gérer les réunions de suivi | `Meeting` |
+| Enseignant | Gérer les réunions de suivi | `Meeting.reschedule`, `cancel`, `report` |
 | Enseignant | Ajouter des observations et des recommandations | `Observation` |
 | Enseignant | Valider les étapes de progression | `ProgressStep.validate` |
 | Étudiant | Consulter les informations de son stage | `Internship`, `Company`, `Teacher` |

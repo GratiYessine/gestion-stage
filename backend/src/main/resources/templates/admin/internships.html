@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Stages', 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Stages</h1>
+			<p th:text="${#lists.size(internships) == 1} ? '1 stage' : |${#lists.size(internships)} stages|">0 stage</p>
+		</div>
+		<a class="button" th:href="@{/admin/stages/nouveau}">Créer un stage</a>
+	</div>
+	<section class="card" aria-label="Filtres">
+		<form class="filters" method="get" th:action="@{/admin/stages}" th:object="${filter}">
+			<div class="field">
+				<label for="q">Rechercher un étudiant, une entreprise ou un sujet</label>
+				<input id="q" name="q" type="search" th:value="*{q}">
+			</div>
+			<div class="field">
+				<label for="status">État</label>
+				<select id="status" name="status">
+					<option value="">Tous</option>
+					<option th:each="status : ${statuses}" th:value="${status}" th:selected="${status == filter.status}" th:text="#{${'internship.status.' + status}}">État</option>
+				</select>
+			</div>
+			<div class="field">
+				<label for="supervisorId">Encadrant</label>
+				<select id="supervisorId" name="supervisorId">
+					<option value="">Tous</option>
+					<option th:each="teacher : ${teachers}" th:value="${teacher.id}" th:selected="${teacher.id == filter.supervisorId}" th:text="${teacher.name}">Encadrant</option>
+				</select>
+			</div>
+			<label class="check"><input type="checkbox" name="unsupervised" value="true" th:checked="*{unsupervised}">Sans encadrant</label>
+			<button class="button" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#search}"/></svg>Filtrer</button>
+		</form>
+	</section>
+	<section class="card">
+		<div class="card-head">
+			<h2 th:text="${filter.empty} ? 'Tous les stages' : 'Résultats'">Stages</h2>
+			<a th:unless="${filter.empty}" th:href="@{/admin/stages}">Supprimer les filtres</a>
+		</div>
+		<th:block th:unless="${#lists.isEmpty(internships)}"><div th:replace="~{fragments/components :: internshipTable(${internships}, '/admin/stages', true)}"></div></th:block>
+		<p class="empty" th:if="${#lists.isEmpty(internships)}" th:text="${filter.empty} ? 'Aucun stage enregistré.' : 'Aucun stage ne correspond à ces filtres.'">Aucun stage.</p>
+	</section>
+</main>
+</body>
+</html>

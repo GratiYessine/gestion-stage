@@ -15,9 +15,28 @@ spring:
     hibernate:
       # Flyway owns the schema; Hibernate only checks that the entities match it.
       ddl-auto: validate
+  mvc:
+    format:
+      # Format sent by the date fields of the browsers
+      date: iso
+      date-time: iso
+  messages:
+    fallback-to-system-locale: false
+  web:
+    locale: fr
+    locale-resolver: fixed
+
+app:
+  time-zone: Africa/Tunis
 
 server:
   port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      # The session identifier never appears in an address
+      tracking-modes: cookie
+      cookie:
+        same-site: lax
 
 management:
   endpoints:

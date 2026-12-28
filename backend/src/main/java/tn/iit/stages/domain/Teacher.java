@@ -19,6 +19,11 @@ public class Teacher extends User {
 		this.department = department;
 	}
 
+	public void update(String firstName, String lastName, String email, String department, boolean enabled) {
+		updateAccount(firstName, lastName, email, enabled);
+		this.department = department;
+	}
+
 	@Override
 	public Role role() {
 		return Role.TEACHER;
