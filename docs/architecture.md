@@ -37,3 +37,7 @@ Les autres lignes du tableau se vérifient en relecture de Pull Request.
 | Monolithe plutôt que microservices | Une équipe de trois, un seul domaine, un déploiement simple |
 | Maven Wrapper | Même version de Maven pour toute l'équipe, sans installation |
 | ArchUnit | Les règles de couches sont testées, pas seulement documentées |
+
+## Diagrammes UML
+
+- [Modèle du domaine](uml/domain-model.md) : diagramme de classes de la couche `domain`
