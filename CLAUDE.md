@@ -14,8 +14,12 @@ University mini-project (IIT, Spring Boot, team of three). The rules in a parent
 - Controllers call services only. Services return DTOs, never entities.
 - Constructor injection; no field injection in application code.
 - Validate input on DTOs with Jakarta Validation. Throw business exceptions from `exception`.
-- Every feature comes with tests.
+- Every feature comes with tests. Database tests use Testcontainers, never the development database.
+- Schema changes go in a new Flyway script. Never edit one that is already on `main`.
 
-## Commands (from `backend/`)
-- Tests: `.\mvnw.cmd test`
+## Commands
+Database, from the project root: `docker compose up -d --wait` (port 5435).
+
+From `backend/`:
+- Tests (Docker must be running): `.\mvnw.cmd test`
 - Run: `.\mvnw.cmd spring-boot:run`

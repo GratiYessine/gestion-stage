@@ -29,6 +29,15 @@ La classe `LayerRulesTests` fait échouer les tests si :
 
 Les autres lignes du tableau se vérifient en relecture de Pull Request.
 
+## Persistance
+
+- PostgreSQL 16, lancé avec Docker (`compose.yaml`).
+- Flyway crée et fait évoluer le schéma avec les scripts de `backend/src/main/resources/db/migration`. Un script déjà partagé ne se modifie plus : on en ajoute un nouveau.
+- Hibernate ne modifie pas le schéma. Il vérifie au démarrage que les entités lui correspondent (`ddl-auto: validate`).
+- L'héritage de `User` utilise une table commune `users` et une table par type d'utilisateur (stratégie `JOINED`) : les colonnes propres à chaque type restent obligatoires.
+- Les relations vers un stage, une personne ou une entreprise sont chargées à la demande (`LAZY`). Les requêtes de liste précisent ce qu'elles chargent avec `@EntityGraph`.
+- Les contraintes importantes sont aussi dans la base, pour refuser une donnée incohérente même hors de l'application.
+
 ## Choix techniques
 
 | Choix | Raison |
@@ -37,6 +46,8 @@ Les autres lignes du tableau se vérifient en relecture de Pull Request.
 | Monolithe plutôt que microservices | Une équipe de trois, un seul domaine, un déploiement simple |
 | Maven Wrapper | Même version de Maven pour toute l'équipe, sans installation |
 | ArchUnit | Les règles de couches sont testées, pas seulement documentées |
+| Flyway | Le schéma est versionné avec le code et identique chez toute l'équipe |
+| Testcontainers | Les tests utilisent un vrai PostgreSQL temporaire, pas une base simulée au comportement différent |
 
 ## Diagrammes UML
 

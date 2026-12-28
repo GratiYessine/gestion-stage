@@ -1,6 +1,6 @@
 # Modèle du domaine
 
-Diagramme de classes de la couche `domain`. Il décrit les futures entités JPA ; aucune n'est encore codée. Les noms sont en anglais, comme dans le code.
+Diagramme de classes de la couche `domain`. Il décrit les entités JPA du paquetage `tn.iit.stages.domain`. Les noms sont en anglais, comme dans le code.
 
 ## Diagramme de classes
 
@@ -35,6 +35,10 @@ classDiagram
         -InternshipStatus status
         +assignSupervisor(Teacher)
         +progressPercent() int
+        +addStep(int, String, LocalDate) ProgressStep
+        +addMeeting(LocalDateTime, String, String) Meeting
+        +addObservation(Teacher, ObservationType, String, Instant) Observation
+        +addDeliverable(String, String, String, Instant) Deliverable
     }
     class Company {
         -Long id
@@ -152,7 +156,7 @@ Le stage (`Internship`) est au centre. Il relie un étudiant, une entreprise d'a
 |---|---|---|
 | L'encadrant est lié au stage, pas directement à l'étudiant | Un étudiant peut faire plusieurs stages avec des encadrants différents, et l'historique est conservé. Affecter un enseignant à un étudiant revient à l'affecter à son stage courant. | Lien `Student`–`Teacher` : plus direct, mais l'ancien encadrant est perdu à chaque changement |
 | `User` est abstraite, avec une sous-classe par acteur | Les données de connexion sont écrites une seule fois et chaque acteur garde ses propres attributs. Le rôle découle de la classe, il ne peut donc pas la contredire. | Une seule classe avec un champ `role` et des attributs souvent vides |
-| Composition entre le stage et son suivi | Une étape, une réunion, une remarque ou un livrable n'existe pas sans son stage. | Simple association : elle autoriserait des éléments orphelins |
+| Composition entre le stage et son suivi | Une étape, une réunion, une remarque ou un livrable n'existe pas sans son stage. Le stage les crée donc lui-même, avec ses méthodes `add…`. | Simple association : elle autoriserait des éléments orphelins |
 | Le statut d'une étape est calculé | Il découle de `completionPercent` et de `validatedAt`. Une étape ne peut pas être à la fois « à faire » et complète à 100 %. | Statut enregistré, à synchroniser à la main |
 | Une seule classe pour les observations et les recommandations | Elles ont les mêmes attributs ; seul le type change. | Deux classes identiques |
 | L'auteur est enregistré sur chaque remarque | La remarque garde son auteur si l'encadrant du stage change. | Déduire l'auteur de l'encadrant actuel |
@@ -167,11 +171,11 @@ Le statut calculé d'une étape suit cette règle :
 | sinon, `completionPercent` > 0 | `IN_PROGRESS` |
 | sinon | `TODO` |
 
-`progressPercent()` est la moyenne de `completionPercent` sur les étapes du stage, ou 0 s'il n'y en a aucune.
+`progressPercent()` est la moyenne de `completionPercent` sur les étapes du stage, arrondie à l'entier inférieur, ou 0 s'il n'y en a aucune. Ainsi, 100 signifie que toutes les étapes sont terminées.
 
 ## Règles métier proposées
 
-Le cahier des charges ne les précise pas. Elles sont à valider, puis seront codées et testées avec les entités et les services.
+Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique où chacune est vérifiée.
 
 1. La date de fin d'un stage est postérieure à sa date de début.
 2. Un étudiant a au plus un stage courant, c'est-à-dire au statut `PLANNED` ou `IN_PROGRESS`.
@@ -180,6 +184,15 @@ Le cahier des charges ne les précise pas. Elles sont à valider, puis seront co
 5. Seul l'encadrant du stage gère les réunions, rédige les remarques et valide les étapes.
 6. Une étape n'est validée qu'à 100 %, puis elle n'est plus modifiable.
 7. Une entreprise, un enseignant ou un étudiant lié à un stage n'est pas supprimé ; un compte peut être désactivé avec `enabled`.
+
+| Règle | Entité | Base de données |
+|---|---|---|
+| 1. Dates du stage | constructeur d'`Internship` | `ck_internships_dates` |
+| 2. Un seul stage courant | | `uq_internships_current_student` |
+| 3. Encadrant obligatoire pour démarrer | | `ck_internships_supervised` |
+| 4 et 5. Droits de l'étudiant et de l'encadrant | à faire avec les services et la connexion | |
+| 6. Validation à 100 %, puis verrouillage | `ProgressStep` | `ck_progress_steps_validated` pour les 100 % |
+| 7. Pas de suppression d'un élément lié | | clés étrangères sans cascade |
 
 ## Couverture du cahier des charges
 

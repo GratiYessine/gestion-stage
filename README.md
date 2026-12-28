@@ -5,21 +5,33 @@ Mini-projet Spring Boot, IIT 2026/2027. L'application permet à un établissemen
 ## Prérequis
 
 - JDK 21
+- Docker Desktop, démarré (base de données et tests)
 
 Maven n'est pas à installer : le projet contient le Maven Wrapper.
 
 ## Lancer l'application
 
-Sous Windows (PowerShell) :
+1. La première fois, copier `.env.example` vers `.env`, puis choisir un mot de passe pour `DB_PASSWORD`.
+2. À la racine du projet, démarrer la base de données :
 
-```powershell
-cd backend
-.\mvnw.cmd spring-boot:run
-```
+   ```powershell
+   docker compose up -d --wait
+   ```
 
-Sous Linux ou macOS : `cd backend && ./mvnw spring-boot:run`
+3. Démarrer l'application :
 
-L'application répond sur <http://localhost:8080>. Pour changer de port, copier `.env.example` vers `.env` et modifier `SERVER_PORT`.
+   ```powershell
+   cd backend
+   .\mvnw.cmd spring-boot:run
+   ```
+
+   Sous Linux ou macOS : `cd backend && ./mvnw spring-boot:run`
+
+L'application répond sur <http://localhost:8080>. Les tables sont créées au premier démarrage. Les ports se changent dans `.env`.
+
+PostgreSQL enregistre le mot de passe à la création de la base. Modifier `DB_PASSWORD` plus tard ne change donc pas celui de la base existante.
+
+Pour arrêter la base sans perdre les données : `docker compose stop`
 
 ## Lancer les tests
 
@@ -28,11 +40,14 @@ cd backend
 .\mvnw.cmd test
 ```
 
+Les tests démarrent leur propre base temporaire. Ils ne touchent pas aux données de l'application et n'ont pas besoin de `.env`.
+
 ## Structure
 
 | Dossier | Contenu |
 |---|---|
 | `backend/` | Application Spring Boot (pages Thymeleaf et API REST) |
+| `compose.yaml` | Base de données PostgreSQL |
 | `docs/` | Architecture, diagrammes UML et rapport |
 
 Les couches et leurs règles sont décrites dans [docs/architecture.md](docs/architecture.md).
