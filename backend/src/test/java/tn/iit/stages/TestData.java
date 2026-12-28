@@ -17,11 +17,11 @@ public final class TestData {
 	}
 
 	public static Student student(String key) {
-		return new Student("Prénom", "Étudiant", key + "@etudiant.test", "hash", "N-" + key, "Génie logiciel");
+		return new Student("Prénom", "Étudiant", key + "@etudiant.test", "N-" + key, "Génie logiciel");
 	}
 
 	public static Teacher teacher(String key) {
-		return new Teacher("Prénom", "Enseignant", key + "@enseignant.test", "hash", "Informatique");
+		return new Teacher("Prénom", "Enseignant", key + "@enseignant.test", "Informatique");
 	}
 
 	public static Company company() {

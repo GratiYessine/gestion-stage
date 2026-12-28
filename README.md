@@ -11,7 +11,7 @@ Maven n'est pas à installer : le projet contient le Maven Wrapper.
 
 ## Lancer l'application
 
-1. La première fois, copier `.env.example` vers `.env`, puis choisir un mot de passe pour `DB_PASSWORD`.
+1. La première fois, copier `.env.example` vers `.env`, puis choisir un mot de passe pour `DB_PASSWORD`. Pour une base sans données de démonstration, renseigner aussi `ADMIN_EMAIL` et `ADMIN_PASSWORD`.
 2. À la racine du projet, démarrer la base de données :
 
    ```powershell
@@ -29,9 +29,17 @@ Maven n'est pas à installer : le projet contient le Maven Wrapper.
 
 L'application répond sur <http://localhost:8080>. Les tables sont créées au premier démarrage. Les ports se changent dans `.env`.
 
+### Se connecter
+
+La page d'accueil demande un email et un mot de passe, puis ouvre l'espace de la personne : `/admin`, `/enseignant` ou `/etudiant`.
+
+- **Premier administrateur** : créé au démarrage avec `ADMIN_EMAIL` et `ADMIN_PASSWORD`, si la base n'a pas encore d'administrateur. L'application lui demande de remplacer ce mot de passe à la première connexion.
+- **Étudiants et enseignants** : l'administrateur ajoute la personne, ouvre sa fiche avec « Modifier », puis choisit « Créer un mot de passe provisoire ». Ce mot de passe s'affiche une seule fois et doit être remplacé à la première connexion.
+- **Mot de passe oublié** : l'administrateur en crée un autre de la même façon.
+
 ### Données de démonstration
 
-Pour voir l'interface avec des données fictives, démarrer avec le profil `demo` :
+Pour voir l'interface avec des données fictives, choisir un mot de passe pour `DEMO_PASSWORD` dans `.env`, puis démarrer avec le profil `demo` :
 
 ```powershell
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
@@ -39,13 +47,15 @@ Pour voir l'interface avec des données fictives, démarrer avec le profil `demo
 
 Les données sont ajoutées seulement si la base ne contient aucun utilisateur. Elles restent ensuite dans la base, même sans le profil.
 
-| Adresse | Espace |
-|---|---|
-| `/admin` | Administration : statistiques, stages et affectations, étudiants, enseignants, entreprises |
-| `/enseignant` | Enseignant : étudiants suivis, étapes, réunions, remarques |
-| `/etudiant` | Étudiant : avancement, livrables, réunions, observations |
+Trois comptes reçoivent le mot de passe `DEMO_PASSWORD` :
 
-Il n'y a pas encore de connexion : les espaces enseignant et étudiant affichent le premier enseignant et le premier étudiant de la base. Ne pas utiliser l'application avec de vraies données avant l'ajout de la connexion.
+| Email | Espace |
+|---|---|
+| `nadia.ferchichi@iit.test` | Administration : statistiques, stages et affectations, étudiants, enseignants, entreprises |
+| `leila.mansour@iit.test` | Enseignant : étudiants suivis, étapes, réunions, remarques |
+| `yasmine.gharbi@etudiant.test` | Étudiant : avancement, livrables, réunions, observations |
+
+Les autres comptes de démonstration n'ont pas de mot de passe. L'administrateur peut leur en créer un. Modifier `DEMO_PASSWORD` plus tard ne change pas un mot de passe déjà donné.
 
 PostgreSQL enregistre le mot de passe à la création de la base. Modifier `DB_PASSWORD` plus tard ne change donc pas celui de la base existante.
 

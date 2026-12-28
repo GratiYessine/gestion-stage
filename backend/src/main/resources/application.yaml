@@ -25,9 +25,21 @@ spring:
   web:
     locale: fr
     locale-resolver: fixed
+    resources:
+      cache:
+        cachecontrol:
+          # The browser keeps styles and scripts, and asks whether they changed
+          no-cache: true
 
 app:
   time-zone: Africa/Tunis
+  # First administrator, created only if the database has none
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  # Password of three accounts of the demo profile
+  demo:
+    password: ${DEMO_PASSWORD:}
 
 server:
   port: ${SERVER_PORT:8080}

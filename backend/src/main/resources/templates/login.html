@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Connexion · Gestion des stages</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+	<script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<main class="login">
+	<h1>Gestion des stages et du suivi des étudiants</h1>
+	<div class="notice is-critical" role="alert" th:if="${param.erreur != null}">
+		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
+		<p>Email ou mot de passe incorrect, ou compte désactivé.</p>
+	</div>
+	<div class="notice is-info" role="status" th:if="${param.fin != null}">
+		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg>
+		<p>Votre session est terminée. Connectez-vous de nouveau.</p>
+	</div>
+	<div class="notice is-good" role="status" th:if="${param.modifie != null}">
+		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+		<p>Mot de passe modifié. Connectez-vous avec le nouveau.</p>
+	</div>
+	<div class="notice is-good" role="status" th:if="${param.deconnexion != null}">
+		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+		<p>Vous êtes déconnecté.</p>
+	</div>
+	<form class="card login-form" method="post" th:action="@{/connexion}">
+		<h2>Connexion</h2>
+		<div class="field">
+			<label for="email">Email</label>
+			<input id="email" name="email" type="email" autocomplete="username" required>
+		</div>
+		<div class="field">
+			<label for="password">Mot de passe</label>
+			<input id="password" name="password" type="password" autocomplete="current-password" required>
+		</div>
+		<button class="button" type="submit">Se connecter</button>
+	</form>
+	<p class="muted">Pas encore de mot de passe, ou mot de passe oublié ? L'administration peut vous en donner un provisoire.</p>
+</main>
+</body>
+</html>

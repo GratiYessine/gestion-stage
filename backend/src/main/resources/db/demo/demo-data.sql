@@ -1,5 +1,5 @@
 -- Fictional records for demonstrations. Dates follow the day of loading.
--- The password hash '!' matches no password, so nobody can log in with these accounts.
+-- The password hash '!' matches no password. DemoDataLoader then gives one to three accounts.
 
 INSERT INTO users (first_name, last_name, email, password_hash, enabled) VALUES
     ('Leïla', 'Mansour', 'leila.mansour@iit.test', '!', true),

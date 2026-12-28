@@ -10,8 +10,8 @@ public class Administrator extends User {
 	protected Administrator() {
 	}
 
-	public Administrator(String firstName, String lastName, String email, String passwordHash) {
-		super(firstName, lastName, email, passwordHash);
+	public Administrator(String firstName, String lastName, String email) {
+		super(firstName, lastName, email);
 	}
 
 	@Override

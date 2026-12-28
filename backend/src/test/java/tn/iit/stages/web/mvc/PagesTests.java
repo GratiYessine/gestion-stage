@@ -8,30 +8,25 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.DefaultApplicationArguments;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import tn.iit.stages.TestcontainersConfiguration;
+import org.springframework.web.context.WebApplicationContext;
+import tn.iit.stages.DemoApplicationTest;
+import tn.iit.stages.DemoLogin;
 
 /**
  * Renders every page with the demo records, from the database to the HTML.
  */
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("demo")
-@Import(TestcontainersConfiguration.class)
+@DemoApplicationTest
 class PagesTests {
 
-	@Autowired
 	private MockMvc mockMvc;
 
 	@Autowired
@@ -40,9 +35,14 @@ class PagesTests {
 	@Autowired
 	private ApplicationRunner demoDataLoader;
 
+	@BeforeEach
+	void logIn(@Autowired WebApplicationContext context) {
+		mockMvc = DemoLogin.loggedInEverySpace(context);
+	}
+
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', textBlock = """
-			/                                   | Choisissez votre espace
+			/mot-de-passe                       | Changer de mot de passe
 			/admin                              | Stages par filière
 			/admin/stages                       | Tous les stages
 			/admin/stages?q=numérix             | Portail de réservation en ligne

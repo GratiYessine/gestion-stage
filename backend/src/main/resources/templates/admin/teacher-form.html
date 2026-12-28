@@ -14,6 +14,7 @@
 			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Ajouter l’enseignant' : 'Enregistrer'}, '/admin/enseignants')}"></div>
 		</form>
 	</section>
+	<th:block th:if="${id != null}"><section th:replace="~{fragments/forms :: password(${'/admin/enseignants/' + id + '/mot-de-passe'}, ${passwordState})}"></section></th:block>
 	<th:block th:if="${id != null}"><section th:replace="~{fragments/forms :: deletion(${'/admin/enseignants/' + id + '/suppression'}, ${deletable}, 'Supprimer définitivement cet enseignant ?', #{rule.TEACHER_LINKED})}"></section></th:block>
 </main>
 </body>

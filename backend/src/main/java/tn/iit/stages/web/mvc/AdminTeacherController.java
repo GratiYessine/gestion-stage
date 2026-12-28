@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import tn.iit.stages.dto.TeacherForm;
+import tn.iit.stages.service.AccountService;
 import tn.iit.stages.service.PeopleService;
 
 @Controller
@@ -23,8 +24,11 @@ class AdminTeacherController extends AdminPages {
 
 	private final PeopleService people;
 
-	AdminTeacherController(PeopleService people) {
+	private final AccountService accounts;
+
+	AdminTeacherController(PeopleService people, AccountService accounts) {
 		this.people = people;
+		this.accounts = accounts;
 	}
 
 	@GetMapping("/nouveau")
@@ -51,6 +55,15 @@ class AdminTeacherController extends AdminPages {
 				() -> people.updateTeacher(id, form));
 	}
 
+	/**
+	 * The password is shown once, on the next page.
+	 */
+	@PostMapping("/{id}/mot-de-passe")
+	String resetPassword(@PathVariable Long id, RedirectAttributes redirect) {
+		redirect.addFlashAttribute("temporaryPassword", people.resetTeacherPassword(id));
+		return "redirect:" + LIST + "/" + id;
+	}
+
 	@PostMapping("/{id}/suppression")
 	String delete(@PathVariable Long id, RedirectAttributes redirect) {
 		return Forms.act(redirect, LIST, "teacher.deleted", () -> people.deleteTeacher(id));
@@ -59,6 +72,7 @@ class AdminTeacherController extends AdminPages {
 	private String editPage(Long id, Model model) {
 		model.addAttribute("id", id);
 		model.addAttribute("deletable", people.canDeleteTeacher(id));
+		model.addAttribute("passwordState", accounts.passwordState(id));
 		return FORM;
 	}
 

@@ -8,6 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 
 /**
@@ -38,7 +40,13 @@ public abstract class User {
 	private String email;
 
 	@Column(nullable = false)
-	private String passwordHash;
+	private String passwordHash = NO_PASSWORD;
+
+	@Column(nullable = false)
+	private boolean passwordTemporary;
+
+	/** Null as long as the account has no password. */
+	private Instant passwordChangedAt;
 
 	@Column(nullable = false)
 	private boolean enabled = true;
@@ -46,11 +54,10 @@ public abstract class User {
 	protected User() {
 	}
 
-	protected User(String firstName, String lastName, String email, String passwordHash) {
+	protected User(String firstName, String lastName, String email) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.email = normalizeEmail(email);
-		this.passwordHash = passwordHash;
 	}
 
 	/**
@@ -67,6 +74,31 @@ public abstract class User {
 		this.lastName = lastName;
 		this.email = normalizeEmail(email);
 		this.enabled = enabled;
+	}
+
+	/**
+	 * Password given by the administration, to be replaced by its owner.
+	 */
+	public void giveTemporaryPassword(String hash, Instant at) {
+		setPassword(hash, true, at);
+	}
+
+	public void choosePassword(String hash, Instant at) {
+		setPassword(hash, false, at);
+	}
+
+	private void setPassword(String hash, boolean temporary, Instant at) {
+		this.passwordHash = hash;
+		this.passwordTemporary = temporary;
+		// Precision of the database, so that the value read later is equal
+		this.passwordChangedAt = at.truncatedTo(ChronoUnit.MICROS);
+	}
+
+	public PasswordState passwordState() {
+		if (passwordChangedAt == null) {
+			return PasswordState.NONE;
+		}
+		return passwordTemporary ? PasswordState.TEMPORARY : PasswordState.CHOSEN;
 	}
 
 	public Long getId() {
@@ -87,6 +119,14 @@ public abstract class User {
 
 	public String getPasswordHash() {
 		return passwordHash;
+	}
+
+	public boolean isPasswordTemporary() {
+		return passwordTemporary;
+	}
+
+	public Instant getPasswordChangedAt() {
+		return passwordChangedAt;
 	}
 
 	public boolean isEnabled() {

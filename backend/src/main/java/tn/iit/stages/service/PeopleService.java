@@ -18,12 +18,14 @@ import tn.iit.stages.repository.TeacherRepository;
 import tn.iit.stages.repository.UserRepository;
 
 /**
- * Accounts of students and teachers. A new account has no password until the login step
- * lets its owner choose one.
+ * Accounts of students and teachers. A new account has no password until an administrator
+ * creates a temporary one.
  */
 @Service
 @Transactional
 public class PeopleService {
+
+	private final AccountService accounts;
 
 	private final UserRepository users;
 
@@ -35,8 +37,9 @@ public class PeopleService {
 
 	private final ObservationRepository observations;
 
-	PeopleService(UserRepository users, StudentRepository students, TeacherRepository teachers,
-			InternshipRepository internships, ObservationRepository observations) {
+	PeopleService(AccountService accounts, UserRepository users, StudentRepository students,
+			TeacherRepository teachers, InternshipRepository internships, ObservationRepository observations) {
+		this.accounts = accounts;
 		this.users = users;
 		this.students = students;
 		this.teachers = teachers;
@@ -54,8 +57,8 @@ public class PeopleService {
 	public void createStudent(StudentForm form) {
 		require(!users.existsByEmail(User.normalizeEmail(form.email())), BusinessRule.EMAIL_TAKEN);
 		require(!students.existsByStudentNumber(form.studentNumber()), BusinessRule.STUDENT_NUMBER_TAKEN);
-		students.save(new Student(form.firstName(), form.lastName(), form.email(), User.NO_PASSWORD,
-				form.studentNumber(), form.program()));
+		students.save(new Student(form.firstName(), form.lastName(), form.email(), form.studentNumber(),
+				form.program()));
 	}
 
 	public void updateStudent(Long id, StudentForm form) {
@@ -64,6 +67,13 @@ public class PeopleService {
 		require(!students.existsByStudentNumberAndIdNot(form.studentNumber(), id), BusinessRule.STUDENT_NUMBER_TAKEN);
 		student.update(form.firstName(), form.lastName(), form.email(), form.studentNumber(), form.program(),
 				form.enabled());
+	}
+
+	/**
+	 * Returns the new temporary password, which cannot be read again later.
+	 */
+	public String resetStudentPassword(Long id) {
+		return accounts.issueTemporaryPassword(findStudent(id));
 	}
 
 	@Transactional(readOnly = true)
@@ -86,14 +96,20 @@ public class PeopleService {
 
 	public void createTeacher(TeacherForm form) {
 		require(!users.existsByEmail(User.normalizeEmail(form.email())), BusinessRule.EMAIL_TAKEN);
-		teachers.save(new Teacher(form.firstName(), form.lastName(), form.email(), User.NO_PASSWORD,
-				form.department()));
+		teachers.save(new Teacher(form.firstName(), form.lastName(), form.email(), form.department()));
 	}
 
 	public void updateTeacher(Long id, TeacherForm form) {
 		Teacher teacher = findTeacher(id);
 		requireFreeEmail(form.email(), id);
 		teacher.update(form.firstName(), form.lastName(), form.email(), form.department(), form.enabled());
+	}
+
+	/**
+	 * Returns the new temporary password, which cannot be read again later.
+	 */
+	public String resetTeacherPassword(Long id) {
+		return accounts.issueTemporaryPassword(findTeacher(id));
 	}
 
 	@Transactional(readOnly = true)

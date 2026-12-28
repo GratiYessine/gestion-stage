@@ -18,7 +18,7 @@
 				<th:block th:case="'student'">Espace étudiant</th:block>
 			</small>
 		</a>
-		<nav class="nav" aria-label="Menu principal" th:switch="${space}">
+		<nav class="nav" aria-label="Menu principal" th:if="${space != null}" th:switch="${space}">
 			<th:block th:case="'admin'">
 				<div>
 					<p class="nav-title">Pilotage</p>
@@ -55,8 +55,11 @@
 			</div>
 		</nav>
 		<div class="sidebar-foot">
-			<span th:if="${user != null}" th:text="${user.name}">Nom</span>
-			<a th:href="@{/}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#switch}"/></svg>Changer d'espace</a>
+			<span th:text="${user.name}">Nom</span>
+			<a th:if="${space != null}" th:href="@{/mot-de-passe}" th:attr="aria-current=${active == 'password'} ? 'page' : null"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg>Mot de passe</a>
+			<form method="post" th:action="@{/deconnexion}">
+				<button class="link-button" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#logout}"/></svg>Se déconnecter</button>
+			</form>
 		</div>
 	</header>
 	<div>

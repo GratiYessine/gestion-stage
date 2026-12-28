@@ -13,8 +13,8 @@
 		<p th:text="#{${reason}}">Raison</p>
 	</th:block>
 	<th:block th:if="${reason == null}">
-		<h1 th:text="${status == 404} ? 'Page introuvable' : 'La page n\'a pas pu s\'afficher'">Erreur</h1>
-		<p th:text="${status == 404} ? 'Cette adresse n\'existe pas, ou vous n\'avez pas accès à ce stage.' : 'Vérifiez l\'adresse, puis réessayez. Si le problème continue, prévenez l\'administration.'">Explication</p>
+		<h1 th:text="${status == 403} ? 'Accès refusé' : (${status == 404} ? 'Page introuvable' : 'La page n\'a pas pu s\'afficher')">Erreur</h1>
+		<p th:text="${status == 403} ? 'Cette page ne fait pas partie de votre espace, ou le formulaire a expiré.' : (${status == 404} ? 'Cette adresse n\'existe pas, ou vous n\'avez pas accès à ce stage.' : 'Vérifiez l\'adresse, puis réessayez. Si le problème continue, prévenez l\'administration.')">Explication</p>
 	</th:block>
 	<p><a class="button" th:href="@{/}">Revenir à l'accueil</a></p>
 </main>

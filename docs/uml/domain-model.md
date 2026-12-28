@@ -15,8 +15,13 @@ classDiagram
         -String lastName
         -String email
         -String passwordHash
+        -boolean passwordTemporary
+        -Instant passwordChangedAt
         -boolean enabled
         +role()* Role
+        +giveTemporaryPassword(String, Instant)
+        +choosePassword(String, Instant)
+        +passwordState() PasswordState
         #updateAccount(String, String, String, boolean)
     }
     class Administrator
@@ -105,6 +110,12 @@ classDiagram
         TEACHER
         STUDENT
     }
+    class PasswordState {
+        <<enumeration>>
+        NONE
+        TEMPORARY
+        CHOSEN
+    }
     class InternshipStatus {
         <<enumeration>>
         PLANNED
@@ -136,6 +147,7 @@ classDiagram
     User <|-- Teacher
     User <|-- Student
     User ..> Role
+    User ..> PasswordState
 
     Teacher "1" -- "0..*" Observation : rédige
     Teacher "0..1" -- "0..*" Internship : encadre
@@ -206,6 +218,9 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 10. L'encadrant définit les étapes du stage. Une étape déjà commencée n'est plus supprimable.
 11. L'étudiant déclare son avancement et dépose ses livrables seulement quand le stage est `IN_PROGRESS`.
 12. Le compte rendu s'écrit après l'heure de la réunion, et jamais pour une réunion annulée.
+13. Un nouveau compte n'a pas de mot de passe. L'administrateur en donne un provisoire, que la personne remplace à la première connexion.
+14. Un compte désactivé ou sans mot de passe ne peut pas se connecter.
+15. Le nouveau mot de passe a au moins 12 caractères et diffère de l'actuel.
 
 | Règle | Service ou formulaire | Entité | Base de données |
 |---|---|---|---|
@@ -221,8 +236,11 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 | 10. Suppression d'une étape | `SupervisionService` | `Internship.removeStep` | |
 | 11. Stage en cours | `StudentWorkService` | | |
 | 12. Compte rendu | `SupervisionService` | `Meeting.report` pour l'annulation | |
+| 13. Mot de passe provisoire | `AccountService`, `AccountSessionFilter` | `User.passwordState` | `ck_users_password_date` |
+| 14. Accès au compte | `AccountService`, Spring Security | | |
+| 15. Nouveau mot de passe | `PasswordForm`, `AccountService` | | |
 
-Les droits (règles 4 et 5) dépendent de l'identité de l'utilisateur. Les services les vérifient déjà, mais cette identité est provisoire jusqu'à l'étape de connexion.
+Les droits (règles 4 et 5) dépendent de la personne connectée. Les services reçoivent son identifiant depuis la session. Le détail est dans [l'architecture](../architecture.md#connexion-et-droits).
 
 ## Couverture du cahier des charges
 

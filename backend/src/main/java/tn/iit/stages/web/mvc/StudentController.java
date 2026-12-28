@@ -1,6 +1,7 @@
 package tn.iit.stages.web.mvc;
 
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,10 +12,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import tn.iit.stages.dto.CurrentUser;
 import tn.iit.stages.dto.DeliverableForm;
 import tn.iit.stages.dto.ProgressForm;
-import tn.iit.stages.service.CurrentUserService;
-import tn.iit.stages.service.CurrentUserService.CurrentUser;
 import tn.iit.stages.service.InternshipService;
 import tn.iit.stages.service.StudentWorkService;
 
@@ -30,14 +30,11 @@ class StudentController {
 
 	private static final String DELIVERABLE_FORM = "student/deliverable-form";
 
-	private final CurrentUserService currentUser;
-
 	private final InternshipService internships;
 
 	private final StudentWorkService work;
 
-	StudentController(CurrentUserService currentUser, InternshipService internships, StudentWorkService work) {
-		this.currentUser = currentUser;
+	StudentController(InternshipService internships, StudentWorkService work) {
 		this.internships = internships;
 		this.work = work;
 	}
@@ -48,14 +45,14 @@ class StudentController {
 	}
 
 	@ModelAttribute("user")
-	CurrentUser user() {
-		return currentUser.student();
+	CurrentUser user(@AuthenticationPrincipal CurrentUser user) {
+		return user;
 	}
 
 	@GetMapping
-	String internship(@RequestParam(defaultValue = "etapes") String onglet, @ModelAttribute("user") CurrentUser user,
+	String internship(@RequestParam(defaultValue = "etapes") String onglet, @AuthenticationPrincipal CurrentUser user,
 			Model model) {
-		return internships.findForStudent(user.id()).map(internship -> {
+		return internships.findForStudent(user.getId()).map(internship -> {
 			model.addAttribute("internship", internship);
 			model.addAttribute("tab", InternshipTab.of(onglet));
 			model.addAttribute("base", HOME);
@@ -64,17 +61,17 @@ class StudentController {
 	}
 
 	@GetMapping("/etapes/{id}")
-	String declareProgress(@PathVariable Long id, @ModelAttribute("user") CurrentUser user, Model model) {
-		model.addAttribute("form", work.progress(user.id(), id));
+	String declareProgress(@PathVariable Long id, @AuthenticationPrincipal CurrentUser user, Model model) {
+		model.addAttribute("form", work.progress(user.getId(), id));
 		return progressPage(id, user, model);
 	}
 
 	@PostMapping("/etapes/{id}")
-	String declareProgress(@PathVariable Long id, @ModelAttribute("user") CurrentUser user,
+	String declareProgress(@PathVariable Long id, @AuthenticationPrincipal CurrentUser user,
 			@Valid @ModelAttribute("form") ProgressForm form, BindingResult errors, Model model,
 			RedirectAttributes redirect) {
 		return Forms.submit(errors, redirect, progressPage(id, user, model), HOME, "progress.declared",
-				() -> work.declareProgress(user.id(), id, form));
+				() -> work.declareProgress(user.getId(), id, form));
 	}
 
 	@GetMapping("/livrables/nouveau")
@@ -84,29 +81,29 @@ class StudentController {
 	}
 
 	@PostMapping("/livrables/nouveau")
-	String submitDeliverable(@ModelAttribute("user") CurrentUser user,
+	String submitDeliverable(@AuthenticationPrincipal CurrentUser user,
 			@Valid @ModelAttribute("form") DeliverableForm form, BindingResult errors, RedirectAttributes redirect) {
 		return Forms.submit(errors, redirect, DELIVERABLE_FORM, DELIVERABLES, "deliverable.created",
-				() -> work.submitDeliverable(user.id(), form));
+				() -> work.submitDeliverable(user.getId(), form));
 	}
 
 	@GetMapping("/livrables/{id}")
-	String editDeliverable(@PathVariable Long id, @ModelAttribute("user") CurrentUser user, Model model) {
-		model.addAttribute("form", work.deliverable(user.id(), id));
+	String editDeliverable(@PathVariable Long id, @AuthenticationPrincipal CurrentUser user, Model model) {
+		model.addAttribute("form", work.deliverable(user.getId(), id));
 		return deliverablePage(id, model);
 	}
 
 	@PostMapping("/livrables/{id}")
-	String editDeliverable(@PathVariable Long id, @ModelAttribute("user") CurrentUser user,
+	String editDeliverable(@PathVariable Long id, @AuthenticationPrincipal CurrentUser user,
 			@Valid @ModelAttribute("form") DeliverableForm form, BindingResult errors, Model model,
 			RedirectAttributes redirect) {
 		return Forms.submit(errors, redirect, deliverablePage(id, model), DELIVERABLES, "deliverable.updated",
-				() -> work.updateDeliverable(user.id(), id, form));
+				() -> work.updateDeliverable(user.getId(), id, form));
 	}
 
 	private String progressPage(Long id, CurrentUser user, Model model) {
 		model.addAttribute("id", id);
-		model.addAttribute("stepTitle", work.stepTitle(user.id(), id));
+		model.addAttribute("stepTitle", work.stepTitle(user.getId(), id));
 		return PROGRESS_FORM;
 	}
 

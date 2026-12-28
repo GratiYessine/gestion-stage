@@ -31,7 +31,7 @@ class UserRepositoryTests {
 
 	@Test
 	void eachKindOfUserIsReadBackWithItsOwnData() {
-		users.save(new Administrator("Ada", "Admin", "admin@iit.test", "hash"));
+		users.save(new Administrator("Ada", "Admin", "admin@iit.test"));
 		users.save(TestData.teacher("t"));
 		users.save(TestData.student("s"));
 		entityManager.flush();

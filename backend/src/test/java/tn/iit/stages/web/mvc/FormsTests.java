@@ -13,34 +13,28 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import jakarta.persistence.EntityManager;
 import org.hamcrest.FeatureMatcher;
 import org.hamcrest.Matcher;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.util.HtmlUtils;
-import tn.iit.stages.TestcontainersConfiguration;
+import org.springframework.web.context.WebApplicationContext;
+import tn.iit.stages.DemoApplicationTest;
+import tn.iit.stages.DemoLogin;
 
 /**
  * Every form and button, from the request to the database, on the demo records. Each test
- * is rolled back. The current teacher is Leïla Mansour and the current student is Yasmine
- * Gharbi (GL-2401).
+ * is rolled back. The teacher is Leïla Mansour and the student is Yasmine Gharbi (GL-2401).
  */
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("demo")
-@Import(TestcontainersConfiguration.class)
+@DemoApplicationTest
 @Transactional
 class FormsTests {
 
-	@Autowired
 	private MockMvc mockMvc;
 
 	@Autowired
@@ -48,6 +42,11 @@ class FormsTests {
 
 	@Autowired
 	private EntityManager entityManager;
+
+	@BeforeEach
+	void logIn(@Autowired WebApplicationContext context) {
+		mockMvc = DemoLogin.loggedInEverySpace(context);
+	}
 
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', textBlock = """

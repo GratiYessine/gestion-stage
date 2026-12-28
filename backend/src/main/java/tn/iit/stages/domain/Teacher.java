@@ -14,8 +14,8 @@ public class Teacher extends User {
 	protected Teacher() {
 	}
 
-	public Teacher(String firstName, String lastName, String email, String passwordHash, String department) {
-		super(firstName, lastName, email, passwordHash);
+	public Teacher(String firstName, String lastName, String email, String department) {
+		super(firstName, lastName, email);
 		this.department = department;
 	}
 

@@ -17,9 +17,8 @@ public class Student extends User {
 	protected Student() {
 	}
 
-	public Student(String firstName, String lastName, String email, String passwordHash, String studentNumber,
-			String program) {
-		super(firstName, lastName, email, passwordHash);
+	public Student(String firstName, String lastName, String email, String studentNumber, String program) {
+		super(firstName, lastName, email);
 		this.studentNumber = studentNumber;
 		this.program = program;
 	}

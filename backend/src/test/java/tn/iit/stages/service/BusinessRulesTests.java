@@ -3,21 +3,13 @@ package tn.iit.stages.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
-import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Import;
 import tn.iit.stages.TestData;
-import tn.iit.stages.TestcontainersConfiguration;
 import tn.iit.stages.domain.Company;
 import tn.iit.stages.domain.Internship;
 import tn.iit.stages.domain.InternshipStatus;
@@ -42,14 +34,10 @@ import tn.iit.stages.exception.BusinessRuleException;
 import tn.iit.stages.exception.ResourceNotFoundException;
 
 /**
- * Every rule that can refuse an action, seen on 1 April 2027 at 9:00 in Tunis.
+ * Every rule that can refuse an action.
  */
-@DataJpaTest
-@Import({ TestcontainersConfiguration.class, PeopleService.class, CompanyService.class, InternshipAdminService.class,
-		SupervisionService.class, StudentWorkService.class, BusinessRulesTests.FixedClock.class })
+@ServiceRulesTest
 class BusinessRulesTests {
-
-	private static final Instant NOW = Instant.parse("2027-04-01T08:00:00Z");
 
 	private static final LocalDateTime LOCAL_NOW = LocalDateTime.of(2027, 4, 1, 9, 0);
 
@@ -244,7 +232,7 @@ class BusinessRulesTests {
 		reload();
 
 		assertThat(internship().getSteps().getFirst().status()).isEqualTo(StepStatus.VALIDATED);
-		assertThat(internship().getSteps().getFirst().getValidatedAt()).isEqualTo(NOW);
+		assertThat(internship().getSteps().getFirst().getValidatedAt()).isEqualTo(ServiceRulesTest.NOW);
 		refused(BusinessRule.STEP_LOCKED,
 				() -> work.declareProgress(student.getId(), stepId, new ProgressForm(50, null)));
 		refused(BusinessRule.STEP_LOCKED,
@@ -304,7 +292,7 @@ class BusinessRulesTests {
 		work.submitDeliverable(student.getId(), deliverable());
 		reload();
 		Long deliverableId = internship().getDeliverables().getFirst().getId();
-		assertThat(internship().getDeliverables().getFirst().getSubmittedAt()).isEqualTo(NOW);
+		assertThat(internship().getDeliverables().getFirst().getSubmittedAt()).isEqualTo(ServiceRulesTest.NOW);
 		notFound(() -> work.updateDeliverable(other.getId(), deliverableId, deliverable()));
 		work.updateDeliverable(student.getId(), deliverableId, new DeliverableForm("Corrigé", null, null));
 		reload();
@@ -365,16 +353,6 @@ class BusinessRulesTests {
 
 	private static DeliverableForm deliverable() {
 		return new DeliverableForm("Rapport", null, "https://exemple.test/rapport");
-	}
-
-	@TestConfiguration(proxyBeanMethods = false)
-	static class FixedClock {
-
-		@Bean
-		Clock clock() {
-			return Clock.fixed(NOW, ZoneId.of("Africa/Tunis"));
-		}
-
 	}
 
 }
