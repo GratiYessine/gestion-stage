@@ -1,0 +1,69 @@
+:root {
+	--ink: #1c2733;
+	--muted: #51606f;
+	--line: #d5dce3;
+	--surface: #ffffff;
+	--background: #f4f6f8;
+	--accent: #0b5cab;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--background);
+	color: var(--ink);
+	font-family: "Segoe UI", system-ui, sans-serif;
+	line-height: 1.5;
+}
+
+.site-header {
+	background: var(--surface);
+	border-bottom: 1px solid var(--line);
+	padding: 1rem 1.5rem;
+}
+
+.brand {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.page {
+	margin: 0 auto;
+	max-width: 64rem;
+	padding: 2.5rem 1.5rem;
+}
+
+.page h1 {
+	font-size: 1.75rem;
+	margin: 0 0 0.5rem;
+}
+
+.roles {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	list-style: none;
+	margin: 2rem 0 0;
+	padding: 0;
+}
+
+.roles li {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+	padding: 1.25rem;
+}
+
+.roles h2 {
+	font-size: 1.05rem;
+	margin: 0 0 0.35rem;
+}
+
+.roles p {
+	color: var(--muted);
+	margin: 0;
+}

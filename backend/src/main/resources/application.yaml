@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: gestion-stages
+  config:
+    # Local settings only; see .env.example. Environment variables take precedence.
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

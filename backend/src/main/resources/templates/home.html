@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gestion des stages</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="site-header">
+	<a class="brand" th:href="@{/}">Gestion des stages</a>
+</header>
+<main class="page">
+	<h1>Gestion des stages et du suivi des étudiants</h1>
+	<p>L'application réunit les étudiants en stage, les entreprises d'accueil et les enseignants encadrants.</p>
+	<ul class="roles">
+		<li>
+			<h2>Administrateur pédagogique</h2>
+			<p>Gère les étudiants, les enseignants, les entreprises et les affectations.</p>
+		</li>
+		<li>
+			<h2>Enseignant encadrant</h2>
+			<p>Suit ses étudiants, planifie les réunions et valide les étapes du stage.</p>
+		</li>
+		<li>
+			<h2>Étudiant stagiaire</h2>
+			<p>Déclare son avancement, dépose ses livrables et lit les observations.</p>
+		</li>
+	</ul>
+</main>
+</body>
+</html>
