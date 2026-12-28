@@ -13,7 +13,7 @@
 			<thead><tr><th scope="col">Date</th><th scope="col">Étudiant</th><th scope="col">Objet et compte rendu</th><th scope="col">Lieu</th><th scope="col">État</th></tr></thead>
 			<tbody>
 			<tr th:each="meeting : ${meetings}">
-				<td class="period"><span th:text="${#temporals.format(meeting.scheduledAt, 'dd/MM/yyyy')}">Date</span><span class="sub" th:text="${#temporals.format(meeting.scheduledAt, 'HH:mm')}">Heure</span></td>
+				<td class="period"><div class="person"><span th:replace="~{fragments/components :: day(${meeting.scheduledAt})}"></span><div><span th:text="${#temporals.format(meeting.scheduledAt, 'dd/MM/yyyy')}">Date</span><span class="sub" th:text="${#temporals.format(meeting.scheduledAt, 'HH:mm')}">Heure</span></div></div></td>
 				<td><a th:href="@{|/enseignant/stages/${meeting.internshipId}|(onglet='reunions')}" th:text="${meeting.studentName}">Étudiant</a></td>
 				<td><span th:text="${meeting.agenda}">Objet</span><span class="sub" th:if="${meeting.summary != null}" th:text="${meeting.summary}">Compte rendu</span></td>
 				<td th:text="${meeting.location}">Lieu</td>

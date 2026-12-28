@@ -30,7 +30,7 @@ public class SecurityConfig {
 
 	static final String SESSION_ENDED = LOGIN + "?fin";
 
-	static final String[] STATIC_FILES = { "/css/**", "/js/**", "/icons.svg" };
+	static final String[] STATIC_FILES = { "/css/**", "/js/**", "/icons.svg", "/favicon.svg" };
 
 	/**
 	 * Only files of this site, except the width of the progress bars, set in the pages.

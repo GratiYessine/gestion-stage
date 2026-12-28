@@ -4,10 +4,12 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Page indisponible · Gestion des stages</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
+<body class="error-page">
 <main class="entrance">
+	<svg class="mark" aria-hidden="true"><use th:href="@{/icons.svg#mark}"/></svg>
 	<th:block th:if="${reason != null}">
 		<h1>Action impossible</h1>
 		<p th:text="#{${reason}}">Raison</p>

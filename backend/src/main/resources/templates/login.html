@@ -4,41 +4,63 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Connexion · Gestion des stages</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 	<script defer th:src="@{/js/app.js}"></script>
 </head>
-<body>
-<main class="login">
-	<h1>Gestion des stages et du suivi des étudiants</h1>
-	<div class="notice is-critical" role="alert" th:if="${param.erreur != null}">
-		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
-		<p>Email ou mot de passe incorrect, ou compte désactivé.</p>
+<body class="login">
+<header class="login-panel">
+	<p class="brand"><svg class="mark" aria-hidden="true"><use th:href="@{/icons.svg#mark}"/></svg><span>Gestion des stages<small>Suivi des étudiants</small></span></p>
+	<div class="login-message">
+		<p class="login-title">Le stage,<br>étape par étape</p>
+		<p>Les étudiants déclarent leur avancement, les encadrants valident, l'administration suit l'ensemble.</p>
 	</div>
-	<div class="notice is-info" role="status" th:if="${param.fin != null}">
-		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg>
-		<p>Votre session est terminée. Connectez-vous de nouveau.</p>
-	</div>
-	<div class="notice is-good" role="status" th:if="${param.modifie != null}">
-		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
-		<p>Mot de passe modifié. Connectez-vous avec le nouveau.</p>
-	</div>
-	<div class="notice is-good" role="status" th:if="${param.deconnexion != null}">
-		<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
-		<p>Vous êtes déconnecté.</p>
-	</div>
-	<form class="card login-form" method="post" th:action="@{/connexion}">
-		<h2>Connexion</h2>
-		<div class="field">
-			<label for="email">Email</label>
-			<input id="email" name="email" type="email" autocomplete="username" required>
+	<!-- Same states and colours as the progress panel of an internship -->
+	<svg class="stairs" viewBox="0 60 720 370" role="img" aria-label="Exemple : deux étapes validées par l'encadrant, une étape déclarée par l'étudiant, une étape à faire">
+		<path class="stairs-body" d="M0 350H183q12 0 12-12V277q0-12 12-12H358q12 0 12-12V192q0-12 12-12H533q12 0 12-12V107q0-12 12-12H720V430H0Z"/>
+		<path class="stairs-line" d="M0 350H183q12 0 12-12V277q0-12 12-12H358q12 0 12-12V192q0-12 12-12H533q12 0 12-12V107q0-12 12-12H720"/>
+		<path class="stairs-done" pathLength="1" d="M0 350H183q12 0 12-12V277q0-12 12-12H358q12 0 12-12V192q0-12 12-12H457"/>
+		<g class="is-good" transform="translate(98 350)"><circle r="19"/><path d="M-7 .5l5 5 9-10"/><text class="stairs-step" y="46">Cahier des charges</text><text y="67">Validée par l'encadrant</text></g>
+		<g class="is-good" transform="translate(282 265)"><circle r="19"/><path d="M-7 .5l5 5 9-10"/><text class="stairs-step" y="46">Conception</text><text y="67">Validée par l'encadrant</text></g>
+		<g class="is-warning" transform="translate(457 180)"><circle r="19"/><path d="M0-8V0l5 4"/><text class="stairs-step" y="46">Développement</text><text y="67">Déclarée par l'étudiant</text></g>
+		<g transform="translate(632 95)"><circle r="19"/><text class="stairs-step" y="46">Rapport final</text><text y="67">À faire</text></g>
+	</svg>
+</header>
+<main class="login-main">
+	<div class="login-box">
+		<h1>Connexion</h1>
+		<div class="notice is-critical" role="alert" th:if="${param.erreur != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
+			<p>Email ou mot de passe incorrect, ou compte désactivé.</p>
 		</div>
-		<div class="field">
-			<label for="password">Mot de passe</label>
-			<input id="password" name="password" type="password" autocomplete="current-password" required>
+		<div class="notice is-info" role="status" th:if="${param.fin != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg>
+			<p>Votre session est terminée. Connectez-vous de nouveau.</p>
 		</div>
-		<button class="button" type="submit">Se connecter</button>
-	</form>
-	<p class="muted">Pas encore de mot de passe, ou mot de passe oublié ? L'administration peut vous en donner un provisoire.</p>
+		<div class="notice is-good" role="status" th:if="${param.modifie != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+			<p>Mot de passe modifié. Connectez-vous avec le nouveau.</p>
+		</div>
+		<div class="notice is-good" role="status" th:if="${param.deconnexion != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+			<p>Vous êtes déconnecté.</p>
+		</div>
+		<form class="login-form" method="post" th:action="@{/connexion}">
+			<div class="field">
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" autocomplete="username" required autofocus>
+			</div>
+			<div class="field">
+				<label for="password">Mot de passe</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" required>
+			</div>
+			<button class="button" type="submit">Se connecter</button>
+		</form>
+		<div class="login-help">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg>
+			<p><strong>Pas encore de mot de passe, ou mot de passe oublié ?</strong> L'administration peut vous en donner un provisoire.</p>
+		</div>
+	</div>
 </main>
 </body>
 </html>

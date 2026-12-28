@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title th:text="|${title} · Gestion des stages|">Gestion des stages</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
 	<link rel="stylesheet" th:href="@{/css/app.css}">
 	<script defer th:src="@{/js/app.js}"></script>
 </head>
@@ -11,12 +12,12 @@
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="shell">
 	<header class="sidebar">
-		<a class="brand" th:href="@{/}">Gestion des stages
+		<a class="brand" th:href="@{/}"><svg class="mark" aria-hidden="true"><use th:href="@{/icons.svg#mark}"/></svg><span>Gestion des stages
 			<small th:switch="${space}">
 				<th:block th:case="'admin'">Administration pédagogique</th:block>
 				<th:block th:case="'teacher'">Espace enseignant</th:block>
 				<th:block th:case="'student'">Espace étudiant</th:block>
-			</small>
+			</small></span>
 		</a>
 		<nav class="nav" aria-label="Menu principal" th:if="${space != null}" th:switch="${space}">
 			<th:block th:case="'admin'">
@@ -55,10 +56,10 @@
 			</div>
 		</nav>
 		<div class="sidebar-foot">
-			<span th:text="${user.name}">Nom</span>
-			<a th:if="${space != null}" th:href="@{/mot-de-passe}" th:attr="aria-current=${active == 'password'} ? 'page' : null"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg>Mot de passe</a>
+			<p class="person"><span th:replace="~{fragments/components :: avatar(${user.name})}"></span><span class="account-name" th:text="${user.name}">Nom</span></p>
+			<a th:if="${space != null}" th:href="@{/mot-de-passe}" th:attr="aria-current=${active == 'password'} ? 'page' : null"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg><span>Mot de passe</span></a>
 			<form method="post" th:action="@{/deconnexion}">
-				<button class="link-button" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#logout}"/></svg>Se déconnecter</button>
+				<button class="link-button" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#logout}"/></svg><span>Se déconnecter</span></button>
 			</form>
 		</div>
 	</header>

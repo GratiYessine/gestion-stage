@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+	<symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f4a829" stroke="none"/><path d="M6 24h7v-7h7v-7h6" fill="none" stroke="#10213f" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+	<symbol id="plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
 	<symbol id="dashboard" viewBox="0 0 20 20"><path d="M3 3h6v7H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 12h6v5H3z"/></symbol>
 	<symbol id="internship" viewBox="0 0 20 20"><path d="M3 6.5h14v10H3zM7 6.5V4h6v2.500M3 11h14M10 10v2"/></symbol>
 	<symbol id="student" viewBox="0 0 20 20"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4M18 8v4.5"/></symbol>

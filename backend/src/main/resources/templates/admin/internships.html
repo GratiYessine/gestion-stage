@@ -7,12 +7,12 @@
 			<h1>Stages</h1>
 			<p th:text="${#lists.size(internships) == 1} ? '1 stage' : |${#lists.size(internships)} stages|">0 stage</p>
 		</div>
-		<a class="button" th:href="@{/admin/stages/nouveau}">Créer un stage</a>
+		<a class="button" th:href="@{/admin/stages/nouveau}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Créer un stage</a>
 	</div>
 	<section class="card" aria-label="Filtres">
 		<form class="filters" method="get" th:action="@{/admin/stages}" th:object="${filter}">
 			<div class="field">
-				<label for="q">Rechercher un étudiant, une entreprise ou un sujet</label>
+				<label for="q">Étudiant, entreprise ou sujet</label>
 				<input id="q" name="q" type="search" th:value="*{q}">
 			</div>
 			<div class="field">

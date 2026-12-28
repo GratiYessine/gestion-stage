@@ -63,7 +63,7 @@ class AccessTests {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = { "/connexion", "/css/app.css", "/js/app.js", "/icons.svg", "/actuator/health" })
+	@ValueSource(strings = { "/connexion", "/css/app.css", "/js/app.js", "/icons.svg", "/favicon.svg", "/actuator/health" })
 	void onlyTheLoginPageAndItsFilesArePublic(String url) throws Exception {
 		mockMvc.perform(get(url)).andExpect(status().isOk());
 	}

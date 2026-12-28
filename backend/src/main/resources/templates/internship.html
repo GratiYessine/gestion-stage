@@ -22,14 +22,14 @@
 			</th:block>
 		</div>
 	</div>
-	<section class="card" aria-label="Avancement du stage" th:unless="${#lists.isEmpty(internship.steps)}">
-		<div class="card-head">
+	<section class="journey" aria-label="Avancement du stage" th:unless="${#lists.isEmpty(internship.steps)}">
+		<div class="journey-head">
 			<h2 th:text="|Étapes validées : ${internship.validatedSteps()} sur ${#lists.size(internship.steps)}|">Étapes</h2>
-			<span class="muted" th:text="|Avancement moyen : ${internship.summary.progressPercent} %|">0 %</span>
+			<span th:text="|Avancement moyen : ${internship.summary.progressPercent} %|">0 %</span>
 		</div>
 		<ol class="track">
-			<li th:each="step : ${internship.steps}" th:classappend="${step.late ? 'is-critical' : (step.status.name() == 'VALIDATED' ? 'is-good' : (step.status.name() == 'DONE' ? 'is-warning' : ''))}">
-				<span class="bar" aria-hidden="true"><span th:style="|width: ${step.completionPercent}%|"></span></span>
+			<li th:each="step : ${internship.steps}" th:classappend="${step.late ? 'is-critical' : (step.status.name() == 'VALIDATED' ? 'is-good' : (step.status.name() == 'DONE' ? 'is-warning' : (step.status.name() == 'IN_PROGRESS' ? 'is-active' : '')))}">
+				<span class="node" aria-hidden="true" th:style="|--done: ${step.completionPercent}%|"><span th:switch="${step.status.name()}"><svg class="icon" th:case="'VALIDATED'"><use th:href="@{/icons.svg#check}"/></svg><svg class="icon" th:case="'DONE'"><use th:href="@{/icons.svg#clock}"/></svg><th:block th:case="*" th:text="${step.position}">1</th:block></span></span>
 				<strong th:text="|${step.position}. ${step.title}|">Étape</strong>
 				<span class="state" th:text="${step.late ? #messages.msg('step.late') : #messages.msg('step.status.' + step.status)} + ', ' + ${step.completionPercent} + ' %'">État</span>
 			</li>
@@ -37,7 +37,7 @@
 	</section>
 	<div class="columns">
 		<section class="card" aria-label="Suivi du stage">
-			<nav class="tabs" aria-label="Sections du stage">
+			<nav class="tabs" th:classappend="${space == 'student'} ? 'is-in-menu'" aria-label="Sections du stage">
 				<a th:href="@{${base}}" th:attr="aria-current=${tab.name() == 'STEPS'} ? 'page' : null">Étapes</a>
 				<a th:href="@{${base}(onglet='reunions')}" th:attr="aria-current=${tab.name() == 'MEETINGS'} ? 'page' : null" th:text="|Réunions (${#lists.size(internship.meetings)})|">Réunions</a>
 				<a th:href="@{${base}(onglet='observations')}" th:attr="aria-current=${tab.name() == 'OBSERVATIONS'} ? 'page' : null" th:text="|Observations (${#lists.size(internship.observations)})|">Observations</a>
@@ -45,9 +45,10 @@
 			</nav>
 			<th:block th:switch="${tab.name()}">
 				<th:block th:case="'MEETINGS'">
-					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/reunions/nouveau|}">Planifier une réunion</a></div>
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/reunions/nouveau|}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Planifier une réunion</a></div>
 					<ul class="rows" th:unless="${#lists.isEmpty(internship.meetings)}">
-						<li th:each="meeting : ${internship.meetings}">
+						<li class="with-lead" th:each="meeting : ${internship.meetings}">
+						<span th:replace="~{fragments/components :: day(${meeting.scheduledAt})}"></span>
 							<div class="row-top"><h3 th:text="${meeting.agenda}">Objet</h3><th:block th:replace="~{fragments/components :: meetingStatus(${meeting.status})}"/></div>
 							<p class="muted" th:text="|${#temporals.format(meeting.scheduledAt, 'EEEE d MMMM yyyy, HH:mm')}, ${meeting.location}|">Date et lieu</p>
 							<p th:if="${meeting.summary != null}" th:text="${meeting.summary}">Compte rendu</p>
@@ -63,9 +64,10 @@
 					<p class="empty" th:if="${#lists.isEmpty(internship.meetings)}">Aucune réunion enregistrée.</p>
 				</th:block>
 				<th:block th:case="'OBSERVATIONS'">
-					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/observations/nouveau|}">Ajouter une remarque</a></div>
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/observations/nouveau|}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Ajouter une remarque</a></div>
 					<ul class="rows" th:unless="${#lists.isEmpty(internship.observations)}">
-						<li th:each="observation : ${internship.observations}">
+						<li class="with-lead" th:each="observation : ${internship.observations}">
+						<span th:replace="~{fragments/components :: avatar(${observation.authorName})}"></span>
 							<h3 th:text="#{${'observation.type.' + observation.type}}">Type</h3>
 							<p th:text="${observation.content}">Contenu</p>
 							<p class="muted" th:text="|${observation.authorName}, le ${#temporals.format(observation.createdAt, 'd MMMM yyyy')}|">Auteur</p>
@@ -74,9 +76,10 @@
 					<p class="empty" th:if="${#lists.isEmpty(internship.observations)}">Aucune observation pour le moment.</p>
 				</th:block>
 				<th:block th:case="'DELIVERABLES'">
-					<div class="toolbar" th:if="${space == 'student' and internship.inProgress()}"><a class="button" th:href="@{/etudiant/livrables/nouveau}">Déposer un livrable</a></div>
+					<div class="toolbar" th:if="${space == 'student' and internship.inProgress()}"><a class="button" th:href="@{/etudiant/livrables/nouveau}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Déposer un livrable</a></div>
 					<ul class="rows" th:unless="${#lists.isEmpty(internship.deliverables)}">
-						<li th:each="deliverable : ${internship.deliverables}">
+						<li class="with-lead" th:each="deliverable : ${internship.deliverables}">
+						<span class="avatar"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#file}"/></svg></span>
 							<div class="row-top">
 								<h3 th:text="${deliverable.title}">Livrable</h3>
 								<a class="link" th:if="${deliverable.url != null}" th:href="${deliverable.url}" target="_blank" rel="noopener noreferrer">Ouvrir le lien<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#external}"/></svg></a>
@@ -89,7 +92,7 @@
 					<p class="empty" th:if="${#lists.isEmpty(internship.deliverables)}">Aucun livrable déposé.</p>
 				</th:block>
 				<th:block th:case="*">
-					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/etapes/nouveau|}">Ajouter une étape</a></div>
+					<div class="toolbar" th:if="${space == 'teacher' and internship.current()}"><a class="button" th:href="@{|${base}/etapes/nouveau|}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Ajouter une étape</a></div>
 					<ol class="rows" th:unless="${#lists.isEmpty(internship.steps)}">
 						<li th:each="step : ${internship.steps}">
 							<div class="row-top"><h3 th:text="|${step.position}. ${step.title}|">Étape</h3><th:block th:replace="~{fragments/components :: stepStatus(${step})}"/></div>
@@ -113,14 +116,14 @@
 		</section>
 		<aside class="card facts" aria-label="Informations du stage">
 			<section>
-				<h2>Le stage</h2>
+				<h2><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#internship}"/></svg>Le stage</h2>
 				<dl>
 					<div><dt>Période</dt><dd th:text="|Du ${#temporals.format(internship.summary.startDate, 'dd/MM/yyyy')} au ${#temporals.format(internship.summary.endDate, 'dd/MM/yyyy')}|">Période</dd></div>
 					<div th:if="${internship.description != null}"><dt>Sujet</dt><dd th:text="${internship.description}">Sujet</dd></div>
 				</dl>
 			</section>
 			<section>
-				<h2>L'étudiant</h2>
+				<h2><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#student}"/></svg>L'étudiant</h2>
 				<dl>
 					<div><dt>Nom</dt><dd th:text="|${internship.summary.studentName} (${internship.summary.studentNumber})|">Nom</dd></div>
 					<div><dt>Filière</dt><dd th:text="${internship.summary.program}">Filière</dd></div>
@@ -128,7 +131,7 @@
 				</dl>
 			</section>
 			<section>
-				<h2>L'entreprise d'accueil</h2>
+				<h2><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#company}"/></svg>L'entreprise d'accueil</h2>
 				<dl>
 					<div><dt>Nom</dt><dd th:text="${internship.summary.companyName}">Nom</dd></div>
 					<div th:if="${internship.companyAddress != null}"><dt>Adresse</dt><dd th:text="${internship.companyAddress}">Adresse</dd></div>
@@ -137,7 +140,7 @@
 				</dl>
 			</section>
 			<section>
-				<h2>L'encadrant</h2>
+				<h2><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#teacher}"/></svg>L'encadrant</h2>
 				<dl th:if="${internship.summary.supervisorName != null}">
 					<div><dt>Nom</dt><dd th:text="${internship.summary.supervisorName}">Nom</dd></div>
 					<div><dt>Département</dt><dd th:text="${internship.supervisorDepartment}">Département</dd></div>

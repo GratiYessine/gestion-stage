@@ -42,7 +42,7 @@ Un service refuse une action avec `BusinessRuleException` et une valeur de `Busi
 
 ## Connexion et droits
 
-Spring Security protège toutes les adresses. Une page est refusée par défaut : seuls la page de connexion, les styles, le script, les icônes et `/actuator/health` sont publics.
+Spring Security protège toutes les adresses. Une page est refusée par défaut : seuls la page de connexion, les styles, le script, les icônes, le logo et `/actuator/health` sont publics.
 
 | Question | Où elle est vérifiée |
 |---|---|
@@ -77,7 +77,10 @@ Limites connues : le nombre d'essais de connexion n'est pas limité, et l'applic
 - Les libellés des états sont dans `messages.properties`. Un état a toujours une icône et un texte, jamais une couleur seule.
 - La page d'un stage (`internship.html`) est commune aux trois rôles. Un enseignant qui demande un stage qu'il n'encadre pas reçoit une erreur 404.
 - Un formulaire a sa propre page. Après un succès, le contrôleur redirige : recharger la page ne répète pas l'action. Après un refus, la page réaffiche la saisie et la raison (classe `Forms`).
-- `static/js/app.js` demande une confirmation avant une action définitive et évite le double envoi. Les pages fonctionnent sans lui.
+- `static/js/app.js` demande une confirmation avant une action définitive, évite le double envoi et permet d'afficher un mot de passe. Les pages fonctionnent sans lui.
+- Les couleurs sont définies une seule fois, au début de `static/css/app.css` : bleu nuit pour la structure, bleu pour les actions, safran pour l'endroit où l'on se trouve. Le vert, l'orange et le rouge sont réservés aux états.
+- Le parcours d'un stage se présente partout de la même façon : un rond par étape, dont l'anneau montre l'avancement déclaré. La page de connexion reprend les mêmes états.
+- Les polices sont celles du système. Rien n'est chargé depuis un autre site.
 
 ## Choix techniques
 

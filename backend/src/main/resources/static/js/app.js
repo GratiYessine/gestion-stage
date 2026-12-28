@@ -1,5 +1,5 @@
-// The pages work without this file. It only prevents two mistakes on forms:
-// an action that cannot be undone asks for confirmation, and a double click sends once.
+// The pages work without this file. It prevents two mistakes on forms (an action that cannot
+// be undone asks for confirmation, a double click sends once) and lets the user read a password.
 document.addEventListener("submit", (event) => {
 	const form = event.target;
 	const question = form.dataset.confirm;
@@ -15,4 +15,27 @@ document.addEventListener("submit", (event) => {
 // The browser can restore a page as it was when the user goes back
 window.addEventListener("pageshow", () => {
 	document.querySelectorAll("form[data-sent]").forEach((form) => delete form.dataset.sent);
+});
+
+document.querySelectorAll('input[type="password"]').forEach((input) => {
+	const box = document.createElement("div");
+	const toggle = document.createElement("button");
+	const label = input.labels[0].textContent;
+	const show = (visible) => {
+		input.type = visible ? "text" : "password";
+		toggle.textContent = visible ? "Masquer" : "Afficher";
+		toggle.setAttribute("aria-label", `${toggle.textContent} : ${label}`);
+	};
+	box.className = "reveal";
+	toggle.type = "button";
+	toggle.addEventListener("click", () => show(input.type === "password"));
+	// A password field again before sending, so that the browser does not keep the text
+	input.form.addEventListener("submit", () => show(false));
+	const focused = document.activeElement === input;
+	input.replaceWith(box);
+	box.append(input, toggle);
+	show(false);
+	if (focused) {
+		input.focus();
+	}
 });

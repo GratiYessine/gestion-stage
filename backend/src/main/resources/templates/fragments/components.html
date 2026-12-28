@@ -37,6 +37,12 @@
 	<th:block th:case="*"><span th:replace="~{:: status('is-active', 'calendar', #{meeting.status.PLANNED})}"></span></th:block>
 </th:block>
 
+<!-- Initials of a person. The full name is always written next to them. -->
+<span th:fragment="avatar(name)" class="avatar" aria-hidden="true" th:text="${#strings.substring(name, 0, 1) + #strings.substring(#strings.substringAfter(name, ' '), 0, 1)}">AB</span>
+
+<!-- Day and month of a meeting. The full date is always written next to them. -->
+<span th:fragment="day(moment)" class="day" aria-hidden="true"><strong th:text="${#temporals.format(moment, 'd')}">1</strong><span th:text="${#temporals.format(moment, 'MMM')}">janv.</span></span>
+
 <!-- A button that acts at once. about completes its name for screen readers; confirm can be null. -->
 <form th:fragment="action(url, label, about, style, confirm)" method="post" th:action="@{${url}}" th:attr="data-confirm=${confirm}">
 	<button class="button" type="submit" th:classappend="${style}" th:attr="aria-label=${about == null ? null : label + ' : ' + about}" th:text="${label}">Action</button>
@@ -51,10 +57,11 @@
 <section th:fragment="attention(items, base, empty)" class="card" id="a-traiter">
 	<div class="card-head">
 		<h2>À traiter</h2>
-		<span class="muted" th:text="${#lists.size(items)}">0</span>
+		<span class="count" th:text="${#lists.size(items)}">0</span>
 	</div>
 	<ul class="rows" th:unless="${#lists.isEmpty(items)}">
-		<li th:each="item : ${items}">
+		<li class="with-lead" th:each="item : ${items}">
+			<span th:replace="~{:: avatar(${item.studentName})}"></span>
 			<div class="row-top">
 				<a th:href="@{|${base}/${item.internshipId}|}" th:text="${item.studentName}">Étudiant</a>
 				<th:block th:switch="${item.kind.name()}">
@@ -70,13 +77,21 @@
 </section>
 
 <!-- One bar per label, all on the same scale. -->
-<ul th:fragment="breakdown(counts, total, prefix)" class="breakdown">
+<ul th:fragment="breakdown(counts, total)" class="breakdown">
 	<li th:each="count : ${counts}">
-		<span th:text="${prefix == null} ? ${count.label} : ${#messages.msg(prefix + count.label)}">Libellé</span>
+		<span th:text="${count.label}">Libellé</span>
 		<span class="bar" aria-hidden="true"><span th:style="|width: ${total == 0 ? 0 : count.count * 100 / total}%|"></span></span>
 		<span class="number" th:text="${count.count}">0</span>
 	</li>
 </ul>
+
+<!-- Share of each state in all internships: one bar, then its legend with the numbers. -->
+<div th:fragment="shares(counts)" class="shares">
+	<div class="shares-bar" aria-hidden="true"><th:block th:each="count : ${counts}"><span th:if="${count.count > 0}" th:class="|share-${#strings.toLowerCase(count.label)}|" th:style="|flex-grow: ${count.count}|"></span></th:block></div>
+	<ul>
+		<li th:each="count : ${counts}"><span class="swatch" aria-hidden="true" th:classappend="|share-${#strings.toLowerCase(count.label)}|"></span><span th:text="${#messages.msg('internship.status.' + count.label)}">État</span><span class="number" th:text="${count.count}">0</span></li>
+	</ul>
+</div>
 
 <div th:fragment="internshipTable(internships, base, withSupervisor)" class="table-wrap">
 	<table>
@@ -93,8 +108,7 @@
 		<tbody>
 		<tr th:each="internship : ${internships}">
 			<td>
-				<a th:href="@{|${base}/${internship.id}|}" th:text="${internship.studentName}">Étudiant</a>
-				<span class="sub" th:text="${internship.studentNumber}">N°</span>
+				<div class="person"><span th:replace="~{:: avatar(${internship.studentName})}"></span><div><a th:href="@{|${base}/${internship.id}|}" th:text="${internship.studentName}">Étudiant</a><span class="sub" th:text="${internship.studentNumber}">N°</span></div></div>
 			</td>
 			<td>
 				<span th:text="${internship.title}">Titre</span>

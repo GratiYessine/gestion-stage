@@ -10,21 +10,36 @@
 	</div>
 	<div class="figures">
 		<a class="figure" th:href="@{/admin/stages(status='IN_PROGRESS')}">
-			<span class="figure-label">Stages en cours</span>
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#progress}"/></svg></span>
 			<span class="figure-value" th:text="${dashboard.inProgress}">0</span>
+			<span class="figure-label">Stages en cours</span>
 		</a>
 		<a class="figure" th:href="@{/admin/stages(status='PLANNED')}">
-			<span class="figure-label">Stages planifiés</span>
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#calendar}"/></svg></span>
 			<span class="figure-value" th:text="${dashboard.planned}">0</span>
+			<span class="figure-label">Stages planifiés</span>
 		</a>
-		<a class="figure" th:href="@{/admin/stages(unsupervised=true)}">
-			<span class="figure-label"><svg th:if="${dashboard.unsupervised > 0}" class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>Sans encadrant</span>
+		<a class="figure" th:href="@{/admin/stages(unsupervised=true)}" th:classappend="${dashboard.unsupervised > 0 ? 'is-critical' : 'is-good'}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#teacher}"/></svg></span>
 			<span class="figure-value" th:text="${dashboard.unsupervised}">0</span>
+			<span class="figure-label">Sans encadrant</span>
 		</a>
-		<a class="figure" href="#a-traiter">
-			<span class="figure-label"><svg th:if="${dashboard.lateSteps > 0}" class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>Étapes en retard</span>
+		<a class="figure" href="#a-traiter" th:classappend="${dashboard.lateSteps > 0 ? 'is-critical' : 'is-good'}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg></span>
 			<span class="figure-value" th:text="${dashboard.lateSteps}">0</span>
+			<span class="figure-label">Étapes en retard</span>
 		</a>
+	</div>
+	<div class="columns is-three">
+		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/admin/stages', 'Tous les stages ont un encadrant et aucune étape n\'est en retard.')}"></section>
+		<section class="card">
+			<div class="card-head"><h2>Stages par état</h2></div>
+			<div class="card-body"><div th:replace="~{fragments/components :: shares(${dashboard.byStatus})}"></div></div>
+		</section>
+		<section class="card">
+			<div class="card-head"><h2>Stages par filière</h2></div>
+			<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byProgram}, ${dashboard.total})}"></ul></div>
+		</section>
 	</div>
 	<section class="card">
 		<div class="card-head">
@@ -34,19 +49,6 @@
 		<th:block th:unless="${#lists.isEmpty(dashboard.current)}"><div th:replace="~{fragments/components :: internshipTable(${dashboard.current}, '/admin/stages', true)}"></div></th:block>
 		<p class="empty" th:if="${#lists.isEmpty(dashboard.current)}">Aucun stage en cours.</p>
 	</section>
-	<div class="columns">
-		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/admin/stages', 'Tous les stages ont un encadrant et aucune étape n\'est en retard.')}"></section>
-		<div class="stack">
-			<section class="card">
-				<div class="card-head"><h2>Stages par état</h2></div>
-				<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byStatus}, ${dashboard.total}, 'internship.status.')}"></ul></div>
-			</section>
-			<section class="card">
-				<div class="card-head"><h2>Stages par filière</h2></div>
-				<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byProgram}, ${dashboard.total}, null)}"></ul></div>
-			</section>
-		</div>
-	</div>
 </main>
 </body>
 </html>
