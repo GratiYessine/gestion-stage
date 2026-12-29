@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: gestion-stages
+  config:
+    # Local settings only; see .env.example. Environment variables take precedence.
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5435}/${DB_NAME:gestion_stages}
+    username: ${DB_USER:stages}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks that the entities match it.
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      # 50.5 is refused where a whole number is expected, as in the page forms
+      accept-float-as-int: false
+  mvc:
+    format:
+      # Format sent by the date fields of the browsers
+      date: iso
+      date-time: iso
+  messages:
+    fallback-to-system-locale: false
+  servlet:
+    multipart:
+      # Same limit as FileFormat.MAX_SIZE, plus some room for the other fields
+      max-file-size: 10MB
+      max-request-size: 11MB
+  web:
+    locale: fr
+    locale-resolver: fixed
+    resources:
+      cache:
+        cachecontrol:
+          # The browser keeps styles and scripts, and asks whether they changed
+          no-cache: true
+
+app:
+  time-zone: Africa/Tunis
+  # First administrator, created only if the database has none
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  # Password of three accounts of the demo profile
+  demo:
+    password: ${DEMO_PASSWORD:}
+
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    # Reads a file that is too large to its end, so that the browser shows the explanation
+    # instead of a broken connection
+    max-swallow-size: 100MB
+  servlet:
+    session:
+      # The session identifier never appears in an address
+      tracking-modes: cookie
+      cookie:
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

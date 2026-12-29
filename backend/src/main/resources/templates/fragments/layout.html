@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, active, content)">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="|${title} · Gestion des stages|">Gestion des stages</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+	<script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="shell">
+	<header class="sidebar">
+		<a class="brand" th:href="@{/}"><svg class="mark" aria-hidden="true"><use th:href="@{/icons.svg#mark}"/></svg><span>Gestion des stages
+			<small th:switch="${space}">
+				<th:block th:case="'admin'">Administration pédagogique</th:block>
+				<th:block th:case="'teacher'">Espace enseignant</th:block>
+				<th:block th:case="'student'">Espace étudiant</th:block>
+			</small></span>
+		</a>
+		<nav class="nav" aria-label="Menu principal" th:if="${space != null}" th:switch="${space}">
+			<th:block th:case="'admin'">
+				<div>
+					<p class="nav-title">Pilotage</p>
+					<ul>
+						<li th:replace="~{fragments/components :: item('/admin', 'dashboard', 'Tableau de bord', ${active == 'dashboard'})}"></li>
+						<li th:replace="~{fragments/components :: item('/admin/stages', 'internship', 'Stages', ${active == 'internships'})}"></li>
+					</ul>
+				</div>
+				<div>
+					<p class="nav-title">Annuaire</p>
+					<ul>
+						<li th:replace="~{fragments/components :: item('/admin/etudiants', 'student', 'Étudiants', ${active == 'students'})}"></li>
+						<li th:replace="~{fragments/components :: item('/admin/enseignants', 'teacher', 'Enseignants', ${active == 'teachers'})}"></li>
+						<li th:replace="~{fragments/components :: item('/admin/entreprises', 'company', 'Entreprises', ${active == 'companies'})}"></li>
+					</ul>
+				</div>
+			</th:block>
+			<div th:case="'teacher'">
+				<p class="nav-title">Suivi</p>
+				<ul>
+					<li th:replace="~{fragments/components :: item('/enseignant', 'dashboard', 'Tableau de bord', ${active == 'dashboard'})}"></li>
+					<li th:replace="~{fragments/components :: item('/enseignant/etudiants', 'student', 'Mes étudiants', ${active == 'internships'})}"></li>
+					<li th:replace="~{fragments/components :: item('/enseignant/reunions', 'calendar', 'Réunions', ${active == 'meetings'})}"></li>
+				</ul>
+			</div>
+			<div th:case="'student'">
+				<p class="nav-title">Mon stage</p>
+				<ul>
+					<li th:replace="~{fragments/components :: item('/etudiant', 'steps', 'Étapes', ${active == 'STEPS'})}"></li>
+					<li th:replace="~{fragments/components :: item('/etudiant?onglet=reunions', 'calendar', 'Réunions', ${active == 'MEETINGS'})}"></li>
+					<li th:replace="~{fragments/components :: item('/etudiant?onglet=observations', 'message', 'Observations', ${active == 'OBSERVATIONS'})}"></li>
+					<li th:replace="~{fragments/components :: item('/etudiant?onglet=livrables', 'file', 'Livrables', ${active == 'DELIVERABLES'})}"></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="sidebar-foot">
+			<p class="person"><span th:replace="~{fragments/components :: avatar(${user.name})}"></span><span class="account-name" th:text="${user.name}">Nom</span></p>
+			<a th:if="${space != null}" th:href="@{/mot-de-passe}" th:attr="aria-current=${active == 'password'} ? 'page' : null"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg><span>Mot de passe</span></a>
+			<form method="post" th:action="@{/deconnexion}">
+				<button class="link-button" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#logout}"/></svg><span>Se déconnecter</span></button>
+			</form>
+		</div>
+	</header>
+	<div>
+		<div class="notice is-good" role="status" th:if="${notice != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+			<p th:text="#{${'notice.' + notice}}">Action enregistrée.</p>
+		</div>
+		<div class="notice is-critical" role="alert" th:if="${problem != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
+			<p th:text="#{${problem}}">Action refusée.</p>
+		</div>
+		<main id="contenu" class="content" th:replace="${content}">Contenu</main>
+	</div>
+</div>
+</body>
+</html>

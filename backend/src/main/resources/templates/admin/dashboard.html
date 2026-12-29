@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Tableau de bord', 'dashboard', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Tableau de bord</h1>
+			<p th:text="|Stages enregistrés : ${dashboard.total}|">0 stage</p>
+		</div>
+	</div>
+	<div class="figures">
+		<a class="figure" th:href="@{/admin/stages(status='IN_PROGRESS')}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#progress}"/></svg></span>
+			<span class="figure-value" th:text="${dashboard.inProgress}">0</span>
+			<span class="figure-label">Stages en cours</span>
+		</a>
+		<a class="figure" th:href="@{/admin/stages(status='PLANNED')}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#calendar}"/></svg></span>
+			<span class="figure-value" th:text="${dashboard.planned}">0</span>
+			<span class="figure-label">Stages planifiés</span>
+		</a>
+		<a class="figure" th:href="@{/admin/stages(unsupervised=true)}" th:classappend="${dashboard.unsupervised > 0 ? 'is-critical' : 'is-good'}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#teacher}"/></svg></span>
+			<span class="figure-value" th:text="${dashboard.unsupervised}">0</span>
+			<span class="figure-label">Sans encadrant</span>
+		</a>
+		<a class="figure" href="#a-traiter" th:classappend="${dashboard.lateSteps > 0 ? 'is-critical' : 'is-good'}">
+			<span class="figure-icon"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg></span>
+			<span class="figure-value" th:text="${dashboard.lateSteps}">0</span>
+			<span class="figure-label">Étapes en retard</span>
+		</a>
+	</div>
+	<section class="card" th:unless="${#lists.isEmpty(dashboard.passwordRequests)}">
+		<div class="card-head">
+			<h2>Mots de passe oubliés</h2>
+			<span class="count" th:text="${#lists.size(dashboard.passwordRequests)}">0</span>
+		</div>
+		<ul class="rows">
+			<li class="with-lead" th:each="item : ${dashboard.passwordRequests}">
+				<span th:replace="~{fragments/components :: avatar(${item.name})}"></span>
+				<div class="row-top">
+					<a th:href="@{|/admin/${item.role.name() == 'TEACHER' ? 'enseignants' : 'etudiants'}/${item.userId}#mot-de-passe|}" th:text="${item.name}">Personne</a>
+					<form th:replace="~{fragments/components :: action(|/admin/mots-de-passe-oublies/${item.userId}/suppression|, 'Ignorer', ${item.name}, 'is-quiet', null)}"></form>
+				</div>
+				<p class="muted" th:text="|${item.email}, demandé le ${#temporals.format(item.requestedAt, 'd MMMM yyyy')} à ${#temporals.format(item.requestedAt, 'HH:mm')}|">Email et date</p>
+			</li>
+		</ul>
+	</section>
+	<div class="columns is-three">
+		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/admin/stages', 'Tous les stages ont un encadrant et aucune étape n\'est en retard.')}"></section>
+		<section class="card">
+			<div class="card-head"><h2>Stages par état</h2></div>
+			<div class="card-body"><div th:replace="~{fragments/components :: shares(${dashboard.byStatus})}"></div></div>
+		</section>
+		<section class="card">
+			<div class="card-head"><h2>Stages par filière</h2></div>
+			<div class="card-body"><ul th:replace="~{fragments/components :: breakdown(${dashboard.byProgram}, ${dashboard.total})}"></ul></div>
+		</section>
+	</div>
+	<section class="card">
+		<div class="card-head">
+			<h2>Stages en cours</h2>
+			<a th:href="@{/admin/stages}">Voir tous les stages</a>
+		</div>
+		<th:block th:unless="${#lists.isEmpty(dashboard.current)}"><div th:replace="~{fragments/components :: internshipTable(${dashboard.current}, '/admin/stages', true)}"></div></th:block>
+		<p class="empty" th:if="${#lists.isEmpty(dashboard.current)}">Aucun stage en cours.</p>
+	</section>
+</main>
+</body>
+</html>

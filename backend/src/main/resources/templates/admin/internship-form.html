@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${id == null ? 'Créer un stage' : 'Modifier le stage'}, 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading(${id == null ? '/admin/stages' : '/admin/stages/' + id}, ${id == null ? 'Stages' : studentName}, ${id == null ? 'Créer un stage' : 'Modifier le stage'}, null)}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${id == null ? '/admin/stages/nouveau' : '/admin/stages/' + id + '/modifier'}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div class="field" th:if="${id == null}">
+				<label for="studentId">Étudiant</label>
+				<select th:field="*{studentId}" required>
+					<option value="">Choisir un étudiant sans stage actuel</option>
+					<option th:each="student : ${students}" th:value="${student.id}" th:text="|${student.name} (${student.studentNumber})|">Étudiant</option>
+				</select>
+				<th:block th:insert="~{fragments/forms :: fieldError('studentId')}"></th:block>
+			</div>
+			<input type="hidden" th:if="${id != null}" th:field="*{studentId}">
+			<div class="field">
+				<label for="companyId">Entreprise d'accueil</label>
+				<select th:field="*{companyId}" required>
+					<option value="">Choisir une entreprise</option>
+					<option th:each="company : ${companies}" th:value="${company.id}" th:text="${company.name}">Entreprise</option>
+				</select>
+				<th:block th:insert="~{fragments/forms :: fieldError('companyId')}"></th:block>
+			</div>
+			<div class="is-wide"><div th:replace="~{fragments/forms :: field('title', 'Sujet du stage', 'text', 200, true)}"></div></div>
+			<div th:replace="~{fragments/forms :: field('startDate', 'Date de début', 'date', null, true)}"></div>
+			<div>
+				<div th:replace="~{fragments/forms :: field('endDate', 'Date de fin', 'date', null, true)}"></div>
+				<th:block th:insert="~{fragments/forms :: fieldError('endDateAfterStartDate')}"></th:block>
+			</div>
+			<div class="field" th:if="${id == null}">
+				<label for="supervisorId">Encadrant (facultatif)</label>
+				<select th:field="*{supervisorId}">
+					<option value="">À affecter plus tard</option>
+					<option th:each="teacher : ${teachers}" th:value="${teacher.id}" th:text="|${teacher.name}, ${teacher.department}|">Encadrant</option>
+				</select>
+				<th:block th:insert="~{fragments/forms :: fieldError('supervisorId')}"></th:block>
+			</div>
+			<div th:replace="~{fragments/forms :: area('description', 'Description', 5000, false)}"></div>
+			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Créer le stage' : 'Enregistrer'}, ${id == null ? '/admin/stages' : '/admin/stages/' + id})}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

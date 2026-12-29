@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+	<symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f4a829" stroke="none"/><path d="M6 24h7v-7h7v-7h6" fill="none" stroke="#10213f" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+	<symbol id="plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+	<symbol id="dashboard" viewBox="0 0 20 20"><path d="M3 3h6v7H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 12h6v5H3z"/></symbol>
+	<symbol id="internship" viewBox="0 0 20 20"><path d="M3 6.5h14v10H3zM7 6.5V4h6v2.500M3 11h14M10 10v2"/></symbol>
+	<symbol id="student" viewBox="0 0 20 20"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4M18 8v4.5"/></symbol>
+	<symbol id="teacher" viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3"/><path d="M4 17c.4-3.6 2.8-5.5 6-5.500s5.6 1.9 6 5.5"/></symbol>
+	<symbol id="company" viewBox="0 0 20 20"><path d="M4 17V3h8v14M12 8h4v9M2.5 17h15M7 6.500h2M7 9.500h2M7 12.500h2"/></symbol>
+	<symbol id="calendar" viewBox="0 0 20 20"><path d="M3 5h14v12H3zM3 9h14M7 3v3.500M13 3v3.5"/></symbol>
+	<symbol id="message" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-3.5 3v-3H3zM6.5 7.500h7M6.5 10.500h4.5"/></symbol>
+	<symbol id="file" viewBox="0 0 20 20"><path d="M5 2.500h6.500L15 6v11.500H5zM11.5 2.500V6H15M7.5 10h5M7.5 13h5"/></symbol>
+	<symbol id="steps" viewBox="0 0 20 20"><path d="M3 5l1.3 1.300L6.5 4M9 5h8M3 10l1.3 1.300L6.5 9M9 10h8M3 15.500h3.500M9 15.500h8"/></symbol>
+	<symbol id="check" viewBox="0 0 20 20"><path d="M4.5 10.500l3.5 3.5 7.5-8"/></symbol>
+	<symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></symbol>
+	<symbol id="progress" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 010 14z" fill="currentColor"/></symbol>
+	<symbol id="alert" viewBox="0 0 20 20"><path d="M10 3l7.5 13.500h-15zM10 8v4M10 14.300v.1"/></symbol>
+	<symbol id="circle" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></symbol>
+	<symbol id="cross" viewBox="0 0 20 20"><path d="M5.5 5.500l9 9M14.5 5.500l-9 9"/></symbol>
+	<symbol id="search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></symbol>
+	<symbol id="download" viewBox="0 0 20 20"><path d="M10 3v9.500M6 9l4 4 4-4M4 16.500h12"/></symbol>
+	<symbol id="external" viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></symbol>
+	<symbol id="key" viewBox="0 0 20 20"><circle cx="6.5" cy="13.5" r="3.5"/><path d="M9 11l7.500-7.500M13 7l3 3"/></symbol>
+	<symbol id="logout" viewBox="0 0 20 20"><path d="M8 3H3v14h5M8 10h9M13.500 6.500L17 10l-3.500 3.500"/></symbol>
+</svg>

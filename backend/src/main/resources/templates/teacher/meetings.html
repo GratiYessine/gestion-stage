@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Réunions', 'meetings', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Réunions</h1>
+			<p>Réunions de suivi, de la plus récente à la plus ancienne</p>
+		</div>
+	</div>
+	<section class="card table-wrap">
+		<table th:unless="${#lists.isEmpty(meetings)}">
+			<thead><tr><th scope="col">Date</th><th scope="col">Étudiant</th><th scope="col">Objet et compte rendu</th><th scope="col">Lieu</th><th scope="col">État</th></tr></thead>
+			<tbody>
+			<tr th:each="meeting : ${meetings}">
+				<td class="period"><div class="person"><span th:replace="~{fragments/components :: day(${meeting.scheduledAt})}"></span><div><span th:text="${#temporals.format(meeting.scheduledAt, 'dd/MM/yyyy')}">Date</span><span class="sub" th:text="${#temporals.format(meeting.scheduledAt, 'HH:mm')}">Heure</span></div></div></td>
+				<td><a th:href="@{|/enseignant/stages/${meeting.internshipId}|(onglet='reunions')}" th:text="${meeting.studentName}">Étudiant</a></td>
+				<td><span th:text="${meeting.agenda}">Objet</span><span class="sub" th:if="${meeting.summary != null}" th:text="${meeting.summary}">Compte rendu</span></td>
+				<td th:text="${meeting.location}">Lieu</td>
+				<td class="status-cell"><th:block th:replace="~{fragments/components :: meetingStatus(${meeting.status})}"/></td>
+			</tr>
+			</tbody>
+		</table>
+		<p class="empty" th:if="${#lists.isEmpty(meetings)}">Aucune réunion enregistrée.</p>
+	</section>
+</main>
+</body>
+</html>

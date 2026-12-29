@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 930" width="1040" height="930" role="img" aria-label="Paquetages de l'application">
+<rect width="1040" height="930" fill="#ffffff"/>
+<path d="M40 131V110q0-6 6-6h95.2q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 131h642q8 0 8 8v113q0 8-8 8h-634q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="123" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">frontend/src</text>
+<text x="159.2" y="122" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Interface CSR (React)</text>
+<path d="M64 173V152q0-6 6-6h53.7q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M64 173h162q8 0 8 8v33q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="78" y="165" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">pages</text>
+<path d="M280 173V152q0-6 6-6h95q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M280 173h162q8 0 8 8v33q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="294" y="165" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">components</text>
+<path d="M496 173V152q0-6 6-6h35.4q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M496 173h162q8 0 8 8v33q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="510" y="165" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">api</text>
+<path d="M40 339V318q0-6 6-6h69.7q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 339h952q8 0 8 8v513q0 8-8 8h-944q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="331" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">backend</text>
+<text x="133.7" y="330" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Application Spring Boot</text>
+<path d="M64 417V396q0-6 6-6h78.8q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M64 417h162q8 0 8 8v33q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="78" y="409" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">templates</text>
+<path d="M296 381V360q0-6 6-6h42.5q6 0 6 6v21z" fill="#10213f"/>
+<path d="M296 381h386q8 0 8 8v115q0 8-8 8h-378q-8 0-8-8z" fill="#e7eefb" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="310" y="373" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">web</text>
+<text x="362.5" y="372" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Envoi et réception des fichiers</text>
+<path d="M316 425V404q0-6 6-6h71.9q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M316 425h162q8 0 8 8v47q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="330" y="417" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">web.mvc</text>
+<path d="M500 425V404q0-6 6-6h65.2q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M500 425h162q8 0 8 8v47q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="514" y="417" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">web.api</text>
+<path d="M296 581V560q0-6 6-6h59.4q6 0 6 6v21z" fill="#10213f"/>
+<path d="M296 581h386q8 0 8 8v33q0 8-8 8h-378q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="310" y="573" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">service</text>
+<path d="M296 699V678q0-6 6-6h80.8q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M296 699h262q8 0 8 8v33q0 8-8 8h-254q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="310" y="691" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">repository</text>
+<path d="M296 807V786q0-6 6-6h64.3q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M296 807h386q8 0 8 8v25q0 8-8 8h-378q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="310" y="799" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">domain</text>
+<path d="M64 581V560q0-6 6-6h56q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M64 581h162q8 0 8 8v151q0 8-8 8h-154q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="78" y="573" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">config</text>
+<path d="M786 425V404q0-6 6-6h37.9q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M786 425h182q8 0 8 8v47q0 8-8 8h-174q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="800" y="417" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">dto</text>
+<path d="M786 581V560q0-6 6-6h78.1q6 0 6 6v21z" fill="#e7eefb"/>
+<path d="M786 581h182q8 0 8 8v33q0 8-8 8h-174q-8 0-8-8z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<text x="800" y="573" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">exception</text>
+<path d="M271 190L279.2 185L271 180" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M234 185L279 185" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M487 190L495.2 185L487 180" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M450 185L495 185" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M546 231L541 222.8L536 231" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M149 222L149 234Q149 242 157 242L533 242Q541 242 541 234L541 223" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M580 416L585 424.2L590 416" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M585 222L585 424" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M243 435L234.8 440L243 445" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M316 440L235 440" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M488 572L493 580.2L498 572" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M493 512L493 580" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M426 690L431 698.2L436 690" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M431 630L431 698" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M426 798L431 806.2L436 798" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M431 748L431 806" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M623 798L628 806.2L633 798" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M628 630L628 806" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M287 609L295.2 604L287 599" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M234 604L295 604" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M287 727L295.2 722L287 717" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M234 722L295 722" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M690 450L738 450" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M690 604L738 604" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M738 450L738 604" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M777 455L785.2 450L777 445" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M738 450L785 450" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M777 609L785.2 604L777 599" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M738 604L785 604" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M699 821L690.8 826L699 831" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M881 488L881 518Q881 526 889 526L982 526Q990 526 990 534L990 818Q990 826 982 826L691 826" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M777 155L785.2 150L777 145" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M738 150L785 150" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M777 185L785.2 180L777 175" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M738 180L785 180" fill="none" stroke="#d98a00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M777 215L785.2 210L777 205" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M738 210L785 210" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Paquetages de l'application</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">Deux interfaces, une seule couche de règles métier</text>
+<text x="149" y="202.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Écrans des trois rôles</text>
+<text x="365" y="202.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Menu, formulaires</text>
+<text x="581" y="202.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Appels de l'API</text>
+<text x="149" y="446.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Pages Thymeleaf</text>
+<text x="401" y="461.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Contrôleurs des pages</text>
+<text x="585" y="461.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Contrôleurs REST</text>
+<text x="493" y="610.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Règles métier et transactions</text>
+<text x="431" y="728.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Accès aux données</text>
+<text x="493" y="832.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Entités et énumérations</text>
+<text x="149" y="669.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve"></text>
+<text x="149" y="644" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Sécurité</text>
+<text x="149" y="668" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Horloge</text>
+<text x="149" y="692" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Données de départ</text>
+<text x="881" y="461.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Données échangées</text>
+<text x="881" y="610.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="middle" xml:space="preserve">Refus métier</text>
+<text x="800" y="155" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve">Appel d'une couche à l'autre</text>
+<text x="800" y="185" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve">Échange hors du code Java</text>
+<text x="800" y="215" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve">Utilise les types</text>
+<text x="40" y="898" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Non dessiné : config utilise aussi dto et domain, et web.mvc une énumération de domain (InternshipStatus).</text>
+<rect x="589" y="277" width="75.6" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="593" y="290" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="start" xml:space="preserve">HTTP, JSON</text>
+<rect x="240.4" y="417" width="51.2" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="266" y="430" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">modèle</text>
+</svg>

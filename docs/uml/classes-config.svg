@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 734" width="1200" height="734" role="img" aria-label="Configuration et sécurité">
+<rect width="1200" height="734" fill="#ffffff"/>
+<path d="M40 131V110q0-6 6-6h67.1q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 131h1112q8 0 8 8v249q0 8-8 8h-1104q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="123" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Sécurité</text>
+<path d="M40 447V426q0-6 6-6h86.7q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 447h1112q8 0 8 8v219q0 8-8 8h-1104q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="439" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Démarrage</text>
+<path d="M459 179L467.2 174L459 169" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M374 174L467 174" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M459 228L467.2 223L459 218" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M374 311L412 311Q420 311 420 303L420 231Q420 223 428 223L467 223" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M459 338L467.2 333L459 328" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M374 333L467 333" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M857 179L865.2 174L857 169" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M758 174L865 174" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Configuration et sécurité</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">Une chaîne de filtres pour les pages, une autre pour l'API, un seul contrôle du compte</text>
+<rect x="54" y="149" width="320" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M54.6 199V155q0-5.4 5.4-5.4h308q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="214" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Configuration»</text>
+<text x="214" y="187" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">SecurityConfig</text>
+<path d="M54 199h320" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="221" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="81" y="221" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">passwordEncoder()</tspan><tspan fill="#55617a"> : PasswordEncoder</tspan></text>
+<text x="68" y="242" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="81" y="242" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">pages(…)</tspan><tspan fill="#55617a"> : SecurityFilterChain</tspan></text>
+<rect x="54" y="295" width="320" height="85" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M54.6 345V301q0-5.4 5.4-5.4h308q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="214" y="314" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Configuration»</text>
+<text x="214" y="333" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ApiSecurityConfig</text>
+<path d="M54 345h320" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="367" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="81" y="367" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">api(…)</tspan><tspan fill="#55617a"> : SecurityFilterChain</tspan></text>
+<rect x="468" y="149" width="290" height="138" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M468.6 199V155q0-5.4 5.4-5.4h278q5.4 0 5.4 5.4v44z" fill="#10213f"/>
+<text x="613" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#bccae2" text-anchor="middle" xml:space="preserve">«OncePerRequestFilter»</text>
+<text x="613" y="187" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#ffffff" text-anchor="middle" xml:space="preserve">AccountSessionFilter</text>
+<path d="M468 199h290" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="482" y="218" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="482" y="239" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M468 252h290" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="482" y="274" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">#</text>
+<text x="495" y="274" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">doFilterInternal(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="468" y="295" width="290" height="85" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M468.6 345V301q0-5.4 5.4-5.4h278q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="613" y="314" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Component»</text>
+<text x="613" y="333" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ApiProblems</text>
+<path d="M468 345h290" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="482" y="367" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="495" y="367" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">send(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="866" y="149" width="280" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M866.6 199V155q0-5.4 5.4-5.4h268q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="1006" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Service»</text>
+<text x="1006" y="187" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AccountService</text>
+<path d="M866 199h280" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="880" y="221" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="893" y="221" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">isStillValid(…)</tspan><tspan fill="#55617a"> : boolean</tspan></text>
+<text x="880" y="242" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="893" y="242" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">loadUserByUsername(…)</tspan><tspan fill="#55617a"> : CurrentUser</tspan></text>
+<rect x="54" y="465" width="340" height="201" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M54.6 515V471q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="224" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Profile("demo")»</text>
+<text x="224" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">DemoDataLoader</text>
+<path d="M54 515h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="534" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="68" y="555" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">UserRepository</tspan></text>
+<text x="68" y="576" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<text x="68" y="597" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="68" y="618" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">StudentWorkService</tspan></text>
+<path d="M54 631h340" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="653" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="81" y="653" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">run(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="430" y="465" width="340" height="201" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M430.6 515V471q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="600" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Component»</text>
+<text x="600" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">FirstAdministratorLoader</text>
+<path d="M430 515h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="444" y="534" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="444" y="555" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M430 568h340" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="444" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="457" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">run(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="806" y="465" width="340" height="201" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M806.6 515V471q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="976" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Configuration»</text>
+<text x="976" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ClockConfig</text>
+<path d="M806 515h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="820" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="833" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">clock(…)</tspan><tspan fill="#55617a"> : Clock</tspan></text>
+<text x="40" y="712" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">DemoDataLoader n'existe qu'avec le profil demo. ClockConfig donne l'heure de Tunis à toute l'application.</text>
+<rect x="404.9" y="153" width="32.1" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="421" y="166" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">crée</text>
+<rect x="781" y="153" width="62.1" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="812" y="166" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">demande</text>
+</svg>

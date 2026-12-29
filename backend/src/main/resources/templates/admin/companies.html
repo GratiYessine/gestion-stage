@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Entreprises', 'companies', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Entreprises</h1>
+			<p>Entreprises d'accueil et nombre de stagiaires</p>
+		</div>
+		<a class="button" th:href="@{/admin/entreprises/nouveau}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Ajouter une entreprise</a>
+	</div>
+	<section class="card table-wrap">
+		<table th:unless="${#lists.isEmpty(companies)}">
+			<thead><tr><th scope="col">Entreprise</th><th scope="col">Contact</th><th scope="col" class="number">Stages actuels</th><th scope="col" class="number">Total</th><th scope="col"><span class="visually-hidden">Modifier</span></th></tr></thead>
+			<tbody>
+			<tr th:each="company : ${companies}">
+				<td><div class="person"><span class="avatar"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#company}"/></svg></span><div><a th:href="@{/admin/stages(q=${company.name})}" th:text="${company.name}">Nom</a><span class="sub" th:text="${company.sector}">Secteur</span><span class="sub" th:text="${company.address}">Adresse</span></div></div></td>
+				<td><span th:text="${company.contactName}">Contact</span><span class="sub" th:text="${company.contactEmail}">Email</span><span class="sub" th:text="${company.contactPhone}">Téléphone</span></td>
+				<td class="number" data-label="Stages actuels" th:text="${company.currentInternships}">0</td>
+				<td class="number" data-label="Total" th:text="${company.totalInternships}">0</td>
+				<td class="row-link"><a th:href="@{|/admin/entreprises/${company.id}|}">Modifier<span class="visually-hidden" th:text="| ${company.name}|"></span></a></td>
+			</tr>
+			</tbody>
+		</table>
+		<p class="empty" th:if="${#lists.isEmpty(companies)}">Aucune entreprise enregistrée.</p>
+	</section>
+</main>
+</body>
+</html>

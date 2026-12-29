@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Page indisponible · Gestion des stages</title>
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="error-page">
+<main class="entrance">
+	<svg class="mark" aria-hidden="true"><use th:href="@{/icons.svg#mark}"/></svg>
+	<th:block th:if="${reason != null}">
+		<h1>Action impossible</h1>
+		<p th:text="#{${reason}}">Raison</p>
+	</th:block>
+	<th:block th:if="${reason == null}">
+		<th:block th:switch="${status}">
+			<th:block th:case="403">
+				<h1>Accès refusé</h1>
+				<p>Cette page ne fait pas partie de votre espace, ou le formulaire a expiré.</p>
+			</th:block>
+			<th:block th:case="404">
+				<h1>Page introuvable</h1>
+				<p>Cette adresse n'existe pas, ou vous n'avez pas accès à ce stage.</p>
+			</th:block>
+			<th:block th:case="413">
+				<h1>Fichier trop volumineux</h1>
+				<p>Un fichier peut peser 10 Mo au maximum. Rien n'a été enregistré : choisissez un fichier plus petit, ou déposez un lien.</p>
+			</th:block>
+			<th:block th:case="*">
+				<h1>La page n'a pas pu s'afficher</h1>
+				<p>Vérifiez l'adresse, puis réessayez. Si le problème continue, prévenez l'administration.</p>
+			</th:block>
+		</th:block>
+	</th:block>
+	<p><a class="button" th:href="@{/}">Revenir à l'accueil</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Enseignants', 'teachers', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div class="page-head">
+		<div>
+			<h1>Enseignants</h1>
+			<p>Stages planifiés ou en cours suivis par chaque encadrant</p>
+		</div>
+		<a class="button" th:href="@{/admin/enseignants/nouveau}"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#plus}"/></svg>Ajouter un enseignant</a>
+	</div>
+	<section class="card table-wrap">
+		<table th:unless="${#lists.isEmpty(teachers)}">
+			<thead><tr><th scope="col">Enseignant</th><th scope="col">Département</th><th scope="col" class="number">Stages suivis</th><th scope="col"><span class="visually-hidden">Modifier</span></th></tr></thead>
+			<tbody>
+			<tr th:each="teacher : ${teachers}">
+				<td><div class="person"><span th:replace="~{fragments/components :: avatar(${teacher.name})}"></span><div><a th:href="@{/admin/stages(supervisorId=${teacher.id})}" th:text="${teacher.name}">Nom</a><span class="muted" th:unless="${teacher.enabled}"> (compte désactivé)</span><span class="sub" th:text="${teacher.email}">Email</span></div></div></td>
+				<td th:text="${teacher.department}">Département</td>
+				<td class="number" data-label="Stages suivis" th:text="${teacher.currentInternships}">0</td>
+				<td class="row-link"><a th:href="@{|/admin/enseignants/${teacher.id}|}">Modifier<span class="visually-hidden" th:text="| ${teacher.name}|"></span></a></td>
+			</tr>
+			</tbody>
+		</table>
+		<p class="empty" th:if="${#lists.isEmpty(teachers)}">Aucun enseignant enregistré.</p>
+	</section>
+</main>
+</body>
+</html>

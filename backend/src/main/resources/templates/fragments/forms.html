@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Title of a form page, with the way back. subtitle can be null. -->
+<div th:fragment="heading(back, backLabel, title, subtitle)" class="page-head">
+	<div>
+		<nav class="breadcrumb" aria-label="Fil d'Ariane"><a th:href="@{${back}}" th:text="${backLabel}">Retour</a></nav>
+		<h1 th:text="${title}">Titre</h1>
+		<p th:if="${subtitle != null}" th:text="${subtitle}">Précision</p>
+	</div>
+</div>
+
+<!-- Why a business rule refused the form. -->
+<div th:fragment="problems" class="notice is-critical is-wide" role="alert" th:if="${#fields.hasGlobalErrors()}">
+	<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
+	<p th:each="problem : ${#fields.globalErrors()}" th:text="${problem}">Raison</p>
+</div>
+
+<label th:fragment="fieldLabel(name, label, required)" th:for="${name}"><th:block th:text="${label}">Libellé</th:block><th:block th:unless="${required}"> (facultatif)</th:block></label>
+
+<p th:fragment="fieldError(name)" class="field-error" th:id="|${name}-error|" th:if="${#fields.hasErrors(name)}" th:text="${#strings.listJoin(#fields.errors(name), ' ')}">Erreur</p>
+
+<div th:fragment="field(name, label, type, max, required)" class="field">
+	<label th:replace="~{:: fieldLabel(${name}, ${label}, ${required})}"></label>
+	<input th:type="${type}" th:field="*{__${name}__}" th:required="${required}" th:attr="maxlength=${max},aria-invalid=${#fields.hasErrors(name)} ? 'true' : null,aria-describedby=${#fields.hasErrors(name)} ? |${name}-error| : null">
+	<th:block th:insert="~{:: fieldError(${name})}"></th:block>
+</div>
+
+<div th:fragment="area(name, label, max, required)" class="field is-wide">
+	<label th:replace="~{:: fieldLabel(${name}, ${label}, ${required})}"></label>
+	<textarea rows="6" th:field="*{__${name}__}" th:required="${required}" th:attr="maxlength=${max},aria-invalid=${#fields.hasErrors(name)} ? 'true' : null,aria-describedby=${#fields.hasErrors(name)} ? |${name}-error| : null"></textarea>
+	<th:block th:insert="~{:: fieldError(${name})}"></th:block>
+</div>
+
+<!-- Password field: what was typed is never sent back. hint can be null. -->
+<div th:fragment="secret(name, label, autocomplete, hint)" class="field">
+	<label th:for="${name}" th:text="${label}">Mot de passe</label>
+	<input type="password" required th:field="*{__${name}__}" th:attr="autocomplete=${autocomplete},aria-invalid=${#fields.hasErrors(name)} ? 'true' : null,aria-describedby=${#fields.hasErrors(name)} ? |${name}-error| : (${hint} != null ? |${name}-hint| : null)">
+	<p class="hint" th:if="${hint != null}" th:id="|${name}-hint|" th:text="${hint}">Conseil</p>
+	<th:block th:insert="~{:: fieldError(${name})}"></th:block>
+</div>
+
+<div th:fragment="buttons(label, back)" class="form-buttons is-wide">
+	<button class="button" type="submit" th:text="${label}">Enregistrer</button>
+	<a class="button is-quiet" th:href="@{${back}}">Abandonner</a>
+</div>
+
+<!-- Temporary password of an account. It is shown once, right after its creation. -->
+<section th:fragment="password(url, state)" class="card card-section" id="mot-de-passe">
+	<h2>Mot de passe</h2>
+	<th:block th:if="${temporaryPassword != null}">
+		<p>Mot de passe provisoire : <code class="secret" th:text="${temporaryPassword}">provisoire</code></p>
+		<p class="muted">Transmettez-le maintenant, il ne sera plus affiché. Il devra être remplacé à la première connexion.</p>
+	</th:block>
+	<th:block th:if="${temporaryPassword == null}">
+		<p class="muted" th:text="#{${'password.state.' + state}}">État</p>
+		<form method="post" th:action="@{${url}}" th:attr="data-confirm=${state.name() == 'NONE'} ? null : 'Remplacer le mot de passe de ce compte ? L\'ancien ne fonctionnera plus.'">
+			<button class="button is-quiet" type="submit">Créer un mot de passe provisoire</button>
+		</form>
+	</th:block>
+</section>
+
+<!-- Deletion, or the reason why it is not possible. -->
+<section th:fragment="deletion(url, deletable, question, reason)" class="card card-section">
+	<h2>Suppression</h2>
+	<p class="muted" th:unless="${deletable}" th:text="${reason}">Raison</p>
+	<form method="post" th:if="${deletable}" th:action="@{${url}}" th:attr="data-confirm=${question}">
+		<button class="button is-danger" type="submit">Supprimer définitivement</button>
+	</form>
+</section>
+
+</body>
+</html>

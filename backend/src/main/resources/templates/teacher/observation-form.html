@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Ajouter une remarque', 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading(${'/enseignant/stages/' + internshipId + '?onglet=observations'}, ${internship.summary.studentName}, 'Ajouter une remarque', 'L’étudiant peut lire cette remarque.')}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/enseignant/stages/' + internshipId + '/observations/nouveau'}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<fieldset class="choices is-wide">
+				<legend>Type</legend>
+				<label class="check" th:each="type : ${T(tn.iit.stages.domain.ObservationType).values()}"><input type="radio" name="type" required th:value="${type}" th:checked="${type == form.type}"><span th:text="#{${'observation.type.' + type}}">Type</span></label>
+				<th:block th:insert="~{fragments/forms :: fieldError('type')}"></th:block>
+			</fieldset>
+			<div th:replace="~{fragments/forms :: area('content', 'Texte', 5000, true)}"></div>
+			<div th:replace="~{fragments/forms :: buttons('Ajouter la remarque', ${'/enseignant/stages/' + internshipId + '?onglet=observations'})}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

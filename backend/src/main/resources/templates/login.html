@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/entry :: page('Connexion', ~{::main})}">
+<body>
+<main class="login-main">
+	<div class="login-box">
+		<h1>Connexion</h1>
+		<div class="notice is-critical" role="alert" th:if="${param.erreur != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#alert}"/></svg>
+			<p>Email ou mot de passe incorrect, ou compte désactivé.</p>
+		</div>
+		<div class="notice is-info" role="status" th:if="${param.fin != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#clock}"/></svg>
+			<p>Votre session est terminée. Connectez-vous de nouveau.</p>
+		</div>
+		<div class="notice is-good" role="status" th:if="${param.modifie != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+			<p>Mot de passe modifié. Connectez-vous avec le nouveau.</p>
+		</div>
+		<div class="notice is-good" role="status" th:if="${param.deconnexion != null}">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#check}"/></svg>
+			<p>Vous êtes déconnecté.</p>
+		</div>
+		<form class="login-form" method="post" th:action="@{/connexion}">
+			<div class="field">
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" autocomplete="username" required autofocus>
+			</div>
+			<div class="field">
+				<label for="password">Mot de passe</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" required>
+			</div>
+			<button class="button" type="submit">Se connecter</button>
+		</form>
+		<div class="login-help">
+			<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#key}"/></svg>
+			<p><a th:href="@{/mot-de-passe-oublie}">Mot de passe oublié ?</a> L'administration peut vous en donner un provisoire.</p>
+		</div>
+	</div>
+</main>
+</body>
+</html>

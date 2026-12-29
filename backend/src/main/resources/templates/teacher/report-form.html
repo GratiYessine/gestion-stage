@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page('Compte rendu de réunion', 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading(${'/enseignant/stages/' + internshipId + '?onglet=reunions'}, ${internship.summary.studentName}, 'Compte rendu de réunion', 'L’étudiant peut lire ce compte rendu.')}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/enseignant/stages/' + internshipId + '/reunions/' + id + '/compte-rendu'}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div th:replace="~{fragments/forms :: area('summary', 'Compte rendu', 5000, true)}"></div>
+			<div th:replace="~{fragments/forms :: buttons('Enregistrer le compte rendu', ${'/enseignant/stages/' + internshipId + '?onglet=reunions'})}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>

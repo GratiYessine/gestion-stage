@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: page(${id == null ? 'Ajouter une étape' : 'Modifier une étape'}, 'internships', ~{::main})}">
+<body>
+<main id="contenu" class="content">
+	<div th:replace="~{fragments/forms :: heading(${'/enseignant/stages/' + internshipId}, ${internship.summary.studentName}, ${id == null ? 'Ajouter une étape' : 'Modifier une étape'}, ${internship.summary.title})}"></div>
+	<section class="card">
+		<form class="form" method="post" th:action="@{${'/enseignant/stages/' + internshipId + '/etapes/' + (id == null ? 'nouveau' : id)}}" th:object="${form}">
+			<th:block th:insert="~{fragments/forms :: problems}"></th:block>
+			<div th:replace="~{fragments/forms :: field('title', 'Intitulé', 'text', 200, true)}"></div>
+			<div th:replace="~{fragments/forms :: field('dueDate', 'Échéance', 'date', null, false)}"></div>
+			<div th:replace="~{fragments/forms :: buttons(${id == null ? 'Ajouter l’étape' : 'Enregistrer'}, ${'/enseignant/stages/' + internshipId})}"></div>
+		</form>
+	</section>
+</main>
+</body>
+</html>
