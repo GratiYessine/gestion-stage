@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1488" width="1460" height="1488" role="img" aria-label="Interface CSR : un enseignant valide une étape">
+<rect width="1460" height="1488" fill="#ffffff"/>
+<path d="M610 129V108q0-6 6-6h168.2q6 0 6 6v21z" fill="#10213f"/>
+<path d="M610 129h672q8 0 8 8v1283q0 8-8 8h-664q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="624" y="121" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Application Spring Boot</text>
+<path d="M96 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M236 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M486 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M680 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M830 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M1050 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M1220 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M1370 196V1416" fill="none" stroke="#9fb0cb" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M221 301L229.2 296L221 291" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M96 296L229 296" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M471 355L479.2 350L471 345" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M242 350L479 350" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M665 393L673.2 388L665 383" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M492 388L673 388" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M695 425L686.8 430L695 435" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M686 412L704 412Q712 412 712 420L712 422Q712 430 704 430L687 430" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M815 475L823.2 470L815 465" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M686 470L823 470" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1035 513L1043.2 508L1035 503" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M836 508L1043 508" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1205 551L1213.2 546L1205 541" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1056 546L1213 546" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1361 589L1369.2 584L1361 579" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1226 584L1369 584" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1065 621L1056.8 626L1065 631" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1056 608L1074 608Q1082 608 1082 616L1082 618Q1082 626 1074 626L1057 626" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1065 701L1056.8 706L1065 711" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1056 688L1074 688Q1082 688 1082 696L1082 698Q1082 706 1074 706L1057 706" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1361 751L1369.2 746L1361 741" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1056 746L1369 746" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M845 779L836.8 784L845 789" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1044 784L837 784" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M251 817L242.8 822L251 827" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M824 822L243 822" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M845 889L836.8 894L845 899" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1044 894L837 894" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M251 927L242.8 932L251 937" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M824 932L243 932" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M105 965L96.8 970L105 975" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M230 970L97 970" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M471 1095L479.2 1090L471 1085" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M242 1090L479 1090" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M665 1133L673.2 1128L665 1123" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M492 1128L673 1128" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M815 1171L823.2 1166L815 1161" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M686 1166L823 1166" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1035 1209L1043.2 1204L1035 1199" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M836 1204L1043 1204" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1205 1247L1213.2 1242L1205 1237" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1056 1242L1213 1242" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1361 1285L1369.2 1280L1361 1275" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M1226 1280L1369 1280" fill="none" stroke="#2453b8" stroke-width="1.9" stroke-linejoin="round"/>
+<path d="M845 1313L836.8 1318L845 1323" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1044 1318L837 1318" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M251 1351L242.8 1356L251 1361" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M824 1356L243 1356" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M105 1389L96.8 1394L105 1399" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M230 1394L97 1394" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Interface CSR : un enseignant valide une étape</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">React envoie une requête, puis met à jour la page déjà affichée</text>
+<rect x="1214" y="546" width="12" height="46" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="1044" y="508" width="12" height="394" rx="2" fill="#fff1d3" stroke="#d98a00" stroke-width="1.2"/>
+<rect x="824" y="470" width="12" height="526" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="674" y="388" width="12" height="608" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="480" y="350" width="12" height="646" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="1214" y="1242" width="12" height="46" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="1044" y="1204" width="12" height="122" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="824" y="1166" width="12" height="198" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="674" y="1128" width="12" height="236" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="480" y="1090" width="12" height="274" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<rect x="230" y="296" width="12" height="1106" rx="2" fill="#ffffff" stroke="#2453b8" stroke-width="1.2"/>
+<path d="M96 161v15m-12-8h24m-12 8l-9 13m9-13l9 13" fill="none" stroke="#10213f" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="96" cy="153" r="7.5" fill="#e7eefb" stroke="#10213f" stroke-width="1.8"/>
+<text x="96" y="206" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Enseignant</text>
+<rect x="174" y="148" width="124" height="46" rx="6" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="236" y="167" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Application</text>
+<text x="236" y="184" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">React</text>
+<rect x="424" y="148" width="124" height="46" rx="6" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="486" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">nginx</text>
+<rect x="618" y="148" width="124" height="46" rx="6" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="680" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Spring Security</text>
+<rect x="768" y="148" width="124" height="46" rx="6" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="830" y="167" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Contrôleurs</text>
+<text x="830" y="184" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">REST</text>
+<rect x="988" y="148" width="124" height="46" rx="6" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="1050" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Services</text>
+<rect x="1158" y="148" width="124" height="46" rx="6" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2"/>
+<text x="1220" y="167" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Internship-</text>
+<text x="1220" y="184" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#10213f" text-anchor="middle" xml:space="preserve">Repository</text>
+<path d="M1322 156v32c0 14 96 14 96 0v-32" fill="#fff1d3" stroke="#d9b46a" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M1322 156c0-14 96-14 96 0c0 14-96 14-96 0z" fill="#ffe6b3" stroke="#d9b46a" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1370" y="184" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13.5" fill="#5c3700" text-anchor="middle" xml:space="preserve">PostgreSQL</text>
+<rect x="40" y="1449" width="12" height="18" rx="2" fill="#fff1d3" stroke="#d98a00" stroke-width="1.2"/>
+<text x="62" y="1463" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Transaction : en cas de refus, rien n'est enregistré. Le stage d'un autre enseignant donne une réponse 404.</text>
+<rect x="40" y="220" width="1380" height="30" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="56" y="240" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">1.  L'action</text>
+<rect x="110" y="275" width="105.9" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="114" y="288" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">1</text>
+<text x="126.9" y="288" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">Valider l'étape</text>
+<rect x="276.7" y="312" width="168.7" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="280.7" y="325" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">2</text>
+<text x="295.3" y="325" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">POST …/steps/3/validate</text>
+<rect x="263.6" y="329" width="194.8" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="361" y="342" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">cookie de session, X-XSRF-TOKEN</text>
+<rect x="513.3" y="367" width="75.4" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="517.3" y="380" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">3</text>
+<text x="531.9" y="380" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">transmet</text>
+<rect x="718" y="413" width="134.9" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="722" y="426" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">4</text>
+<text x="736.9" y="426" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">jeton, compte, rôle</text>
+<rect x="703.1" y="449" width="103.9" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="707.1" y="462" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">5</text>
+<text x="721.7" y="462" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">validateStep()</text>
+<rect x="841.4" y="487" width="197.2" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="845.4" y="500" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">6</text>
+<text x="860.1" y="500" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">validateStep(enseignant, 7, 3)</text>
+<rect x="1091.6" y="525" width="86.8" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="1095.6" y="538" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">7</text>
+<text x="1110.1" y="538" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">findById(7)</text>
+<rect x="1297.4" y="563" width="65.3" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1301.4" y="576" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">8</text>
+<text x="1316" y="576" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">SELECT</text>
+<rect x="1088" y="609" width="159.9" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="1092" y="622" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">9</text>
+<text x="1106.7" y="622" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">vérifie les règles métier</text>
+<rect x="250" y="655" width="117.9" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="254" y="668" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#10213f" text-anchor="start" xml:space="preserve">[règles respectées]</text>
+<rect x="1088" y="689" width="178" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="1092" y="702" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">10</text>
+<text x="1111.5" y="702" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">step.validate(maintenant)</text>
+<rect x="1089.7" y="725" width="166.6" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="1093.7" y="738" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">11</text>
+<text x="1111.4" y="738" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">UPDATE progress_steps</text>
+<rect x="903.3" y="763" width="73.4" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="907.3" y="776" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">12</text>
+<text x="926.8" y="776" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">terminé</text>
+<rect x="293.8" y="801" width="134.3" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="297.8" y="814" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">13</text>
+<text x="317.3" y="814" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">204, sans contenu</text>
+<path d="M60 842H1414" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="250" y="848" width="133.2" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="254" y="861" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#10213f" text-anchor="start" xml:space="preserve">[règle non respectée]</text>
+<rect x="859" y="873" width="162" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="863" y="886" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">14</text>
+<text x="882.8" y="886" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">BusinessRuleException</text>
+<rect x="261.6" y="911" width="198.8" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="265.6" y="924" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">15</text>
+<text x="285.1" y="924" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">409, raison du refus en JSON</text>
+<rect x="105" y="949" width="116" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="109" y="962" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">16</text>
+<text x="128.5" y="962" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">raison du refus</text>
+<rect x="60" y="650" width="1354" height="338" rx="4" fill="none" stroke="#7f8fae" stroke-width="1.2"/>
+<path d="M60 650h46v16l-8 8h-38z" fill="#e9edf4" stroke="#7f8fae" stroke-width="1.2"/>
+<text x="72" y="667" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#10213f" text-anchor="start" xml:space="preserve">alt</text>
+<rect x="40" y="1014" width="1380" height="30" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="56" y="1034" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">2.  Les données à jour</text>
+<rect x="287.5" y="1069" width="147" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="291.5" y="1082" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">17</text>
+<text x="310.8" y="1082" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">GET …/internships/7</text>
+<rect x="510.9" y="1107" width="80.3" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="514.9" y="1120" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">18</text>
+<text x="534.4" y="1120" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">transmet</text>
+<rect x="707.4" y="1145" width="95.1" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="711.4" y="1158" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">19</text>
+<text x="731" y="1158" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">internship()</text>
+<rect x="839.3" y="1183" width="201.4" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="843.3" y="1196" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">20</text>
+<text x="864.6" y="1196" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">getSupervised(7, enseignant)</text>
+<rect x="1089.1" y="1221" width="91.8" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="1093.1" y="1234" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">21</text>
+<text x="1112.6" y="1234" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">findById(7)</text>
+<rect x="1294" y="1259" width="71.9" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="1298" y="1272" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">22</text>
+<text x="1319.4" y="1272" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">SELECT</text>
+<rect x="875.3" y="1297" width="129.3" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="879.3" y="1310" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">23</text>
+<text x="900.7" y="1310" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">InternshipDetails</text>
+<rect x="288.7" y="1335" width="144.6" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="292.7" y="1348" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">24</text>
+<text x="314.3" y="1348" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">200, stage en JSON</text>
+<rect x="114.5" y="1373" width="96.9" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="118.5" y="1386" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#2453b8" text-anchor="start" xml:space="preserve">25</text>
+<text x="139.9" y="1386" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#16213a" text-anchor="start" xml:space="preserve">page à jour</text>
+</svg>

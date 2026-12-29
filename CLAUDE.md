@@ -14,12 +14,20 @@ University mini-project (IIT, Spring Boot, team of three). The rules in a parent
 - Controllers call services only. Services return DTOs, never entities.
 - Constructor injection; no field injection in application code.
 - Validate input on DTOs with Jakarta Validation. Throw business exceptions from `exception`.
+- React interface in `frontend/` (React 19, TypeScript, Vite). Every call goes through `src/api/client.ts`. A change in a page is made in both interfaces, Thymeleaf and React.
 - Every feature comes with tests. Database tests use Testcontainers, never the development database.
 - Schema changes go in a new Flyway script. Never edit one that is already on `main`.
+- After a change in a Java class, run `node docs/uml/source/build.mjs` from the project root: the diagrams in `docs/uml` are drawn from the code. Never edit the `.svg` files by hand.
 
 ## Commands
-Database, from the project root: `docker compose up -d --wait` (port 5435).
+From the project root:
+- Database only, to work on the code: `docker compose up -d --wait db` (port 5435)
+- Whole application: `docker compose build`, then `docker compose up -d --wait` (Thymeleaf and API on 8080, React on 8081)
 
 From `backend/`:
 - Tests (Docker must be running): `.\mvnw.cmd test`
 - Run: `.\mvnw.cmd spring-boot:run`
+
+From `frontend/` (Node 22):
+- Checks: `npm run check` and `npm test`
+- Run: `npm run dev` (port 5174, needs the backend on 8080)

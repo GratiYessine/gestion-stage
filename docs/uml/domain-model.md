@@ -4,166 +4,9 @@ Diagramme de classes de la couche `domain`. Il décrit les entités JPA du paque
 
 ## Diagramme de classes
 
-```mermaid
-classDiagram
-    direction TB
+![Modèle du domaine](classes-domain.svg)
 
-    class User {
-        <<abstract>>
-        -Long id
-        -String firstName
-        -String lastName
-        -String email
-        -String passwordHash
-        -boolean passwordTemporary
-        -Instant passwordChangedAt
-        -boolean enabled
-        +role()* Role
-        +giveTemporaryPassword(String, Instant)
-        +choosePassword(String, Instant)
-        +passwordState() PasswordState
-        #updateAccount(String, String, String, boolean)
-    }
-    class Administrator
-    class Teacher {
-        -String department
-        +update(String, String, String, String, boolean)
-    }
-    class Student {
-        -String studentNumber
-        -String program
-        +update(String, String, String, String, String, boolean)
-    }
-    class Internship {
-        -Long id
-        -String title
-        -String description
-        -LocalDate startDate
-        -LocalDate endDate
-        -InternshipStatus status
-        +update(Company, String, String, LocalDate, LocalDate)
-        +assignSupervisor(Teacher)
-        +start()
-        +complete()
-        +cancel()
-        +allStepsValidated() boolean
-        +nextStepPosition() int
-        +removeStep(ProgressStep)
-        +progressPercent() int
-        +addStep(int, String, LocalDate) ProgressStep
-        +addMeeting(LocalDateTime, String, String) Meeting
-        +addObservation(Teacher, ObservationType, String, Instant) Observation
-        +addDeliverable(String, String, String, Instant) Deliverable
-    }
-    class Company {
-        -Long id
-        -String name
-        -String sector
-        -String address
-        -String contactName
-        -String contactEmail
-        -String contactPhone
-        +update(String, String, String, String, String, String)
-    }
-    class ProgressStep {
-        -Long id
-        -int position
-        -String title
-        -LocalDate dueDate
-        -int completionPercent
-        -String progressComment
-        -Instant validatedAt
-        +update(String, LocalDate)
-        +declareProgress(int, String)
-        +validate(Instant)
-        +status() StepStatus
-    }
-    class Meeting {
-        -Long id
-        -LocalDateTime scheduledAt
-        -String location
-        -String agenda
-        -String summary
-        -MeetingStatus status
-        +reschedule(LocalDateTime, String, String)
-        +cancel()
-        +report(String)
-    }
-    class Observation {
-        -Long id
-        -ObservationType type
-        -String content
-        -Instant createdAt
-    }
-    class Deliverable {
-        -Long id
-        -String title
-        -String description
-        -String url
-        -Instant submittedAt
-        +update(String, String, String)
-    }
-
-    class Role {
-        <<enumeration>>
-        ADMIN
-        TEACHER
-        STUDENT
-    }
-    class PasswordState {
-        <<enumeration>>
-        NONE
-        TEMPORARY
-        CHOSEN
-    }
-    class InternshipStatus {
-        <<enumeration>>
-        PLANNED
-        IN_PROGRESS
-        COMPLETED
-        CANCELLED
-        +isCurrent() boolean
-    }
-    class StepStatus {
-        <<enumeration>>
-        TODO
-        IN_PROGRESS
-        DONE
-        VALIDATED
-    }
-    class MeetingStatus {
-        <<enumeration>>
-        PLANNED
-        HELD
-        CANCELLED
-    }
-    class ObservationType {
-        <<enumeration>>
-        OBSERVATION
-        RECOMMENDATION
-    }
-
-    User <|-- Administrator
-    User <|-- Teacher
-    User <|-- Student
-    User ..> Role
-    User ..> PasswordState
-
-    Teacher "1" -- "0..*" Observation : rédige
-    Teacher "0..1" -- "0..*" Internship : encadre
-    Student "1" -- "0..*" Internship : effectue
-    Company "1" -- "0..*" Internship : accueille
-
-    Internship "1" *-- "0..*" Observation : remarques
-    Internship "1" *-- "0..*" ProgressStep : étapes
-    Internship "1" *-- "0..*" Meeting : réunions
-    Internship "1" *-- "0..*" Deliverable : livrables
-
-    Internship ..> InternshipStatus
-    ProgressStep ..> StepStatus
-    Meeting ..> MeetingStatus
-    Observation ..> ObservationType
-```
+L'identifiant de chaque entité et les méthodes de lecture ne sont pas dessinés. L'image est produite à partir du code ([comment la modifier](README.md#modifier-un-diagramme)).
 
 ## Ce que le diagramme représente
 
@@ -178,6 +21,7 @@ Le stage (`Internship`) est au centre. Il relie un étudiant, une entreprise d'a
 | `Meeting` | Réunion de suivi |
 | `Observation` | Observation ou recommandation |
 | `Deliverable` | Livrable (information ou lien) |
+| `AttachedFile`, `FileContent` | Fichier joint à un livrable (ajout au cahier des charges) |
 
 ## Pourquoi cette conception
 
@@ -189,7 +33,8 @@ Le stage (`Internship`) est au centre. Il relie un étudiant, une entreprise d'a
 | Le statut d'une étape est calculé | Il découle de `completionPercent` et de `validatedAt`. Une étape ne peut pas être à la fois « à faire » et complète à 100 %. | Statut enregistré, à synchroniser à la main |
 | Une seule classe pour les observations et les recommandations | Elles ont les mêmes attributs ; seul le type change. | Deux classes identiques |
 | L'auteur est enregistré sur chaque remarque | La remarque garde son auteur si l'encadrant du stage change. | Déduire l'auteur de l'encadrant actuel |
-| Un livrable contient un texte et un lien facultatif | Le cahier des charges demande « les informations ou liens », pas un dépôt de fichiers. | Stockage de fichiers |
+| Un livrable contient un texte, un lien facultatif et un fichier facultatif | Le cahier des charges demande « les informations ou liens ». Le fichier est un ajout, pour un rapport qui n'est pas en ligne. | Lien seul : l'étudiant devrait publier son rapport ailleurs |
+| Le nom et la taille du fichier (`AttachedFile`) sont séparés de son contenu (`FileContent`) | La page d'un stage affiche tous les livrables sans lire leurs fichiers. | Contenu dans `Deliverable`, relu à chaque affichage |
 
 Le statut calculé d'une étape suit cette règle :
 
@@ -221,6 +66,9 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 13. Un nouveau compte n'a pas de mot de passe. L'administrateur en donne un provisoire, que la personne remplace à la première connexion.
 14. Un compte désactivé ou sans mot de passe ne peut pas se connecter.
 15. Le nouveau mot de passe a au moins 12 caractères et diffère de l'actuel.
+16. Un livrable a au plus un fichier, PDF ou Excel (`.xlsx`, `.xls`), de 10 Mo au maximum. Son contenu correspond à son extension.
+17. Seuls l'étudiant du stage, son encadrant et l'administration téléchargent ce fichier.
+18. Une personne qui a oublié son mot de passe le signale à l'administration. L'ancien reste valable jusqu'à son remplacement.
 
 | Règle | Service ou formulaire | Entité | Base de données |
 |---|---|---|---|
@@ -239,8 +87,11 @@ Le cahier des charges ne les précise pas. Le tableau qui suit la liste indique 
 | 13. Mot de passe provisoire | `AccountService`, `AccountSessionFilter` | `User.passwordState` | `ck_users_password_date` |
 | 14. Accès au compte | `AccountService`, Spring Security | | |
 | 15. Nouveau mot de passe | `PasswordForm`, `AccountService` | | |
+| 16. Fichier d'un livrable | `StudentWorkService` | `FileFormat`, `Deliverable.attachFile` pour la taille | `ck_deliverables_file_complete`, `ck_deliverables_file_format`, `ck_deliverables_file_size` |
+| 17. Droit de télécharger | `DeliverableFileService` | | |
+| 18. Mot de passe oublié | `PasswordRequestForm`, `AccountService` | `User.requestPassword` | |
 
-Les droits (règles 4 et 5) dépendent de la personne connectée. Les services reçoivent son identifiant depuis la session. Le détail est dans [l'architecture](../architecture.md#connexion-et-droits).
+Les droits (règles 4, 5 et 17) dépendent de la personne connectée. Les services reçoivent son identifiant depuis la session. Le détail est dans [l'architecture](../architecture.md#connexion-et-droits).
 
 ## Couverture du cahier des charges
 
@@ -256,5 +107,5 @@ Les droits (règles 4 et 5) dépendent de la personne connectée. Les services r
 | Enseignant | Valider les étapes de progression | `ProgressStep.validate` |
 | Étudiant | Consulter les informations de son stage | `Internship`, `Company`, `Teacher` |
 | Étudiant | Déclarer l'avancement de ses travaux | `ProgressStep.declareProgress` |
-| Étudiant | Déposer les informations ou liens vers ses livrables | `Deliverable` |
+| Étudiant | Déposer les informations ou liens vers ses livrables | `Deliverable`, `AttachedFile` |
 | Étudiant | Consulter les observations de son encadrant | `Observation` |

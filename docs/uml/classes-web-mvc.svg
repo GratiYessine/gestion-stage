@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1378" width="1440" height="1378" role="img" aria-label="Couche web : contrôleurs des pages">
+<rect width="1440" height="1378" fill="#ffffff"/>
+<path d="M40 131V110q0-6 6-6h110.5q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 131h1352q8 0 8 8v577q0 8-8 8h-1344q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="123" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Administration</text>
+<path d="M40 775V754q0-6 6-6h85.7q6 0 6 6v21z" fill="#10213f"/>
+<path d="M40 775h516q8 0 8 8v535q0 8-8 8h-508q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="54" y="767" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Enseignant</text>
+<path d="M586 775V754q0-6 6-6h69.1q6 0 6 6v21z" fill="#10213f"/>
+<path d="M586 775h260q8 0 8 8v535q0 8-8 8h-252q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="600" y="767" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Étudiant</text>
+<path d="M876 775V754q0-6 6-6h74.2q6 0 6 6v21z" fill="#10213f"/>
+<path d="M876 775h516q8 0 8 8v535q0 8-8 8h-508q-8 0-8-8z" fill="#f3f6fb" stroke="#d3dcea" stroke-width="1.2"/>
+<text x="890" y="767" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#ffffff" text-anchor="start" xml:space="preserve">Commun</text>
+<path d="M727 268L720 255.8L713 268z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M174 321L174 301Q174 293 182 293L712 293Q720 293 720 285L720 268" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M727 268L720 255.8L713 268z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M447 321L447 301Q447 293 455 293L712 293Q720 293 720 285L720 268" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M727 268L720 255.8L713 268z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M720 321L720 301Q720 293 720 285L720 268" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M727 268L720 255.8L713 268z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M993 321L993 301Q993 293 985 293L728 293Q720 293 720 285L720 268" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M727 268L720 255.8L713 268z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1266 321L1266 301Q1266 293 1258 293L728 293Q720 293 720 285L720 268" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M309 912L302 899.8L295 912z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M174 965L174 945Q174 937 182 937L294 937Q302 937 302 929L302 912" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M309 912L302 899.8L295 912z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M430 965L430 945Q430 937 422 937L310 937Q302 937 302 929L302 912" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Couche web : contrôleurs des pages</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">Interface SSR : chaque rôle a son espace, son adresse et ses contrôleurs</text>
+<rect x="54" y="321" width="240" height="387" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M54.6 371V327q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="174" y="340" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="174" y="359" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdminController</text>
+<path d="M54 371h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="390" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="68" y="411" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DashboardService</tspan></text>
+<text x="68" y="432" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="68" y="453" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DirectoryService</tspan></text>
+<text x="68" y="474" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DeliverableFileService</tspan></text>
+<text x="68" y="495" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M54 508h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="527" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/admin</text>
+<text x="68" y="548" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">dashboard()</tspan></text>
+<rect x="249.7" y="535" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="547.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="569" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">dismissPasswordRequest()</tspan></text>
+<rect x="242" y="556" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="263" y="568.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="68" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">internships()</tspan></text>
+<rect x="249.7" y="577" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="589.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="611" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">internship()</tspan></text>
+<rect x="249.7" y="598" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="610.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="632" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">downloadFile()</tspan></text>
+<rect x="249.7" y="619" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="631.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="653" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">students()</tspan></text>
+<rect x="249.7" y="640" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="652.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="674" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">teachers()</tspan></text>
+<rect x="249.7" y="661" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="673.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="695" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">companies()</tspan></text>
+<rect x="249.7" y="682" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="694.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<rect x="327" y="321" width="240" height="387" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M327.6 371V327q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="447" y="340" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="447" y="359" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdminInternshipController</text>
+<path d="M327 371h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="341" y="390" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="341" y="411" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipAdminService</tspan></text>
+<text x="341" y="432" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="341" y="453" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DirectoryService</tspan></text>
+<path d="M327 466h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="341" y="485" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/admin/stages</text>
+<text x="341" y="506" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">create()</tspan></text>
+<rect x="488.7" y="493" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="522.9" y="505.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="341" y="527" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">edit()</tspan></text>
+<rect x="488.7" y="514" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="522.9" y="526.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="341" y="548" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">assignSupervisor()</tspan></text>
+<rect x="515" y="535" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="536" y="547.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="341" y="569" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">start()</tspan></text>
+<rect x="515" y="556" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="536" y="568.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="341" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">complete()</tspan></text>
+<rect x="515" y="577" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="536" y="589.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="341" y="611" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">cancel()</tspan></text>
+<rect x="515" y="598" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="536" y="610.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<rect x="600" y="321" width="240" height="387" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 371V327q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="720" y="340" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="720" y="359" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdminStudentController</text>
+<path d="M600 371h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="390" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="614" y="411" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">PeopleService</tspan></text>
+<text x="614" y="432" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M600 445h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="464" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/admin/etudiants</text>
+<text x="614" y="485" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">create()</tspan></text>
+<rect x="761.7" y="472" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="795.9" y="484.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="614" y="506" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">edit()</tspan></text>
+<rect x="761.7" y="493" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="795.9" y="505.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="614" y="527" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">resetPassword()</tspan></text>
+<rect x="788" y="514" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="809" y="526.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="614" y="548" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">delete()</tspan></text>
+<rect x="788" y="535" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="809" y="547.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<rect x="873" y="321" width="240" height="387" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M873.6 371V327q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="993" y="340" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="993" y="359" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdminTeacherController</text>
+<path d="M873 371h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="887" y="390" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="887" y="411" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">PeopleService</tspan></text>
+<text x="887" y="432" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M873 445h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="887" y="464" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/admin/enseignants</text>
+<text x="887" y="485" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">create()</tspan></text>
+<rect x="1034.7" y="472" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1068.9" y="484.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="887" y="506" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">edit()</tspan></text>
+<rect x="1034.7" y="493" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1068.9" y="505.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="887" y="527" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">resetPassword()</tspan></text>
+<rect x="1061" y="514" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1082" y="526.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="887" y="548" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">delete()</tspan></text>
+<rect x="1061" y="535" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1082" y="547.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<rect x="1146" y="321" width="240" height="387" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M1146.6 371V327q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="1266" y="340" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="1266" y="359" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdminCompanyController</text>
+<path d="M1146 371h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1160" y="390" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="1160" y="411" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">CompanyService</tspan></text>
+<path d="M1146 424h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1160" y="443" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/admin/entreprises</text>
+<text x="1160" y="464" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">create()</tspan></text>
+<rect x="1307.7" y="451" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1341.9" y="463.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="1160" y="485" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">edit()</tspan></text>
+<rect x="1307.7" y="472" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1341.9" y="484.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="1160" y="506" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">delete()</tspan></text>
+<rect x="1334" y="493" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1355" y="505.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<rect x="600" y="149" width="240" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 199V155q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="720" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«abstract»</text>
+<text x="720" y="187" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve" font-style="italic">AdminPages</text>
+<path d="M600 199h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="221" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">space()</tspan><tspan fill="#55617a"> : String</tspan></text>
+<text x="614" y="242" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">user()</tspan><tspan fill="#55617a"> : CurrentUser</tspan></text>
+<rect x="54" y="965" width="240" height="345" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M54.6 1015V971q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="174" y="984" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="174" y="1003" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">TeacherController</text>
+<path d="M54 1015h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="1034" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="68" y="1055" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DashboardService</tspan></text>
+<text x="68" y="1076" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="68" y="1097" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DeliverableFileService</tspan></text>
+<path d="M54 1110h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="68" y="1129" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/enseignant</text>
+<text x="68" y="1150" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">dashboard()</tspan></text>
+<rect x="249.7" y="1137" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="1149.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="1171" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">students()</tspan></text>
+<rect x="249.7" y="1158" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="1170.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="1192" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">meetings()</tspan></text>
+<rect x="249.7" y="1179" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="1191.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="1213" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">internship()</tspan></text>
+<rect x="249.7" y="1200" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="1212.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="68" y="1234" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">downloadFile()</tspan></text>
+<rect x="249.7" y="1221" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="266.8" y="1233.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<rect x="310" y="965" width="240" height="345" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M310.6 1015V971q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="430" y="984" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="430" y="1003" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">SupervisionController</text>
+<path d="M310 1015h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="324" y="1034" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="324" y="1055" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="324" y="1076" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">SupervisionService</tspan></text>
+<path d="M310 1089h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="324" y="1108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/enseignant/stages/{internshipId}</text>
+<text x="324" y="1129" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">addStep()</tspan></text>
+<rect x="471.7" y="1116" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1128.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="324" y="1150" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">editStep()</tspan></text>
+<rect x="471.7" y="1137" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1149.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="324" y="1171" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">validateStep()</tspan></text>
+<rect x="498" y="1158" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="519" y="1170.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="324" y="1192" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">removeStep()</tspan></text>
+<rect x="498" y="1179" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="519" y="1191.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="324" y="1213" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">planMeeting()</tspan></text>
+<rect x="471.7" y="1200" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1212.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="324" y="1234" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">editMeeting()</tspan></text>
+<rect x="471.7" y="1221" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1233.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="324" y="1255" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">cancelMeeting()</tspan></text>
+<rect x="498" y="1242" width="42" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="519" y="1254.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">POST</text>
+<text x="324" y="1276" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">reportMeeting()</tspan></text>
+<rect x="471.7" y="1263" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1275.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="324" y="1297" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">addObservation()</tspan></text>
+<rect x="471.7" y="1284" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="505.9" y="1296.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<rect x="182" y="793" width="240" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M182.6 843V799q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="302" y="812" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«abstract»</text>
+<text x="302" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve" font-style="italic">TeacherPages</text>
+<path d="M182 843h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="196" y="865" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">space()</tspan><tspan fill="#55617a"> : String</tspan></text>
+<text x="196" y="886" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">user()</tspan><tspan fill="#55617a"> : CurrentUser</tspan></text>
+<rect x="600" y="793" width="240" height="517" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 843V799q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="720" y="812" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="720" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">StudentController</text>
+<path d="M600 843h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="862" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="614" y="883" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">InternshipService</tspan></text>
+<text x="614" y="904" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">StudentWorkService</tspan></text>
+<text x="614" y="925" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">DeliverableFileService</tspan></text>
+<path d="M600 938h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="957" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/etudiant</text>
+<text x="614" y="978" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">internship()</tspan></text>
+<rect x="795.7" y="965" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="812.8" y="977.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="614" y="999" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">declareProgress()</tspan></text>
+<rect x="761.7" y="986" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="795.9" y="998.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="614" y="1020" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">submitDeliverable()</tspan></text>
+<rect x="761.7" y="1007" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="795.9" y="1019.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="614" y="1041" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">editDeliverable()</tspan></text>
+<rect x="761.7" y="1028" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="795.9" y="1040.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<text x="614" y="1062" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">downloadFile()</tspan></text>
+<rect x="795.7" y="1049" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="812.8" y="1061.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<rect x="890" y="793" width="240" height="156" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M890.6 843V799q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="1010" y="812" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="1010" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">PasswordController</text>
+<path d="M890 843h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="904" y="862" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="904" y="883" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M890 896h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="904" y="915" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/mot-de-passe</text>
+<text x="904" y="936" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">change()</tspan></text>
+<rect x="1051.7" y="923" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1085.9" y="935.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<rect x="890" y="965" width="240" height="156" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M890.6 1015V971q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="1010" y="984" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="1010" y="1003" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">PasswordRequestController</text>
+<path d="M890 1015h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="904" y="1034" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="904" y="1055" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M890 1068h240" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="904" y="1087" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/mot-de-passe-oublie</text>
+<text x="904" y="1108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">request()</tspan></text>
+<rect x="1051.7" y="1095" width="68.3" height="17" rx="8.5" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<text x="1085.9" y="1107.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#1a3f90" text-anchor="middle" xml:space="preserve">GET, POST</text>
+<rect x="890" y="1137" width="240" height="124" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M890.6 1187V1143q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="1010" y="1156" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Controller»</text>
+<text x="1010" y="1175" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">HomeController</text>
+<path d="M890 1187h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="904" y="1206" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">/ et /connexion</text>
+<text x="904" y="1227" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">home()</tspan></text>
+<rect x="1085.7" y="1214" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="1102.8" y="1226.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<text x="904" y="1248" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">login()</tspan></text>
+<rect x="1085.7" y="1235" width="34.3" height="17" rx="8.5" fill="#e9edf4" stroke="none" stroke-width="1.2"/>
+<text x="1102.8" y="1247.5" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" fill="#55617a" text-anchor="middle" xml:space="preserve">GET</text>
+<rect x="1146" y="793" width="240" height="127" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M1146.6 843V799q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="1266" y="812" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«utility»</text>
+<text x="1266" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">Forms</text>
+<path d="M1146 843h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1160" y="865" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">submit(…)</tspan></text>
+<text x="1160" y="886" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">act(…)</tspan></text>
+<text x="1160" y="907" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">messageKey(…)</tspan></text>
+<rect x="1146" y="936" width="240" height="148" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M1146.6 986V942q0-5.4 5.4-5.4h228q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="1266" y="955" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@ControllerAdvice»</text>
+<text x="1266" y="974" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">MvcAdvice</text>
+<path d="M1146 986h240" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1160" y="1008" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">trimText(…)</tspan></text>
+<text x="1160" y="1029" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">notFound(…)</tspan></text>
+<text x="1160" y="1050" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">refused(…)</tspan></text>
+<text x="1160" y="1071" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">concurrentChange(…)</tspan></text>
+<text x="40" y="1356" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">GET affiche une page ou un fichier, POST envoie un formulaire.</text>
+</svg>

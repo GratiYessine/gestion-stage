@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690" role="img" aria-label="Déploiement avec Docker Compose">
+<rect width="1240" height="690" fill="#ffffff"/>
+<path d="M40 126l12 -12h270l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M310 126l12 -12v490l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M40 126h270v490h-270z" fill="#f3f6fb" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="56" y="148" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«device»</text>
+<text x="56" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">Poste de l'utilisateur</text>
+<path d="M58 196l12 -12h224l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M282 196l12 -12v396l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M58 196h224v396h-224z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="74" y="218" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«execution environment»</text>
+<text x="74" y="238" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">Navigateur</text>
+<path d="M430 126l12 -12h758l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M1188 126l12 -12v490l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M430 126h758v490h-758z" fill="#f3f6fb" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="446" y="148" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«device»</text>
+<text x="446" y="168" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">Machine Docker</text>
+<path d="M450 196l12 -12h566l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M1016 196l12 -12v396l-12 12z" fill="#e9edf4" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M450 196h566v396h-566z" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="466" y="218" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«execution environment»</text>
+<text x="466" y="238" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">Réseau Compose « gestion-stages »</text>
+<path d="M490 266l10 -10h252l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M742 266l10 -10v122l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M490 266h252v122h-252z" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="506" y="288" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«container»</text>
+<text x="506" y="308" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">frontend</text>
+<path d="M490 446l10 -10h252l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M742 446l10 -10v122l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M490 446h252v122h-252z" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="506" y="468" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«container»</text>
+<text x="506" y="488" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">backend</text>
+<path d="M812 446l10 -10h180l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M992 446l10 -10v122l-10 10z" fill="#e7eefb" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M812 446h180v122h-180z" fill="#ffffff" stroke="#7f9bd0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="828" y="468" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve">«container»</text>
+<text x="828" y="488" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="start" xml:space="preserve">db</text>
+<path d="M473 298L481.2 293L473 288" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M266 293L481 293" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M473 514L481.2 509L473 504" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M266 509L481 509" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M611 427L616 435.2L621 427" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M616 388L616 435" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M803 514L811.2 509L803 504" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M752 509L811 509" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M1047 514L1055.2 509L1047 504" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M1002 509L1055 509" fill="none" stroke="#2453b8" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Déploiement avec Docker Compose</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">Trois conteneurs sur une machine, deux adresses pour l'utilisateur</text>
+<rect x="74" y="268" width="192" height="50" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<path d="M242 277h9l5 5v11h-14zm9 0v5h5" fill="none" stroke="#2453b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="86" y="289" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">Interface CSR</text>
+<text x="86" y="308" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="start" xml:space="preserve">Application React</text>
+<rect x="74" y="484" width="192" height="50" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<path d="M242 493h9l5 5v11h-14zm9 0v5h5" fill="none" stroke="#2453b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="86" y="505" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">Interface SSR</text>
+<text x="86" y="524" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="start" xml:space="preserve">Pages HTML reçues</text>
+<text x="728" y="308" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="end" xml:space="preserve">nginx 1.28</text>
+<rect x="506" y="320" width="220" height="50" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<path d="M702 329h9l5 5v11h-14zm9 0v5h5" fill="none" stroke="#2453b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="518" y="341" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">React et nginx.conf</text>
+<text x="518" y="360" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="start" xml:space="preserve">Envoie React, relaie le reste</text>
+<text x="728" y="488" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="end" xml:space="preserve">Java 21</text>
+<rect x="506" y="500" width="220" height="50" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<path d="M702 509h9l5 5v11h-14zm9 0v5h5" fill="none" stroke="#2453b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="518" y="521" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">Application Spring Boot</text>
+<text x="518" y="540" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="start" xml:space="preserve">Pages Thymeleaf et API REST</text>
+<text x="978" y="488" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="end" xml:space="preserve">PostgreSQL 16</text>
+<rect x="828" y="500" width="148" height="50" rx="6" fill="#e7eefb" stroke="none" stroke-width="1.2"/>
+<path d="M952 509h9l5 5v11h-14zm9 0v5h5" fill="none" stroke="#2453b8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="840" y="521" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#10213f" text-anchor="start" xml:space="preserve">Base</text>
+<text x="840" y="540" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#55617a" text-anchor="start" xml:space="preserve">gestion_stages</text>
+<path d="M1056 472v68c0 16 112 16 112 0v-68" fill="#fff1d3" stroke="#d9b46a" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M1056 472c0-16 112-16 112 0c0 16-112 16-112 0z" fill="#ffe6b3" stroke="#d9b46a" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1112" y="510" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#8a5a00" text-anchor="middle" xml:space="preserve">Volume</text>
+<text x="1112" y="530" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="14" fill="#5c3700" text-anchor="middle" xml:space="preserve">db-data</text>
+<rect x="483" y="286" width="14" height="14" rx="2" fill="#2453b8" stroke="#ffffff" stroke-width="2"/>
+<rect x="483" y="502" width="14" height="14" rx="2" fill="#2453b8" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="656" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">Les ports sont ouverts seulement sur la machine (127.0.0.1). Celui de la base, 5435, sert au développement et n'est pas dessiné.</text>
+<rect x="346.9" y="271" width="38.1" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="366" y="284" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">HTTP</text>
+<rect x="346.9" y="487" width="38.1" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="366" y="500" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">HTTP</text>
+<rect x="443.1" y="268" width="34.9" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="474" y="281" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#1a3f90" text-anchor="end" xml:space="preserve">8081</text>
+<rect x="441.1" y="484" width="36.9" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
+<text x="474" y="497" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#1a3f90" text-anchor="end" xml:space="preserve">8080</text>
+<rect x="624" y="405" width="101.8" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="628" y="418" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="start" xml:space="preserve">/api, /css, icônes</text>
+<rect x="763.4" y="487" width="37.3" height="18" rx="3" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="782" y="500" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">JDBC</text>
+</svg>

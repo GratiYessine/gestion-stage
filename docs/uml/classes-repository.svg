@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1124" width="1080" height="1124" role="img" aria-label="Couche repository">
+<rect width="1080" height="1124" fill="#ffffff"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M480 335L532 335Q540 335 540 327L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M480 784L532 784Q540 784 540 776L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M480 914L532 914Q540 914 540 906L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M600 335L548 335Q540 335 540 327L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M600 549L548 549Q540 549 540 541L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M600 721L548 721Q540 721 540 713L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M600 851L548 851Q540 851 540 843L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M540 1022L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200 1022L200 1006Q200 998 208 998L532 998Q540 998 540 990L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M547 265L540 252.8L533 265z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M880 1022L880 1006Q880 998 872 998L548 998Q540 998 540 990L540 265" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M182 202L175 189.8L168 202z" fill="#ffffff" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M175 310L175 202" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M255 557L260 565.2L265 557" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M260 542L260 565" fill="none" stroke="#55617a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="40" y="48" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="27" fill="#10213f" text-anchor="start" xml:space="preserve">Couche repository</text>
+<text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="15" fill="#55617a" text-anchor="start" xml:space="preserve">Une interface par entité ; Spring Data écrit les requêtes à partir du nom des méthodes</text>
+<rect x="390" y="104" width="300" height="148" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M390.6 154V110q0-5.4 5.4-5.4h288q5.4 0 5.4 5.4v44z" fill="#10213f"/>
+<text x="540" y="123" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#bccae2" text-anchor="middle" xml:space="preserve">«interface Spring Data»</text>
+<text x="540" y="142" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#ffffff" text-anchor="middle" xml:space="preserve">JpaRepository&lt;T, Long&gt;</text>
+<path d="M390 154h300" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="404" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="417" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findById(…)</tspan><tspan fill="#55617a"> : Optional&lt;T&gt;</tspan></text>
+<text x="404" y="197" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="417" y="197" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findAll()</tspan><tspan fill="#55617a"> : List&lt;T&gt;</tspan></text>
+<text x="404" y="218" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="417" y="218" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">save(…)</tspan><tspan fill="#55617a"> : T</tspan></text>
+<text x="404" y="239" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="417" y="239" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">delete(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="40" y="310" width="440" height="232" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 360V316q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="260" y="329" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Internship»</text>
+<text x="260" y="348" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">InternshipRepository</text>
+<path d="M40 360h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="54" y="382" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="382" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findAll(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="403" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="403" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findBySupervisorIdOrderByStartDateDesc(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="424" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="424" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByStudentIdOrderByStartDateDesc(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="445" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="445" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByStudentId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="466" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="466" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByStudentIdAndStatusIn(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="487" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="487" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByCompanyId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="508" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="508" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsBySupervisorId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="529" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="529" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">countByStatus()</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="40" y="566" width="440" height="169" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 616V572q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="260" y="585" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«utility»</text>
+<text x="260" y="604" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">InternshipSpecifications</text>
+<path d="M40 616h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="54" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">matching(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="659" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="659" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">withStatus(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="680" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="680" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">supervisedBy(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="701" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="701" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">current()</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="722" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="722" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve" text-decoration="underline"><tspan fill="#16213a">withoutSupervisor()</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="40" y="759" width="440" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 809V765q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="260" y="778" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Student»</text>
+<text x="260" y="797" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">StudentRepository</text>
+<path d="M40 809h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="54" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="831" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByStudentNumber(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="54" y="852" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="852" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByStudentNumberAndIdNot(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="40" y="889" width="440" height="85" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 939V895q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="260" y="908" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = ProgressStep»</text>
+<text x="260" y="927" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ProgressStepRepository</text>
+<path d="M40 939h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="54" y="961" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="961" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByInternshipIdOrderByPosition(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="600" y="310" width="440" height="190" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 360V316q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="820" y="329" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = User»</text>
+<text x="820" y="348" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">UserRepository</text>
+<path d="M600 360h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="382" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="382" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByEmail(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="403" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="403" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByEmail(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="424" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="424" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByEmailAndIdNot(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="445" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="445" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByIdAndEnabledTrueAndPasswordChangedAt(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="466" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="466" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByEnabledTrueAndPasswordRequestedAtNotNull</tspan></text>
+<text x="614" y="487" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve"> </text>
+<text x="627" y="487" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">    OrderByPasswordRequestedAt()</tspan></text>
+<rect x="600" y="524" width="440" height="148" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 574V530q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="820" y="543" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Deliverable»</text>
+<text x="820" y="562" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">DeliverableRepository</text>
+<path d="M600 574h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="596" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="596" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByInternshipIdOrderBySubmittedAtDesc(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="617" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="617" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByIdAndInternshipId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByIdAndInternshipIdAndInternshipSupervisorId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="659" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="659" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByIdAndInternshipStudentId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="600" y="696" width="440" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 746V702q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="820" y="715" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Meeting»</text>
+<text x="820" y="734" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">MeetingRepository</text>
+<path d="M600 746h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="768" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="768" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByInternshipIdOrderByScheduledAtDesc(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="789" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="789" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByInternshipSupervisorIdOrderByScheduledAt(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="600" y="826" width="440" height="106" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M600.6 876V832q0-5.4 5.4-5.4h428q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="820" y="845" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Observation»</text>
+<text x="820" y="864" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ObservationRepository</text>
+<path d="M600 876h440" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="614" y="898" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="898" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findByInternshipIdOrderByCreatedAtDesc(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="614" y="919" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="627" y="919" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">existsByAuthorId(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="40" y="104" width="270" height="85" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 154V110q0-5.4 5.4-5.4h258q5.4 0 5.4 5.4v44z" fill="#e9edf4"/>
+<text x="175" y="123" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«interface Spring Data»</text>
+<text x="175" y="142" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">JpaSpecificationExecutor&lt;T&gt;</text>
+<path d="M40 154h270" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="54" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="67" y="176" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">findAll(…)</tspan><tspan fill="#55617a"> : List&lt;T&gt;</tspan></text>
+<rect x="40" y="1022" width="320" height="50" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M40.6 1072V1028q0-5.4 5.4-5.4h308q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="200" y="1041" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Administrator»</text>
+<text x="200" y="1060" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">AdministratorRepository</text>
+<rect x="380" y="1022" width="320" height="50" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M380.6 1072V1028q0-5.4 5.4-5.4h308q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="540" y="1041" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Teacher»</text>
+<text x="540" y="1060" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">TeacherRepository</text>
+<rect x="720" y="1022" width="320" height="50" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M720.6 1072V1028q0-5.4 5.4-5.4h308q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="880" y="1041" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«T = Company»</text>
+<text x="880" y="1060" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">CompanyRepository</text>
+<text x="40" y="1102" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">T est l'entité de chaque repository. InternshipSpecifications fournit les critères de la recherche de stages.</text>
+</svg>
