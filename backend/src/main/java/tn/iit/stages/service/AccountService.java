@@ -11,9 +11,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.stages.domain.Administrator;
 import tn.iit.stages.domain.PasswordState;
+import tn.iit.stages.domain.Role;
 import tn.iit.stages.domain.User;
 import tn.iit.stages.dto.CurrentUser;
 import tn.iit.stages.dto.PasswordForm;
+import tn.iit.stages.dto.PasswordRequestForm;
 import tn.iit.stages.exception.BusinessRule;
 import tn.iit.stages.exception.ResourceNotFoundException;
 import tn.iit.stages.repository.AdministratorRepository;
@@ -87,6 +89,21 @@ public class AccountService implements UserDetailsService {
 		require(passwords.matches(form.currentPassword(), user.getPasswordHash()), BusinessRule.WRONG_PASSWORD);
 		require(!form.newPassword().equals(form.currentPassword()), BusinessRule.SAME_PASSWORD);
 		user.choosePassword(passwords.encode(form.newPassword()), clock.instant());
+	}
+
+	/**
+	 * Tells the administration that the owner of this email forgot their password. An
+	 * unknown email is ignored in silence, so that nobody can find out who has an account.
+	 * Administrators are ignored too: no page can give them a password.
+	 */
+	public void requestPassword(PasswordRequestForm form) {
+		users.findByEmail(User.normalizeEmail(form.email()))
+			.filter(user -> user.isEnabled() && user.role() != Role.ADMIN)
+			.ifPresent(user -> user.requestPassword(clock.instant()));
+	}
+
+	public void dismissPasswordRequest(Long userId) {
+		find(userId).dismissPasswordRequest();
 	}
 
 	/**

@@ -1,5 +1,6 @@
-// The pages work without this file. It prevents two mistakes on forms (an action that cannot
-// be undone asks for confirmation, a double click sends once) and lets the user read a password.
+// The pages work without this file. It prevents three mistakes on forms (an action that cannot
+// be undone asks for confirmation, a double click sends once, a file that is too large is
+// refused before it is sent) and lets the user read a password.
 document.addEventListener("submit", (event) => {
 	const form = event.target;
 	const question = form.dataset.confirm;
@@ -15,6 +16,15 @@ document.addEventListener("submit", (event) => {
 // The browser can restore a page as it was when the user goes back
 window.addEventListener("pageshow", () => {
 	document.querySelectorAll("form[data-sent]").forEach((form) => delete form.dataset.sent);
+});
+
+document.querySelectorAll("input[data-max-size]").forEach((input) => {
+	const max = Number(input.dataset.maxSize);
+	input.addEventListener("change", () => {
+		const tooLarge = [...input.files].some((file) => file.size > max);
+		input.setCustomValidity(tooLarge ? `Ce fichier dépasse ${max / 1024 / 1024} Mo. Choisissez-en un plus petit, ou déposez un lien.` : "");
+		input.reportValidity();
+	});
 });
 
 document.querySelectorAll('input[type="password"]').forEach((input) => {

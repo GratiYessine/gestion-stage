@@ -19,10 +19,12 @@ import tn.iit.stages.dto.AttentionKind;
 import tn.iit.stages.dto.InternshipSummary;
 import tn.iit.stages.dto.LabelCount;
 import tn.iit.stages.dto.MeetingDetails;
+import tn.iit.stages.dto.PasswordRequest;
 import tn.iit.stages.dto.TeacherDashboard;
 import tn.iit.stages.repository.InternshipRepository;
 import tn.iit.stages.repository.InternshipSpecifications;
 import tn.iit.stages.repository.MeetingRepository;
+import tn.iit.stages.repository.UserRepository;
 
 @Service
 @Transactional(readOnly = true)
@@ -32,14 +34,17 @@ public class DashboardService {
 
 	private final MeetingRepository meetings;
 
+	private final UserRepository users;
+
 	private final InternshipMapper mapper;
 
 	private final Clock clock;
 
-	DashboardService(InternshipRepository internships, MeetingRepository meetings, InternshipMapper mapper,
-			Clock clock) {
+	DashboardService(InternshipRepository internships, MeetingRepository meetings, UserRepository users,
+			InternshipMapper mapper, Clock clock) {
 		this.internships = internships;
 		this.meetings = meetings;
+		this.users = users;
 		this.mapper = mapper;
 		this.clock = clock;
 	}
@@ -54,7 +59,7 @@ public class DashboardService {
 		return new AdminDashboard(countStatus(all, InternshipStatus.IN_PROGRESS),
 				countStatus(all, InternshipStatus.PLANNED), countKind(attention, AttentionKind.NO_SUPERVISOR),
 				countKind(attention, AttentionKind.LATE_STEP), all.size(), byStatus(all), byProgram(all), attention,
-				inProgress(all));
+				inProgress(all), passwordRequests());
 	}
 
 	public TeacherDashboard forTeacher(Long teacherId) {
@@ -83,6 +88,14 @@ public class DashboardService {
 			.stream()
 			.filter(meeting -> meeting.getStatus() == MeetingStatus.PLANNED && meeting.getScheduledAt().isAfter(now))
 			.map(mapper::toDetails)
+			.toList();
+	}
+
+	private List<PasswordRequest> passwordRequests() {
+		return users.findByEnabledTrueAndPasswordRequestedAtNotNullOrderByPasswordRequestedAt()
+			.stream()
+			.map(user -> new PasswordRequest(user.getId(), InternshipMapper.fullName(user), user.getEmail(), user.role(),
+					LocalDateTime.ofInstant(user.getPasswordRequestedAt(), clock.getZone())))
 			.toList();
 	}
 

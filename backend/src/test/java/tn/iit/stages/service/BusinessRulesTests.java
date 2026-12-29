@@ -4,13 +4,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import tn.iit.stages.TestData;
+import tn.iit.stages.TestFiles;
 import tn.iit.stages.domain.Company;
+import tn.iit.stages.domain.FileFormat;
 import tn.iit.stages.domain.Internship;
 import tn.iit.stages.domain.InternshipStatus;
 import tn.iit.stages.domain.MeetingStatus;
@@ -21,6 +24,7 @@ import tn.iit.stages.domain.Teacher;
 import tn.iit.stages.domain.User;
 import tn.iit.stages.dto.CompanyForm;
 import tn.iit.stages.dto.DeliverableForm;
+import tn.iit.stages.dto.FileUpload;
 import tn.iit.stages.dto.InternshipForm;
 import tn.iit.stages.dto.MeetingForm;
 import tn.iit.stages.dto.MeetingReportForm;
@@ -297,6 +301,42 @@ class BusinessRulesTests {
 		work.updateDeliverable(student.getId(), deliverableId, new DeliverableForm("Corrigé", null, null));
 		reload();
 		assertThat(internship().getDeliverables().getFirst().getTitle()).isEqualTo("Corrigé");
+	}
+
+	@Test
+	void onlyAReasonablePdfOrExcelFileIsKept() {
+		administration.assignSupervisor(internshipId, teacher.getId());
+		administration.start(internshipId);
+		Long id = work.submitDeliverable(student.getId(), deliverable(), pdf("C:\\Documents\\rapport\u202E.pdf"));
+		reload();
+		assertThat(work.deliverableFile(student.getId(), id).name()).isEqualTo("rapport.pdf");
+
+		refused(BusinessRule.FILE_NOT_RECOGNIZED, () -> work.submitDeliverable(student.getId(), deliverable(),
+				new FileUpload("lettre.docx", TestFiles.DOCX)));
+		refused(BusinessRule.FILE_NAME_TOO_LONG,
+				() -> work.attachFile(student.getId(), id, pdf("x".repeat(252) + ".pdf")));
+		refused(BusinessRule.FILE_TOO_LARGE, () -> work.attachFile(student.getId(), id,
+				new FileUpload("rapport.pdf", Arrays.copyOf(TestFiles.PDF, FileFormat.MAX_SIZE + 1))));
+		// Refused as a whole: the title does not change without its file
+		refused(BusinessRule.FILE_NOT_RECOGNIZED, () -> work.updateDeliverable(student.getId(), id,
+				new DeliverableForm("Autre titre", null, null), new FileUpload("a.exe", TestFiles.PDF), false));
+		reload();
+		assertThat(internship().getDeliverables()).singleElement()
+			.satisfies(kept -> assertThat(kept.getTitle()).isEqualTo("Rapport"))
+			.satisfies(kept -> assertThat(kept.getContent().getBytes()).isEqualTo(TestFiles.PDF));
+
+		Student other = entityManager.persist(TestData.student("s2"));
+		Long otherInternship = administration.create(internshipForm(other.getId(), teacher.getId()));
+		administration.start(otherInternship);
+		notFound(() -> work.attachFile(other.getId(), id, pdf("intrus.pdf")));
+		notFound(() -> work.removeFile(other.getId(), id));
+
+		administration.cancel(internshipId);
+		refused(BusinessRule.INTERNSHIP_NOT_IN_PROGRESS, () -> work.removeFile(student.getId(), id));
+	}
+
+	private static FileUpload pdf(String name) {
+		return new FileUpload(name, TestFiles.PDF);
 	}
 
 	private static void refused(BusinessRule rule, ThrowingCallable action) {

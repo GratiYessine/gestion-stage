@@ -1,4 +1,7 @@
 * text=auto
+# Demo deliverables: a changed line ending would break them
+*.pdf binary
+*.xlsx binary
 /backend/mvnw text eol=lf
 *.cmd text eol=crlf
 *.sh text eol=lf

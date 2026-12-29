@@ -1,5 +1,6 @@
 package tn.iit.stages.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,6 +20,7 @@ public record InternshipForm(@NotNull Long studentId, @NotNull Long companyId, L
 	}
 
 	@AssertTrue
+	@JsonIgnore
 	public boolean isEndDateAfterStartDate() {
 		return startDate == null || endDate == null || endDate.isAfter(startDate);
 	}

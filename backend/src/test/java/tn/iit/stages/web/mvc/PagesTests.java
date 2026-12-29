@@ -20,6 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.context.WebApplicationContext;
 import tn.iit.stages.DemoApplicationTest;
 import tn.iit.stages.DemoLogin;
+import tn.iit.stages.DemoRecords;
 
 /**
  * Renders every page with the demo records, from the database to the HTML.
@@ -77,6 +78,22 @@ class PagesTests {
 	@CsvSource({ "/etudiant, 6", "/admin/stages, 8", "/enseignant/reunions, 5", "/admin, 6" })
 	void eachItemShowsOnlyItsOwnStatus(String url, int expected) throws Exception {
 		assertThat(html(url).split("class=\"status[ \"]", -1)).hasSize(expected + 1);
+	}
+
+	/**
+	 * The menu of the student already has these sections, unlike the two others.
+	 */
+	@Test
+	void sectionsOfAnInternshipAreListedOnce() throws Exception {
+		String tabs = "aria-label=\"Sections du stage\"";
+		String internship = new DemoRecords(jdbc).id("internships where title = 'Portail de réservation en ligne'");
+
+		mockMvc.perform(get("/etudiant"))
+			.andExpect(content().string(not(containsString(tabs))))
+			.andExpect(content().string(containsString("/etudiant?onglet=livrables")));
+		for (String url : new String[] { "/enseignant/stages/", "/admin/stages/" }) {
+			mockMvc.perform(get(url + internship)).andExpect(content().string(containsString(tabs)));
+		}
 	}
 
 	@Test

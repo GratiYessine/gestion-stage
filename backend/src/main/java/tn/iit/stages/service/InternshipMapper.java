@@ -10,6 +10,7 @@ import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
+import tn.iit.stages.domain.AttachedFile;
 import tn.iit.stages.domain.Company;
 import tn.iit.stages.domain.Deliverable;
 import tn.iit.stages.domain.Internship;
@@ -23,6 +24,7 @@ import tn.iit.stages.domain.User;
 import tn.iit.stages.dto.AttentionItem;
 import tn.iit.stages.dto.AttentionKind;
 import tn.iit.stages.dto.DeliverableDetails;
+import tn.iit.stages.dto.FileDetails;
 import tn.iit.stages.dto.InternshipDetails;
 import tn.iit.stages.dto.InternshipSummary;
 import tn.iit.stages.dto.MeetingDetails;
@@ -115,7 +117,12 @@ class InternshipMapper {
 
 	private DeliverableDetails toDetails(Deliverable deliverable) {
 		return new DeliverableDetails(deliverable.getId(), deliverable.getTitle(), deliverable.getDescription(),
-				webAddress(deliverable.getUrl()), local(deliverable.getSubmittedAt()));
+				webAddress(deliverable.getUrl()), toDetails(deliverable.getFile()),
+				local(deliverable.getSubmittedAt()));
+	}
+
+	static FileDetails toDetails(AttachedFile file) {
+		return file == null ? null : new FileDetails(file.name(), file.format(), file.size());
 	}
 
 	/**

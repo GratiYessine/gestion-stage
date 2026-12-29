@@ -12,9 +12,12 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.context.annotation.Import;
 import tn.iit.stages.TestData;
+import tn.iit.stages.TestFiles;
 import tn.iit.stages.TestcontainersConfiguration;
+import tn.iit.stages.domain.AttachedFile;
 import tn.iit.stages.domain.Company;
 import tn.iit.stages.domain.Deliverable;
+import tn.iit.stages.domain.FileFormat;
 import tn.iit.stages.domain.Internship;
 import tn.iit.stages.domain.InternshipStatus;
 import tn.iit.stages.domain.Meeting;
@@ -146,15 +149,55 @@ class InternshipRepositoryTests {
 		internship.addStep(1, "Analyse", null);
 		internship.addMeeting(LocalDateTime.of(2027, 2, 10, 10, 0), null, null);
 		internship.addObservation(teacher, ObservationType.OBSERVATION, "Bon début", NOW);
-		internship.addDeliverable("Rapport", null, null, NOW);
+		internship.addDeliverable("Rapport", null, null, NOW).attachFile("rapport.pdf", FileFormat.PDF, TestFiles.PDF);
 		flushAndClear();
 
 		internships.deleteById(internship.getId());
 		flushAndClear();
 
 		assertThat(steps.count() + meetings.count() + observations.count() + deliverables.count()).isZero();
+		assertThat(storedFiles()).isZero();
 		assertThat(entityManager.find(Teacher.class, teacher.getId())).isNotNull();
 		assertThat(entityManager.find(Company.class, company.getId())).isNotNull();
+	}
+
+	@Test
+	void contentOfAFileIsReadOnlyWhenItIsUsed() {
+		internship.addDeliverable("Rapport", null, null, NOW).attachFile("rapport.pdf", FileFormat.PDF, TestFiles.PDF);
+		flushAndClear();
+
+		Deliverable saved = onlyDeliverable();
+
+		assertThat(saved.getFile()).isEqualTo(new AttachedFile("rapport.pdf", FileFormat.PDF, TestFiles.PDF.length));
+		assertThat(Hibernate.isInitialized(saved.getContent())).isFalse();
+		assertThat(saved.getContent().getBytes()).isEqualTo(TestFiles.PDF);
+	}
+
+	@Test
+	void replacedOrRemovedFileLeavesNothingBehind() {
+		internship.addDeliverable("Rapport", null, null, NOW).attachFile("rapport.pdf", FileFormat.PDF, TestFiles.PDF);
+		flushAndClear();
+
+		onlyDeliverable().attachFile("suivi.xlsx", FileFormat.XLSX, TestFiles.XLSX);
+		flushAndClear();
+		assertThat(onlyDeliverable().getFile().name()).isEqualTo("suivi.xlsx");
+		assertThat(onlyDeliverable().getContent().getBytes()).isEqualTo(TestFiles.XLSX);
+		assertThat(storedFiles()).isEqualTo(1);
+
+		onlyDeliverable().removeFile();
+		flushAndClear();
+		assertThat(onlyDeliverable().getFile()).isNull();
+		assertThat(storedFiles()).isZero();
+	}
+
+	private Deliverable onlyDeliverable() {
+		return deliverables.findByInternshipIdOrderBySubmittedAtDesc(internship.getId()).getFirst();
+	}
+
+	private long storedFiles() {
+		return entityManager.getEntityManager()
+			.createQuery("select count(f) from FileContent f", Long.class)
+			.getSingleResult();
 	}
 
 	private void flushAndClear() {

@@ -48,6 +48,10 @@ class SchemaConstraintsTests {
 			ck_internships_status        | update internships set status = 'UNKNOWN'
 			ck_progress_steps_percent    | update progress_steps set completion_percent = 101
 			ck_progress_steps_validated  | update progress_steps set validated_at = now()
+			ck_deliverables_file_complete | insert into deliverables (internship_id, title, submitted_at, file_name, file_format, file_size, content_id) select id, 'X', now(), 'a.pdf', null, null, null from internships
+			ck_deliverables_file_format | insert into deliverables (internship_id, title, submitted_at, file_name, file_format, file_size, content_id) select id, 'X', now(), 'a.exe', 'EXE', 10, 1 from internships
+			ck_deliverables_file_size | insert into deliverables (internship_id, title, submitted_at, file_name, file_format, file_size, content_id) select id, 'X', now(), 'a.pdf', 'PDF', 10485761, 1 from internships
+			fk_deliverables_content | insert into deliverables (internship_id, title, submitted_at, file_name, file_format, file_size, content_id) select id, 'X', now(), 'a.pdf', 'PDF', 10, -1 from internships
 			ck_users_email_lowercase     | update users set email = 'Majuscule@iit.test'
 			fk_internships_student       | delete from students
 			fk_internships_company       | delete from companies

@@ -10,7 +10,6 @@
 				<span class="muted" th:text="|/ ${summary.studentName}|">/ Étudiant</span>
 			</nav>
 			<h1 th:text="${summary.title}">Titre du stage</h1>
-			<p th:text="|${summary.studentName}, ${summary.companyName}|">Étudiant, entreprise</p>
 		</div>
 		<div class="actions">
 			<th:block th:replace="~{fragments/components :: internshipStatus(${summary.status})}"/>
@@ -37,7 +36,7 @@
 	</section>
 	<div class="columns">
 		<section class="card" aria-label="Suivi du stage">
-			<nav class="tabs" th:classappend="${space == 'student'} ? 'is-in-menu'" aria-label="Sections du stage">
+			<nav class="tabs" th:unless="${space == 'student'}" aria-label="Sections du stage">
 				<a th:href="@{${base}}" th:attr="aria-current=${tab.name() == 'STEPS'} ? 'page' : null">Étapes</a>
 				<a th:href="@{${base}(onglet='reunions')}" th:attr="aria-current=${tab.name() == 'MEETINGS'} ? 'page' : null" th:text="|Réunions (${#lists.size(internship.meetings)})|">Réunions</a>
 				<a th:href="@{${base}(onglet='observations')}" th:attr="aria-current=${tab.name() == 'OBSERVATIONS'} ? 'page' : null" th:text="|Observations (${#lists.size(internship.observations)})|">Observations</a>
@@ -85,6 +84,7 @@
 								<a class="link" th:if="${deliverable.url != null}" th:href="${deliverable.url}" target="_blank" rel="noopener noreferrer">Ouvrir le lien<svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#external}"/></svg></a>
 							</div>
 							<p th:if="${deliverable.description != null}" th:text="${deliverable.description}">Description</p>
+							<p class="attachment" th:if="${deliverable.file != null}"><a class="link" th:href="@{|${base}/livrables/${deliverable.id}/fichier|}" th:attr="aria-label=|Télécharger : ${deliverable.file.name}|"><svg class="icon" aria-hidden="true"><use th:href="@{/icons.svg#download}"/></svg><span th:text="${deliverable.file.name}">rapport.pdf</span></a> <span class="muted" th:text="${deliverable.file.readableSize()}">1,2 Mo</span></p>
 							<p class="muted" th:text="|Déposé le ${#temporals.format(deliverable.submittedAt, 'd MMMM yyyy')}|">Date</p>
 							<div class="row-actions" th:if="${space == 'student' and internship.inProgress()}"><a class="button is-small is-quiet" th:href="@{|/etudiant/livrables/${deliverable.id}|}" th:attr="aria-label=|Modifier : ${deliverable.title}|">Modifier</a></div>
 						</li>

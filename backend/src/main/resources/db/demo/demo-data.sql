@@ -6,7 +6,7 @@ INSERT INTO users (first_name, last_name, email, password_hash, enabled) VALUES
     ('Karim', 'Belhadj', 'karim.belhadj@iit.test', '!', true),
     ('Sonia', 'Trabelsi', 'sonia.trabelsi@iit.test', '!', true),
     ('Nadia', 'Ferchichi', 'nadia.ferchichi@iit.test', '!', true),
-    ('Yasmine', 'Gharbi', 'yasmine.gharbi@etudiant.test', '!', true),
+    ('Yessine', 'Grati', 'yessine.grati@etudiant.test', '!', true),
     ('Omar', 'Jaziri', 'omar.jaziri@etudiant.test', '!', true),
     ('Inès', 'Chaabane', 'ines.chaabane@etudiant.test', '!', true),
     ('Mehdi', 'Louati', 'mehdi.louati@etudiant.test', '!', true),
@@ -28,7 +28,7 @@ FROM (VALUES
 INSERT INTO students (id, student_number, program)
 SELECT u.id, v.student_number, v.program
 FROM (VALUES
-    ('yasmine.gharbi@etudiant.test', 'GL-2401', 'Génie logiciel'),
+    ('yessine.grati@etudiant.test', 'GL-2401', 'Génie logiciel'),
     ('omar.jaziri@etudiant.test', 'GL-2407', 'Génie logiciel'),
     ('ines.chaabane@etudiant.test', 'SD-2403', 'Science des données'),
     ('mehdi.louati@etudiant.test', 'RS-2412', 'Réseaux et systèmes'),

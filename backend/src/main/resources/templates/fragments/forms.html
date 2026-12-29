@@ -47,7 +47,7 @@
 </div>
 
 <!-- Temporary password of an account. It is shown once, right after its creation. -->
-<section th:fragment="password(url, state)" class="card card-section">
+<section th:fragment="password(url, state)" class="card card-section" id="mot-de-passe">
 	<h2>Mot de passe</h2>
 	<th:block th:if="${temporaryPassword != null}">
 		<p>Mot de passe provisoire : <code class="secret" th:text="${temporaryPassword}">provisoire</code></p>

@@ -22,6 +22,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.servlet.autoconfigure.MultipartProperties;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.context.SecurityContext;
@@ -33,6 +34,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.stages.DemoApplicationTest;
 import tn.iit.stages.DemoLogin;
+import tn.iit.stages.domain.FileFormat;
 import tn.iit.stages.dto.CurrentUser;
 
 /**
@@ -63,8 +65,9 @@ class AccessTests {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = { "/connexion", "/css/app.css", "/js/app.js", "/icons.svg", "/favicon.svg", "/actuator/health" })
-	void onlyTheLoginPageAndItsFilesArePublic(String url) throws Exception {
+	@ValueSource(strings = { "/connexion", "/mot-de-passe-oublie", "/css/app.css", "/js/app.js", "/icons.svg",
+			"/favicon.svg", "/actuator/health" })
+	void onlyTheLoginPagesAndTheirFilesArePublic(String url) throws Exception {
 		mockMvc.perform(get(url)).andExpect(status().isOk());
 	}
 
@@ -111,8 +114,41 @@ class AccessTests {
 	}
 
 	@Test
+	void forgottenPasswordIsReportedFromTheLoginPage() throws Exception {
+		mockMvc.perform(get("/connexion"))
+			.andExpect(content().string(containsString("<a href=\"/mot-de-passe-oublie\">Mot de passe oublié ?</a>")));
+		mockMvc.perform(post("/mot-de-passe-oublie").with(csrf()).param("email", "omar.jaziri@etudiant.test"))
+			.andExpect(redirectedUrl("/mot-de-passe-oublie?envoyee"));
+		entityManager.flush();
+
+		String student = id("users where email = 'omar.jaziri@etudiant.test'");
+		mockMvc.perform(get("/admin").session(login(DemoLogin.ADMIN)))
+			.andExpect(content().string(containsString("Mots de passe oubliés")))
+			.andExpect(content().string(containsString("/admin/etudiants/" + student + "#mot-de-passe")));
+	}
+
+	@Test
+	void requestNeverSaysWhetherTheEmailHasAnAccount() throws Exception {
+		for (String email : new String[] { DemoLogin.STUDENT, DemoLogin.ADMIN, "inconnu@etudiant.test" }) {
+			mockMvc.perform(post("/mot-de-passe-oublie").with(csrf()).param("email", email))
+				.andExpect(redirectedUrl("/mot-de-passe-oublie?envoyee"));
+		}
+		entityManager.flush();
+		assertThat(count("users where password_requested_at is not null")).isEqualTo(1);
+	}
+
+	@Test
+	void requestNeedsAnEmailAndNoSession() throws Exception {
+		mockMvc.perform(post("/mot-de-passe-oublie").with(csrf()).param("email", "omar"))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("email-error")));
+		mockMvc.perform(get("/mot-de-passe-oublie").session(login(DemoLogin.STUDENT)))
+			.andExpect(redirectedUrl("/"));
+	}
+
+	@Test
 	void emailIsAcceptedInAnyCase() throws Exception {
-		tryLogin("Yasmine.Gharbi@Etudiant.TEST", DemoLogin.PASSWORD).andExpect(redirectedUrl("/"));
+		tryLogin("Yessine.Grati@Etudiant.TEST", DemoLogin.PASSWORD).andExpect(redirectedUrl("/"));
 	}
 
 	@Test
@@ -172,6 +208,21 @@ class AccessTests {
 
 		// After the end of the session, the person only has to log in again
 		mockMvc.perform(post("/admin/entreprises/nouveau")).andExpect(redirectedUrl("/connexion?fin"));
+	}
+
+	/**
+	 * The server gives up reading such a form, so it finds neither the token nor the fields.
+	 */
+	@Test
+	void fileThatIsTooLargeIsNotMistakenForAForgedForm(@Autowired MultipartProperties limits) throws Exception {
+		assertThat(limits.getMaxFileSize().toBytes()).isEqualTo(FileFormat.MAX_SIZE);
+		byte[] body = new byte[FileFormat.MAX_SIZE + 1];
+
+		mockMvc.perform(post("/etudiant/livrables/nouveau").session(login(DemoLogin.STUDENT))
+			.contentType("multipart/form-data; boundary=x")
+			.content(body)).andExpect(status().is(413));
+		mockMvc.perform(post("/etudiant/livrables/nouveau").contentType("multipart/form-data; boundary=x")
+			.content(body)).andExpect(redirectedUrl("/connexion?fin"));
 	}
 
 	@Test

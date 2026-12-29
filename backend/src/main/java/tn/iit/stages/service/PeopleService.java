@@ -54,11 +54,14 @@ public class PeopleService {
 				student.getStudentNumber(), student.getProgram(), student.isEnabled());
 	}
 
-	public void createStudent(StudentForm form) {
+	/**
+	 * Returns the identifier of the new record.
+	 */
+	public Long createStudent(StudentForm form) {
 		require(!users.existsByEmail(User.normalizeEmail(form.email())), BusinessRule.EMAIL_TAKEN);
 		require(!students.existsByStudentNumber(form.studentNumber()), BusinessRule.STUDENT_NUMBER_TAKEN);
-		students.save(new Student(form.firstName(), form.lastName(), form.email(), form.studentNumber(),
-				form.program()));
+		return students.save(new Student(form.firstName(), form.lastName(), form.email(), form.studentNumber(),
+				form.program())).getId();
 	}
 
 	public void updateStudent(Long id, StudentForm form) {
@@ -94,9 +97,12 @@ public class PeopleService {
 				teacher.getDepartment(), teacher.isEnabled());
 	}
 
-	public void createTeacher(TeacherForm form) {
+	/**
+	 * Returns the identifier of the new record.
+	 */
+	public Long createTeacher(TeacherForm form) {
 		require(!users.existsByEmail(User.normalizeEmail(form.email())), BusinessRule.EMAIL_TAKEN);
-		teachers.save(new Teacher(form.firstName(), form.lastName(), form.email(), form.department()));
+		return teachers.save(new Teacher(form.firstName(), form.lastName(), form.email(), form.department())).getId();
 	}
 
 	public void updateTeacher(Long id, TeacherForm form) {

@@ -46,9 +46,14 @@ public class SupervisionService {
 		return new StepForm(step.getTitle(), step.getDueDate());
 	}
 
-	public void addStep(Long teacherId, Long internshipId, StepForm form) {
+	/**
+	 * Returns the identifier of the new record.
+	 */
+	public Long addStep(Long teacherId, Long internshipId, StepForm form) {
 		Internship internship = findCurrent(teacherId, internshipId);
-		internship.addStep(internship.nextStepPosition(), form.title(), form.dueDate());
+		ProgressStep step = internship.addStep(internship.nextStepPosition(), form.title(), form.dueDate());
+		internships.flush();
+		return step.getId();
 	}
 
 	public void updateStep(Long teacherId, Long internshipId, Long stepId, StepForm form) {
@@ -79,8 +84,14 @@ public class SupervisionService {
 		return new MeetingForm(meeting.getScheduledAt(), meeting.getLocation(), meeting.getAgenda());
 	}
 
-	public void planMeeting(Long teacherId, Long internshipId, MeetingForm form) {
-		findCurrent(teacherId, internshipId).addMeeting(form.scheduledAt(), form.location(), form.agenda());
+	/**
+	 * Returns the identifier of the new record.
+	 */
+	public Long planMeeting(Long teacherId, Long internshipId, MeetingForm form) {
+		Meeting meeting = findCurrent(teacherId, internshipId).addMeeting(form.scheduledAt(), form.location(),
+				form.agenda());
+		internships.flush();
+		return meeting.getId();
 	}
 
 	public void updateMeeting(Long teacherId, Long internshipId, Long meetingId, MeetingForm form) {

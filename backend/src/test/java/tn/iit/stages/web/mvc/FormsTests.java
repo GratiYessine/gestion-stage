@@ -1,12 +1,16 @@
 package tn.iit.stages.web.mvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -18,18 +22,24 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.RequestBuilder;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.util.HtmlUtils;
 import org.springframework.web.context.WebApplicationContext;
 import tn.iit.stages.DemoApplicationTest;
 import tn.iit.stages.DemoLogin;
+import tn.iit.stages.DemoRecords;
+import tn.iit.stages.TestFiles;
+import tn.iit.stages.domain.FileFormat;
 
 /**
  * Every form and button, from the request to the database, on the demo records. Each test
- * is rolled back. The teacher is Leïla Mansour and the student is Yasmine Gharbi (GL-2401).
+ * is rolled back. The teacher is Leïla Mansour and the student is Yessine Grati (GL-2401).
  */
 @DemoApplicationTest
 @Transactional
@@ -51,7 +61,7 @@ class FormsTests {
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', textBlock = """
 			/admin/etudiants/nouveau                     | Ajouter un étudiant
-			/admin/etudiants/{student}                   | yasmine.gharbi@etudiant.test
+			/admin/etudiants/{student}                   | yessine.grati@etudiant.test
 			/admin/enseignants/nouveau                   | Ajouter un enseignant
 			/admin/enseignants/{teacher}                 | Compte actif
 			/admin/entreprises/nouveau                   | Ajouter une entreprise
@@ -117,6 +127,18 @@ class FormsTests {
 
 		assertThat(count("teachers t join users u on u.id = t.id where t.department = 'Informatique' and not u.enabled"))
 			.isEqualTo(1);
+	}
+
+	@Test
+	void administratorIgnoresAPasswordRequest() throws Exception {
+		mockMvc.perform(get("/admin")).andExpect(content().string(not(containsString("Mots de passe oubliés"))));
+		jdbc.update("update users set password_requested_at = now() where email = 'leila.mansour@iit.test'");
+		entityManager.clear();
+		mockMvc.perform(get("/admin"))
+			.andExpect(content().string(containsString(fill("/admin/enseignants/{teacher}#mot-de-passe"))));
+
+		submit("/admin/mots-de-passe-oublies/{teacher}/suppression").andExpect(redirectedUrl("/admin"));
+		assertThat(count("users where password_requested_at is not null")).isZero();
 	}
 
 	@Test
@@ -263,6 +285,86 @@ class FormsTests {
 	}
 
 	@Test
+	void studentAttachesAFileThatTheThreeRolesDownload() throws Exception {
+		send(multipart("/etudiant/livrables/nouveau").file(file("Étude finale.pdf", TestFiles.PDF))
+			.param("title", "Étude")
+			.param("url", "https://exemple.test/etude")).andExpect(redirectedUrl("/etudiant?onglet=livrables"));
+		String id = id("deliverables where title = 'Étude' and url = 'https://exemple.test/etude'");
+
+		for (String space : new String[] { "/etudiant", "/enseignant/stages/{internship}",
+				"/admin/stages/{internship}" }) {
+			String url = fill(space) + "/livrables/" + id + "/fichier";
+			mockMvc.perform(get(fill(space)).param("onglet", "livrables"))
+				.andExpect(content().string(containsString("href=\"" + url + "\"")))
+				.andExpect(content().string(shows("Étude finale.pdf")))
+				.andExpect(content().string(containsString("1 Ko")));
+			mockMvc.perform(get(url))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType(MediaType.APPLICATION_PDF))
+				.andExpect(header().string("Content-Disposition",
+						allOf(startsWith("attachment;"), containsString("filename*=UTF-8''%C3%89tude%20finale.pdf"))))
+				.andExpect(header().string("X-Content-Type-Options", "nosniff"))
+				.andExpect(content().bytes(TestFiles.PDF));
+		}
+	}
+
+	@Test
+	void studentReplacesThenRemovesTheFile() throws Exception {
+		String url = fill("/etudiant/livrables/{deliverable}");
+		send(multipart(url).file(file("suivi.xlsx", TestFiles.XLSX)).param("title", "Prototype"))
+			.andExpect(status().isFound());
+		mockMvc.perform(get(url))
+			.andExpect(content().string(shows("suivi.xlsx")))
+			.andExpect(content().string(containsString("Retirer ce fichier du livrable")));
+
+		// No file chosen: the browser sends an empty one, and the current file stays
+		send(multipart(url).file(file("", new byte[0])).param("title", "Prototype")).andExpect(status().isFound());
+		assertThat(count("deliverables where title = 'Prototype' and file_format = 'XLSX'")).isEqualTo(1);
+
+		send(multipart(url).file(file("suivi.xls", TestFiles.XLS)).param("title", "Prototype")
+			.param("removeFile", "true")).andExpect(status().isFound());
+		assertThat(count("deliverables where title = 'Prototype' and file_name = 'suivi.xls'")).isEqualTo(1);
+
+		submit(url, "title", "Prototype", "removeFile", "true").andExpect(status().isFound());
+		assertThat(count("deliverables where title = 'Prototype' and file_name is null")).isEqualTo(1);
+		assertThat(count("file_contents where id not in (select content_id from deliverables where content_id is not null)"))
+			.isZero();
+		mockMvc.perform(get(url + "/fichier")).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void refusedFileIsExplainedAndMustBeChosenAgain() throws Exception {
+		send(multipart("/etudiant/livrables/nouveau").file(file("programme.pdf", new byte[] { 'M', 'Z' }))
+			.param("title", "Étude")).andExpect(status().isOk())
+			.andExpect(content().string(shows("n'est pas un PDF ou un classeur Excel")))
+			.andExpect(content().string(containsString("Choisissez de nouveau votre fichier")))
+			.andExpect(content().string(shows("Étude")));
+		send(multipart("/etudiant/livrables/nouveau").file(file("etude.pdf", TestFiles.PDF)).param("title", " "))
+			.andExpect(content().string(containsString("Ce champ est obligatoire.")))
+			.andExpect(content().string(containsString("Choisissez de nouveau votre fichier")));
+		mockMvc.perform(get("/etudiant/livrables/nouveau"))
+			.andExpect(content().string(not(containsString("Choisissez de nouveau"))))
+			.andExpect(content().string(containsString("data-max-size=\"" + FileFormat.MAX_SIZE + "\"")));
+		assertThat(count("deliverables where title = 'Étude' or file_name in ('programme.pdf', 'etude.pdf')")).isZero();
+	}
+
+	@Test
+	void fileOfSomeoneElseIsNotFound() throws Exception {
+		String other = id("deliverables where title = 'Description des données'");
+		String internship = id("internships i where exists (select 1 from deliverables d "
+				+ "where d.internship_id = i.id and d.title = 'Description des données')");
+
+		mockMvc.perform(get("/admin/stages/" + internship + "/livrables/" + other + "/fichier"))
+			.andExpect(status().isOk());
+		for (String url : new String[] { "/etudiant/livrables/" + other + "/fichier",
+				"/enseignant/stages/" + internship + "/livrables/" + other + "/fichier",
+				"/enseignant/stages/{internship}/livrables/" + other + "/fichier",
+				"/admin/stages/{internship}/livrables/" + other + "/fichier" }) {
+			mockMvc.perform(get(fill(url))).andExpect(status().isNotFound());
+		}
+	}
+
+	@Test
 	void studentCannotChangeTheWorkOfSomeoneElse() throws Exception {
 		String step = id("progress_steps where title = 'Modèle de référence'");
 		mockMvc.perform(get("/etudiant/etapes/" + step)).andExpect(status().isNotFound());
@@ -293,11 +395,19 @@ class FormsTests {
 		};
 	}
 
+	private static MockMultipartFile file(String name, byte[] content) {
+		return new MockMultipartFile("file", name, null, content);
+	}
+
 	private ResultActions submit(String url, String... fields) throws Exception {
 		var request = post(fill(url));
 		for (int i = 0; i < fields.length; i += 2) {
 			request.param(fields[i], fields[i + 1]);
 		}
+		return send(request);
+	}
+
+	private ResultActions send(RequestBuilder request) throws Exception {
 		ResultActions result = mockMvc.perform(request);
 		// The test shares the transaction of the application: write its changes and forget them
 		entityManager.flush();
@@ -306,23 +416,15 @@ class FormsTests {
 	}
 
 	private String fill(String url) {
-		return url.replace("{internship}", id("internships where title = 'Portail de réservation en ligne'"))
-			.replace("{student}", id("users where email = 'yasmine.gharbi@etudiant.test'"))
-			.replace("{teacher}", id("users where email = 'leila.mansour@iit.test'"))
-			.replace("{company}", id("companies where name = 'Atelier Numérix'"))
-			.replace("{step}",
-					id("progress_steps where title = 'Développement' and completion_percent in (60, 100)"))
-			.replace("{meeting}", id("meetings where agenda = 'Point sur le développement'"))
-			.replace("{held}", id("meetings where agenda = 'Revue de la conception'"))
-			.replace("{deliverable}", id("deliverables where title = 'Prototype'"));
+		return new DemoRecords(jdbc).fill(url);
 	}
 
 	private String id(String from) {
-		return jdbc.queryForObject("select id from " + from, String.class);
+		return new DemoRecords(jdbc).id(from);
 	}
 
 	private int count(String from) {
-		return jdbc.queryForObject("select count(*) from " + from, Integer.class);
+		return new DemoRecords(jdbc).count(from);
 	}
 
 }

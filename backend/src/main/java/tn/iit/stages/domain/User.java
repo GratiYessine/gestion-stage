@@ -48,6 +48,9 @@ public abstract class User {
 	/** Null as long as the account has no password. */
 	private Instant passwordChangedAt;
 
+	/** Null unless the owner reported a forgotten password, still to be replaced. */
+	private Instant passwordRequestedAt;
+
 	@Column(nullable = false)
 	private boolean enabled = true;
 
@@ -92,6 +95,21 @@ public abstract class User {
 		this.passwordTemporary = temporary;
 		// Precision of the database, so that the value read later is equal
 		this.passwordChangedAt = at.truncatedTo(ChronoUnit.MICROS);
+		this.passwordRequestedAt = null;
+	}
+
+	/**
+	 * Asks the administration for a new password. The current one still works, since
+	 * anybody can send this request. Asking again keeps the first date.
+	 */
+	public void requestPassword(Instant at) {
+		if (passwordRequestedAt == null) {
+			this.passwordRequestedAt = at.truncatedTo(ChronoUnit.MICROS);
+		}
+	}
+
+	public void dismissPasswordRequest() {
+		this.passwordRequestedAt = null;
 	}
 
 	public PasswordState passwordState() {
@@ -127,6 +145,10 @@ public abstract class User {
 
 	public Instant getPasswordChangedAt() {
 		return passwordChangedAt;
+	}
+
+	public Instant getPasswordRequestedAt() {
+		return passwordRequestedAt;
 	}
 
 	public boolean isEnabled() {

@@ -17,6 +17,7 @@
 	<symbol id="circle" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/></symbol>
 	<symbol id="cross" viewBox="0 0 20 20"><path d="M5.5 5.500l9 9M14.5 5.500l-9 9"/></symbol>
 	<symbol id="search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></symbol>
+	<symbol id="download" viewBox="0 0 20 20"><path d="M10 3v9.500M6 9l4 4 4-4M4 16.500h12"/></symbol>
 	<symbol id="external" viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></symbol>
 	<symbol id="key" viewBox="0 0 20 20"><circle cx="6.5" cy="13.5" r="3.5"/><path d="M9 11l7.500-7.500M13 7l3 3"/></symbol>
 	<symbol id="logout" viewBox="0 0 20 20"><path d="M8 3H3v14h5M8 10h9M13.500 6.500L17 10l-3.500 3.500"/></symbol>

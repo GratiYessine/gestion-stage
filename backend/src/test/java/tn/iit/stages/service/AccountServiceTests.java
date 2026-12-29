@@ -10,11 +10,14 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import tn.iit.stages.TestData;
+import tn.iit.stages.domain.Administrator;
 import tn.iit.stages.domain.PasswordState;
 import tn.iit.stages.domain.Role;
 import tn.iit.stages.domain.Student;
 import tn.iit.stages.dto.CurrentUser;
 import tn.iit.stages.dto.PasswordForm;
+import tn.iit.stages.dto.PasswordRequest;
+import tn.iit.stages.dto.PasswordRequestForm;
 import tn.iit.stages.exception.BusinessRule;
 import tn.iit.stages.exception.BusinessRuleException;
 import tn.iit.stages.exception.ResourceNotFoundException;
@@ -30,6 +33,9 @@ class AccountServiceTests {
 
 	@Autowired
 	private PeopleService people;
+
+	@Autowired
+	private DashboardService dashboards;
 
 	@Autowired
 	private AdministratorRepository administrators;
@@ -133,6 +139,48 @@ class AccountServiceTests {
 		accounts.setFirstPassword(EMAIL, "second mot de passe");
 
 		assertThat(encoder.matches("premier mot de passe", accounts.loadUserByUsername(EMAIL).getPassword())).isTrue();
+	}
+
+	@Test
+	void requestIsShownToTheAdministrationUntilItIsHandled() {
+		accounts.requestPassword(new PasswordRequestForm(" S1@Etudiant.TEST "));
+		reload();
+		assertThat(dashboards.forAdministrator().passwordRequests()).singleElement().satisfies(request -> {
+			assertThat(request.userId()).isEqualTo(studentId);
+			assertThat(request.email()).isEqualTo(EMAIL);
+			assertThat(request.role()).isEqualTo(Role.STUDENT);
+		});
+
+		accounts.dismissPasswordRequest(studentId);
+		reload();
+		assertThat(dashboards.forAdministrator().passwordRequests()).isEmpty();
+
+		accounts.requestPassword(new PasswordRequestForm(EMAIL));
+		people.resetStudentPassword(studentId);
+		reload();
+		assertThat(dashboards.forAdministrator().passwordRequests()).isEmpty();
+	}
+
+	@Test
+	void requestDoesNotChangeThePassword() {
+		String password = people.resetStudentPassword(studentId);
+		accounts.requestPassword(new PasswordRequestForm(EMAIL));
+		reload();
+
+		assertThat(encoder.matches(password, accounts.loadUserByUsername(EMAIL).getPassword())).isTrue();
+	}
+
+	@Test
+	void requestIsIgnoredForAccountsTheAdministrationCannotHelp() {
+		entityManager.persist(new Administrator("A", "B", "admin@iit.test"));
+		Student disabled = entityManager.persist(TestData.student("s2"));
+		disabled.update("A", "B", "s2@etudiant.test", "N-s2", "Réseaux", false);
+
+		for (String email : new String[] { "admin@iit.test", "s2@etudiant.test", "inconnu@etudiant.test" }) {
+			accounts.requestPassword(new PasswordRequestForm(email));
+		}
+		reload();
+		assertThat(dashboards.forAdministrator().passwordRequests()).extracting(PasswordRequest::email).isEmpty();
 	}
 
 	private void assertUnknown(String email) {

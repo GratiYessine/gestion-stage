@@ -23,7 +23,8 @@ import tn.iit.stages.TestcontainersConfiguration;
 @Retention(RetentionPolicy.RUNTIME)
 @DataJpaTest
 @Import({ TestcontainersConfiguration.class, AccountService.class, PeopleService.class, CompanyService.class,
-		InternshipAdminService.class, SupervisionService.class, StudentWorkService.class,
+		InternshipAdminService.class, SupervisionService.class, StudentWorkService.class, DashboardService.class,
+		InternshipMapper.class,
 		ServiceRulesTest.Environment.class })
 @interface ServiceRulesTest {
 

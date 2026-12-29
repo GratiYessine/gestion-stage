@@ -815,6 +815,35 @@ textarea[aria-invalid="true"] {
 	border-color: var(--critical);
 }
 
+input[type="file"] {
+	padding: 0.375rem;
+	line-height: 2rem;
+	cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+	height: 2rem;
+	margin: 0 0.75rem 0 0;
+	padding: 0 0.875rem;
+	border: 0;
+	border-radius: 6px;
+	background: var(--blue-soft);
+	color: var(--blue);
+	font: 600 0.875rem/1 var(--text);
+	cursor: pointer;
+}
+
+.attachment {
+	overflow-wrap: anywhere;
+}
+
+.rows .attachment {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 0.5rem;
+}
+
 .field-error {
 	color: var(--critical-ink);
 	font-size: 0.875rem;
@@ -1213,7 +1242,8 @@ textarea[aria-invalid="true"] {
 	font-weight: 600;
 }
 
-.tabs + .rows li:first-child {
+.tabs + .rows li:first-child,
+.card > .rows:first-child > li:first-child {
 	border-top: 0;
 }
 
@@ -1401,9 +1431,9 @@ textarea[aria-invalid="true"] {
 	color: var(--blue);
 }
 
-.login-help strong {
+.login-help a {
 	display: block;
-	color: var(--ink);
+	width: fit-content;
 	font-weight: 600;
 }
 
@@ -1495,11 +1525,6 @@ textarea[aria-invalid="true"] {
 
 	.shell {
 		display: block;
-	}
-
-	/* The student's menu, now just above, has the same entries */
-	.tabs.is-in-menu {
-		display: none;
 	}
 
 	/* The menu becomes a header: name of the application and account, then the entries */

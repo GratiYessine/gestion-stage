@@ -19,12 +19,11 @@ import tn.iit.stages.service.AccountService;
 /**
  * Checks the account at each request, because a session can outlive it: ends the session
  * when the account was disabled or its password replaced, and asks the owner of a
- * temporary password to choose their own before anything else. Not a bean: Spring Boot
- * would also run it outside the security chain.
+ * temporary password to choose their own before anything else. The pages and the API each
+ * have their own answer. Not a bean: Spring Boot would also run it outside the security
+ * chain.
  */
 class AccountSessionFilter extends OncePerRequestFilter {
-
-	private static final String CHANGE_PASSWORD = "/mot-de-passe";
 
 	private final AccountService accounts;
 
@@ -32,10 +31,18 @@ class AccountSessionFilter extends OncePerRequestFilter {
 		.<RequestMatcher>map(PathPatternRequestMatcher.withDefaults()::matcher)
 		.toList());
 
-	private final RequestMatcher changePassword = PathPatternRequestMatcher.withDefaults().matcher(CHANGE_PASSWORD);
+	private final RequestMatcher openWithTemporaryPassword;
 
-	AccountSessionFilter(AccountService accounts) {
+	private final Answer sessionEnded;
+
+	private final Answer temporaryPassword;
+
+	AccountSessionFilter(AccountService accounts, RequestMatcher openWithTemporaryPassword, Answer sessionEnded,
+			Answer temporaryPassword) {
 		this.accounts = accounts;
+		this.openWithTemporaryPassword = openWithTemporaryPassword;
+		this.sessionEnded = sessionEnded;
+		this.temporaryPassword = temporaryPassword;
 	}
 
 	@Override
@@ -50,15 +57,22 @@ class AccountSessionFilter extends OncePerRequestFilter {
 		if (authentication != null && authentication.getPrincipal() instanceof CurrentUser user) {
 			if (!accounts.isStillValid(user)) {
 				new SecurityContextLogoutHandler().logout(request, response, authentication);
-				response.sendRedirect(request.getContextPath() + SecurityConfig.SESSION_ENDED);
+				sessionEnded.send(request, response);
 				return;
 			}
-			if (user.isPasswordTemporary() && !changePassword.matches(request)) {
-				response.sendRedirect(request.getContextPath() + CHANGE_PASSWORD);
+			if (user.isPasswordTemporary() && !openWithTemporaryPassword.matches(request)) {
+				temporaryPassword.send(request, response);
 				return;
 			}
 		}
 		chain.doFilter(request, response);
+	}
+
+	@FunctionalInterface
+	interface Answer {
+
+		void send(HttpServletRequest request, HttpServletResponse response) throws IOException;
+
 	}
 
 }

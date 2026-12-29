@@ -31,9 +31,12 @@ public class CompanyService {
 				company.getContactEmail(), company.getContactPhone());
 	}
 
-	public void create(CompanyForm form) {
-		companies.save(new Company(form.name(), form.sector(), form.address(), form.contactName(), form.contactEmail(),
-				form.contactPhone()));
+	/**
+	 * Returns the identifier of the new record.
+	 */
+	public Long create(CompanyForm form) {
+		return companies.save(new Company(form.name(), form.sector(), form.address(), form.contactName(),
+				form.contactEmail(), form.contactPhone())).getId();
 	}
 
 	public void update(Long id, CompanyForm form) {

@@ -30,6 +30,22 @@
 			<span class="figure-label">Étapes en retard</span>
 		</a>
 	</div>
+	<section class="card" th:unless="${#lists.isEmpty(dashboard.passwordRequests)}">
+		<div class="card-head">
+			<h2>Mots de passe oubliés</h2>
+			<span class="count" th:text="${#lists.size(dashboard.passwordRequests)}">0</span>
+		</div>
+		<ul class="rows">
+			<li class="with-lead" th:each="item : ${dashboard.passwordRequests}">
+				<span th:replace="~{fragments/components :: avatar(${item.name})}"></span>
+				<div class="row-top">
+					<a th:href="@{|/admin/${item.role.name() == 'TEACHER' ? 'enseignants' : 'etudiants'}/${item.userId}#mot-de-passe|}" th:text="${item.name}">Personne</a>
+					<form th:replace="~{fragments/components :: action(|/admin/mots-de-passe-oublies/${item.userId}/suppression|, 'Ignorer', ${item.name}, 'is-quiet', null)}"></form>
+				</div>
+				<p class="muted" th:text="|${item.email}, demandé le ${#temporals.format(item.requestedAt, 'd MMMM yyyy')} à ${#temporals.format(item.requestedAt, 'HH:mm')}|">Email et date</p>
+			</li>
+		</ul>
+	</section>
 	<div class="columns is-three">
 		<section th:replace="~{fragments/components :: attention(${dashboard.attention}, '/admin/stages', 'Tous les stages ont un encadrant et aucune étape n\'est en retard.')}"></section>
 		<section class="card">

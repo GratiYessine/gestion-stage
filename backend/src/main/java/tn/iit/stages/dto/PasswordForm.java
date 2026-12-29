@@ -4,9 +4,15 @@ import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.nio.charset.StandardCharsets;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.deser.jdk.StringDeserializer;
 
-public record PasswordForm(@NotBlank String currentPassword, @NotBlank @Size(min = 12) String newPassword,
-		@NotBlank String confirmation) {
+/**
+ * Read from JSON as typed: spaces are part of a password.
+ */
+public record PasswordForm(@NotBlank @JsonDeserialize(using = StringDeserializer.class) String currentPassword,
+		@NotBlank @Size(min = 12) @JsonDeserialize(using = StringDeserializer.class) String newPassword,
+		@NotBlank @JsonDeserialize(using = StringDeserializer.class) String confirmation) {
 
 	private static final int BCRYPT_MAX_BYTES = 72;
 

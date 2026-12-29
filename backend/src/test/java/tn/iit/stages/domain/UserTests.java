@@ -30,6 +30,17 @@ class UserTests {
 	}
 
 	@Test
+	void passwordRequestKeepsItsFirstDateAndEndsWithANewPassword() {
+		User user = TestData.student("s");
+		user.requestPassword(Instant.EPOCH);
+		user.requestPassword(Instant.EPOCH.plusSeconds(60));
+		assertThat(user.getPasswordRequestedAt()).isEqualTo(Instant.EPOCH);
+
+		user.giveTemporaryPassword("hash", Instant.EPOCH);
+		assertThat(user.getPasswordRequestedAt()).isNull();
+	}
+
+	@Test
 	void emailIsNormalized() {
 		assertThat(new Administrator("A", "B", " Admin@IIT.Test ").getEmail()).isEqualTo("admin@iit.test");
 	}
