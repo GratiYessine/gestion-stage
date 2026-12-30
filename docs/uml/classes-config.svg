@@ -71,23 +71,30 @@
 <path d="M54 631h340" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="68" y="653" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
 <text x="81" y="653" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">run(…)</tspan><tspan fill="#55617a"></tspan></text>
-<rect x="430" y="465" width="340" height="201" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<rect x="430" y="465" width="340" height="85" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
 <path d="M430.6 515V471q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
-<text x="600" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Component»</text>
-<text x="600" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">FirstAdministratorLoader</text>
+<text x="600" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Profile("demo")»</text>
+<text x="600" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">DemoReset</text>
 <path d="M430 515h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="444" y="534" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
-<text x="444" y="555" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
-<path d="M430 568h340" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="444" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
-<text x="457" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">run(…)</tspan><tspan fill="#55617a"></tspan></text>
+<text x="444" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="457" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">migrate(…)</tspan><tspan fill="#55617a"></tspan></text>
+<rect x="430" y="566" width="340" height="100" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
+<path d="M430.6 616V572q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
+<text x="600" y="585" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Configuration»</text>
+<text x="600" y="604" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ClockConfig</text>
+<path d="M430 616h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="444" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
+<text x="457" y="638" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">clock(…)</tspan><tspan fill="#55617a"> : Clock</tspan></text>
 <rect x="806" y="465" width="340" height="201" rx="6" fill="#ffffff" stroke="#a9b8d0" stroke-width="1.2"/>
 <path d="M806.6 515V471q0-5.4 5.4-5.4h328q5.4 0 5.4 5.4v44z" fill="#e7eefb"/>
-<text x="976" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Configuration»</text>
-<text x="976" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">ClockConfig</text>
+<text x="976" y="484" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="middle" xml:space="preserve">«@Component»</text>
+<text x="976" y="503" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#10213f" text-anchor="middle" xml:space="preserve">FirstAdministratorLoader</text>
 <path d="M806 515h340" fill="none" stroke="#a9b8d0" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="820" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">~</text>
-<text x="833" y="537" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">clock(…)</tspan><tspan fill="#55617a"> : Clock</tspan></text>
+<text x="820" y="534" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="12.5" fill="#55617a" text-anchor="start" xml:space="preserve" font-style="italic">utilise</text>
+<text x="820" y="555" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">AccountService</tspan></text>
+<path d="M806 568h340" fill="none" stroke="#d3dcea" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="820" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#55617a" text-anchor="start" xml:space="preserve">+</text>
+<text x="833" y="590" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="14" fill="#16213a" text-anchor="start" xml:space="preserve"><tspan fill="#16213a">run(…)</tspan><tspan fill="#55617a"></tspan></text>
 <text x="40" y="712" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13.5" fill="#55617a" text-anchor="start" xml:space="preserve">DemoDataLoader n'existe qu'avec le profil demo. ClockConfig donne l'heure de Tunis à toute l'application.</text>
 <rect x="404.9" y="153" width="32.1" height="18" rx="3" fill="#f3f6fb" stroke="none" stroke-width="1.2"/>
 <text x="421" y="166" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="13" fill="#16213a" text-anchor="middle" xml:space="preserve">crée</text>

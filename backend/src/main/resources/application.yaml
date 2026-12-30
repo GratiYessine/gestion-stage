@@ -7,7 +7,7 @@ spring:
       - optional:file:./.env[.properties]
       - optional:file:../.env[.properties]
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5435}/${DB_NAME:gestion_stages}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5435}/${DB_NAME:gestion_stages}${DB_OPTIONS:}
     username: ${DB_USER:stages}
     password: ${DB_PASSWORD}
   jpa:
@@ -49,6 +49,8 @@ app:
   # Password of three accounts of the demo profile
   demo:
     password: ${DEMO_PASSWORD:}
+    # Deletes every record at each start; only for the public demonstration (render.yaml)
+    reset: ${DEMO_RESET:false}
 
 server:
   port: ${SERVER_PORT:8080}
@@ -68,3 +70,7 @@ management:
     web:
       exposure:
         include: health
+  health:
+    # Not ready before the first administrator and the demo accounts exist
+    readinessstate:
+      enabled: true
