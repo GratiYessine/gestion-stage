@@ -4,10 +4,12 @@ Mini-projet Spring Boot, IIT 2026/2027. L'application permet à un établissemen
 
 Elle a deux interfaces, avec les mêmes comptes, les mêmes données et les mêmes règles :
 
-| Interface | Technologie | Adresse avec Docker |
-|---|---|---|
-| Pages construites par le serveur (SSR) | Spring MVC et Thymeleaf | <http://localhost:8080> |
-| Application dans le navigateur (CSR) | React, qui appelle l'API REST | <http://localhost:8081> |
+| Interface | Technologie | En ligne | Avec Docker |
+|---|---|---|---|
+| Pages construites par le serveur (SSR) | Spring MVC et Thymeleaf | <https://gestion-stages-iit.onrender.com> | <http://localhost:8080> |
+| Application dans le navigateur (CSR) | React, qui appelle l'API REST | <https://gestion-stages-iit-react.onrender.com> | <http://localhost:8081> |
+
+La version en ligne contient des données fictives, remises à zéro à chaque démarrage. Sans visiteur, le serveur s'arrête : la première page peut alors prendre une à deux minutes. Les [trois comptes de démonstration](#données-de-démonstration) ouvrent les trois espaces ; leur mot de passe est à demander à l'équipe.
 
 ## Lancer l'application avec Docker
 
