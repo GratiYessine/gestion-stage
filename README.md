@@ -1,5 +1,7 @@
 # Gestion des stages et du suivi des étudiants
 
+**[Ouvrir l'application en ligne](https://gestion-stages-iit-react.onrender.com)** · [version Thymeleaf](https://gestion-stages-iit.onrender.com)
+
 Mini-projet Spring Boot, IIT 2026/2027. L'application permet à un établissement de gérer les étudiants en stage, les entreprises d'accueil, les enseignants encadrants et le suivi des stages.
 
 Elle a deux interfaces, avec les mêmes comptes, les mêmes données et les mêmes règles :
