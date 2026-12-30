@@ -115,6 +115,25 @@ npm test
 
 Les tests de Spring Boot démarrent leur propre base temporaire, et ceux de React un serveur simulé. Ils ne touchent pas aux données de l'application et n'ont pas besoin de `.env`. La construction des images Docker ne lance pas les tests.
 
+## Mettre en ligne
+
+`render.yaml` décrit une démonstration publique et gratuite : l'application chez [Render](https://render.com), la base chez [Neon](https://neon.com). Les offres gratuites suffisent.
+
+1. **Neon** : créer un projet PostgreSQL 16 dans la région Frankfurt. Dans « Connect », décocher « Connection pooling », puis noter l'hôte, le nom de la base, l'utilisateur et le mot de passe.
+2. **Render** : choisir « New », puis « Blueprint », et sélectionner ce dépôt. Render lit `render.yaml` et demande ces valeurs :
+
+   | Valeur | Contenu |
+   |---|---|
+   | `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Celles de Neon |
+   | `DEMO_PASSWORD` | Le mot de passe des trois comptes de démonstration, connu de tous les visiteurs : ne jamais reprendre un mot de passe utilisé ailleurs |
+
+3. Attendre la fin de la construction, puis ouvrir les deux adresses affichées par Render.
+
+Si Render ajoute un suffixe à l'adresse de `gestion-stages-iit`, reporter la nouvelle adresse dans la règle `/api/*` de `render.yaml`.
+
+- **Réveil** : sans visiteur pendant 15 minutes, le serveur s'arrête. La visite suivante le redémarre, en une à deux minutes.
+- **Données** : la base est vidée puis remplie de données fictives à chaque démarrage (`DEMO_RESET`). Ne jamais activer ce réglage sur une base à conserver.
+
 ## Structure
 
 | Dossier | Contenu |
@@ -122,6 +141,7 @@ Les tests de Spring Boot démarrent leur propre base temporaire, et ceux de Reac
 | `backend/` | Application Spring Boot (pages Thymeleaf et API REST) |
 | `frontend/` | Application React |
 | `compose.yaml` | Les trois conteneurs : PostgreSQL, Spring Boot, nginx avec React |
+| `render.yaml` | La démonstration en ligne |
 | `docs/` | Documentation |
 
 - [Architecture](docs/architecture.md) : couches, sécurité, déploiement et raisons des choix

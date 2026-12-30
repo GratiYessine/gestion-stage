@@ -1,0 +1,72 @@
+# Public demonstration on Render (New > Blueprint). The steps are in README.md, "Mettre en ligne".
+# The database is on Neon: the free one of Render is deleted after 30 days.
+services:
+  # Thymeleaf pages and REST API
+  - type: web
+    name: gestion-stages-iit
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: 8080
+      # Asked by Render when the services are created
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: DB_PORT
+        value: 5432
+      - key: DB_OPTIONS
+        value: ?sslmode=require
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      # Deletes the changes of the visitors at each start
+      - key: DEMO_RESET
+        value: "true"
+      # Render receives the HTTPS requests and passes them on in HTTP
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: native
+      - key: SERVER_SERVLET_SESSION_COOKIE_SECURE
+        value: "true"
+      # The free plan has a tenth of a processor: faster start, slower peak
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:TieredStopAtLevel=1
+
+  # React interface: files only, always awake
+  - type: web
+    name: gestion-stages-iit-react
+    runtime: static
+    # The styles and icons are those of the backend, which may be asleep
+    buildCommand: cd frontend && npm ci && npm run build && cp -r ../backend/src/main/resources/static/css ../backend/src/main/resources/static/*.svg dist/
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+    # Same address for React and the API, as with nginx: the session cookie works without CORS
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://gestion-stages-iit.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    # Same rules as frontend/nginx.conf
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: same-origin

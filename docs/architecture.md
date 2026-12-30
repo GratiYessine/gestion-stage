@@ -135,9 +135,19 @@ Le code est dans `frontend/src`. L'interface couvre les trois rôles, avec les m
 - **Les secrets restent dans `.env`.** Compose les donne au conteneur à son démarrage. Il refuse de démarrer sans `DB_PASSWORD`.
 - **L'ordre de démarrage est vérifié.** Chaque conteneur a un contrôle de santé, et celui qui en dépend attend sa réussite.
 - **Les données sont dans le volume `db-data`**, indépendant des conteneurs.
-- **Les ports sont ouverts seulement sur la machine** (`127.0.0.1`). Une mise en ligne demanderait un nom de domaine et HTTPS devant nginx.
+- **Les ports sont ouverts seulement sur la machine** (`127.0.0.1`).
 - **Les tests ne sont pas lancés pendant la construction**, car ils ont eux-mêmes besoin de Docker. Ils se lancent avant.
 - **Construire puis démarrer sont deux commandes.** Avec Compose 2.38, `docker compose up --build` a parfois gardé l'ancien conteneur après une modification.
+
+## Démonstration en ligne
+
+`render.yaml` décrit la version publique. Elle utilise le même code et la même image Spring Boot.
+
+- **React est un site de fichiers**, toujours disponible. Render transmet `/api` à Spring Boot, comme nginx avec Docker : la session et le jeton CSRF fonctionnent de la même façon.
+- **HTTPS est assuré par Render**, qui transmet ensuite les requêtes en HTTP. Spring Boot lit les en-têtes `X-Forwarded-*` pour construire les bonnes adresses et ne laisse partir le cookie de session qu'en HTTPS.
+- **Le démarrage est accéléré.** L'offre gratuite donne un dixième de processeur et arrête le serveur sans visiteur. L'image contient donc une archive des classes déjà chargées (CDS), créée pendant sa construction.
+- **Les modifications des visiteurs ne durent pas.** `DemoReset` vide la base à chaque démarrage, puis `DemoDataLoader` la remplit. Il faut à la fois le profil `demo` et `DEMO_RESET` : aucun des deux seul n'efface quoi que ce soit.
+- **La base est chez Neon**, car la base gratuite de Render est supprimée après 30 jours.
 
 ## Choix techniques
 
