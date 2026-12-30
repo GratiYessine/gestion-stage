@@ -133,7 +133,7 @@ Les adresses complètes sont dans [la documentation de l'API](../api.md).
 
 ![Configuration et sécurité](classes-config.svg)
 
-**Ce qu'il représente.** Les deux chaînes de filtres de sécurité, le filtre qui vérifie le compte à chaque requête, l'horloge et les deux chargements faits au démarrage.
+**Ce qu'il représente.** Les deux chaînes de filtres de sécurité, le filtre qui vérifie le compte à chaque requête, l'horloge et les classes utilisées au démarrage.
 
 **Pourquoi cette conception.**
 
@@ -141,6 +141,7 @@ Les adresses complètes sont dans [la documentation de l'API](../api.md).
 - `AccountSessionFilter` arrête immédiatement la session d'un compte désactivé ou dont le mot de passe a changé.
 - L'heure vient toujours de `ClockConfig`. Un test peut ainsi fixer la date, et le fuseau reste celui de Tunis dans un conteneur.
 - `DemoDataLoader` existe seulement avec le profil `demo`. Une installation réelle ne peut pas recevoir de données fictives par erreur.
+- `DemoReset` demande en plus le réglage `DEMO_RESET`. Il vide la base de la démonstration en ligne à chaque démarrage : les modifications des visiteurs ne durent pas.
 
 ## Diagramme de déploiement
 

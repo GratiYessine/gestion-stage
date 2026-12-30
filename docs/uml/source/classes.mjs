@@ -355,6 +355,6 @@ export function configuration() {
   d.label(812, filter.y + 17, 'demande', { fill: COLOR.ink, back: COLOR.page });
   const end = Math.max(api.bottom, problems.bottom, filter.bottom) + PANEL.bottom;
   d.resize(group, end);
-  const start = panel(d, { x: 40, y: end + 24, w: 1120, name: 'Démarrage', width: 340, columns: [[box('DemoDataLoader', '@Profile("demo")')], [box('FirstAdministratorLoader', '@Component')], [box('ClockConfig', '@Configuration')]] });
+  const start = panel(d, { x: 40, y: end + 24, w: 1120, name: 'Démarrage', width: 340, columns: [[box('DemoDataLoader', '@Profile("demo")')], [box('DemoReset', '@Profile("demo")'), box('ClockConfig', '@Configuration')], [box('FirstAdministratorLoader', '@Component')]] });
   return footnote(d, start.bottom, "DemoDataLoader n'existe qu'avec le profil demo. ClockConfig donne l'heure de Tunis à toute l'application.");
 }

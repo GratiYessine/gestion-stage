@@ -22,7 +22,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.availability.AvailabilityChangeEvent;
+import org.springframework.boot.availability.ReadinessState;
 import org.springframework.boot.servlet.autoconfigure.MultipartProperties;
+import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.context.SecurityContext;
@@ -51,6 +54,9 @@ class AccessTests {
 	private MockMvc mockMvc;
 
 	@Autowired
+	private ApplicationContext application;
+
+	@Autowired
 	private JdbcTemplate jdbc;
 
 	@Autowired
@@ -69,6 +75,17 @@ class AccessTests {
 			"/favicon.svg", "/actuator/health" })
 	void onlyTheLoginPagesAndTheirFilesArePublic(String url) throws Exception {
 		mockMvc.perform(get(url)).andExpect(status().isOk());
+	}
+
+	@Test
+	void theServerIsNotHealthyBeforeItsAccountsAreLoaded() throws Exception {
+		AvailabilityChangeEvent.publish(application, ReadinessState.REFUSING_TRAFFIC);
+		try {
+			mockMvc.perform(get("/actuator/health")).andExpect(status().isServiceUnavailable());
+		}
+		finally {
+			AvailabilityChangeEvent.publish(application, ReadinessState.ACCEPTING_TRAFFIC);
+		}
 	}
 
 	@ParameterizedTest
