@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { done, internship, NO_SESSION, ok, open, refused, serve, user } from './server';
 
 const logIn = async (password = 'mon mot de passe') => {
@@ -57,6 +57,13 @@ describe('login', () => {
 });
 
 describe('session', () => {
+  it('explains the wait when the server is still starting', async () => {
+    vi.stubGlobal('fetch', () => new Promise(() => {}));
+    open('/etudiant');
+
+    expect(await screen.findByText(/Le serveur démarre/)).toBeTruthy();
+  });
+
   it('does not show the space of another role', async () => {
     const { sent } = serve({ 'GET /api/session': ok(user('STUDENT')) });
     open('/admin');

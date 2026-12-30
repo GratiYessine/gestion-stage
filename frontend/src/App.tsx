@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import type { Role } from './api/types';
 import { Layout } from './components/Layout';
@@ -74,7 +75,7 @@ function LoggedIn() {
   const { user } = useSession();
   const { pathname, search } = useLocation();
   if (user === undefined) {
-    return null;
+    return <Waiting />;
   }
   if (user === null) {
     return <Navigate to="/connexion" replace state={{ from: pathname + search }} />;
@@ -83,6 +84,23 @@ function LoggedIn() {
     return <Navigate to="/mot-de-passe" replace />;
   }
   return <Outlet />;
+}
+
+/**
+ * The server answers at once, unless it sleeps: the free hosting of the demonstration
+ * stops it when nobody uses it.
+ */
+function Waiting() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 2_000);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <p className="waiting" role="status">
+      {slow && 'Le serveur démarre. La première page peut prendre une à deux minutes.'}
+    </p>
+  );
 }
 
 function Home() {
